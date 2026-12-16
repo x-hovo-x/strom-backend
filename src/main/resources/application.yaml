@@ -1,0 +1,15 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: strom
+  mongodb:
+    uri: ${MONGODB_URI:mongodb://localhost:27017/strom}
+    auto-index-creation: true
+
+app:
+  jwt:
+    # Must be at least 32 characters for HS256
+    secret: ${JWT_SECRET:local-dev-secret-key-change-in-prod-32chars!}
+    expiration-ms: 2592000000 # 30 days so the iPad stays logged in

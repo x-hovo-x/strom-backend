@@ -1,0 +1,24 @@
+# Gradle
+.gradle/
+build/
+
+# IDEs and editor metadata
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+out/
+bin/
+
+# macOS
+.DS_Store
+
+# Local configuration
+.env
+.env.*
+!.env.example
+local.properties
