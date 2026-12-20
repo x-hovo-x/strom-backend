@@ -1,6 +1,3 @@
-cd ~/projects/local/learn/electric-game/strom/backend
-
-cat << 'EOF' > Dockerfile
 # Stage 1: Build Spring Boot JAR
 FROM eclipse-temurin:21-jdk-alpine AS build
 WORKDIR /app
