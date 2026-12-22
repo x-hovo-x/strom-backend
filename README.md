@@ -41,15 +41,12 @@ Registration creates a pending account and does not issue a JWT. Confirmation to
 
 The public `POST /api/game/validate` allows unauthenticated checks only for missions 1–5. Mission 6 and later, saved cloud features, laboratory, smart-home construction and advanced experiments require a verified account. The frontend keeps guest progress and drafts locally during registration and merges them after the learner signs in.
 
-Configure outbound SMTP and the public frontend link using environment variables; never commit mail credentials:
+Configure Resend and the public frontend link using environment variables; keep the API key only in the backend environment and never commit it:
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `SMTP_HOST` | Yes for email delivery | SMTP server hostname |
-| `SMTP_PORT` | Usually `587` | SMTP server port |
-| `SMTP_USERNAME` | Provider-dependent | SMTP login |
-| `SMTP_PASSWORD` | Provider-dependent | SMTP password or app password |
-| `EMAIL_FROM` | Yes for email delivery | Verified sender address |
+| `RESEND_API_KEY` | Yes for email delivery | Private Resend API key |
+| `EMAIL_FROM` | Yes for email delivery | Sender address verified with Resend, e.g. `no-reply@edubasic.app` |
 | `APP_PUBLIC_URL` | Yes outside local dev | Public frontend origin used in confirmation links |
 
-SMTP has 5-second connection/read/write timeouts and STARTTLS configuration. Without a configured sender/SMTP transport, the backend leaves accounts pending and reports that it could not send mail; it never auto-verifies. The default local public URL is `http://localhost:5173`. Live delivery requires provider credentials and was not verified as part of local code checks.
+The backend sends transactional messages to Resend's HTTPS API with 5-second connection/read timeouts. In Render, add these values to the backend service's Environment settings and redeploy; do not put `RESEND_API_KEY` in frontend variables. Verify the sender domain and address in Resend before sending. Without a configured API key and sender, or if Resend rejects the request, the backend leaves accounts pending and reports that it could not send mail; it never auto-verifies. The default local public URL is `http://localhost:5173`. Local mock-server checks do not prove inbox delivery; live delivery requires provider credentials and was not performed here.
