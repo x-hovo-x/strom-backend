@@ -1,8 +1,8 @@
 package com.asa.strom.game;
 
-import com.asa.strom.game.domain.CampaignContent;
-import com.asa.strom.game.domain.CampaignLevel;
-import com.asa.strom.game.domain.CampaignPublication;
+import com.asa.strom.game.domain.*;
+import com.asa.strom.game.dto.CampaignPublicationDtos.CampaignPreviewRequest;
+import com.asa.strom.game.dto.CampaignPublicationDtos.CampaignPreviewResponse;
 import com.asa.strom.game.dto.CampaignPublicationDtos.PublishCampaignRequest;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
@@ -81,6 +81,19 @@ public class CampaignPublicationService {
         );
         if (updated == null) throw conflict();
         return updated;
+    }
+
+    public CampaignPreviewResponse preview(CampaignPreviewRequest request) {
+        if (request == null || request.content() == null || request.levelId() == null || request.levelId() < 1 || request.levelId() > 100) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid campaign preview request");
+        }
+        validator.validate(request.content(), engine.catalog());
+        CampaignLevel level = request.content().levels().stream()
+            .filter(candidate -> candidate.id().equals(request.levelId()))
+            .findFirst()
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Preview level not found"));
+        EngineEvaluationResult result = engine.evaluate(new EngineEvaluationRequest(level, request.circuit(), request.home(), 0, null, false));
+        return CampaignPreviewResponse.from(result);
     }
 
     private static ResponseStatusException conflict() {

@@ -1,15 +1,25 @@
 package com.asa.strom.game.dto;
 
-import com.asa.strom.game.domain.CampaignContent;
-import com.asa.strom.game.domain.CampaignPublication;
+import com.asa.strom.game.domain.*;
 
 import java.time.Instant;
+import java.util.List;
 
 public final class CampaignPublicationDtos {
     private CampaignPublicationDtos() {
     }
 
     public record PublishCampaignRequest(long expectedRevision, CampaignContent content) {
+    }
+
+    public record CampaignPreviewRequest(CampaignContent content, Integer levelId, Circuit circuit, HomeDesign home) {
+    }
+
+    public record CampaignPreviewResponse(Boolean invalid, Boolean complete, List<EngineFailure> failures,
+                                          SimulationResult simulation) {
+        public static CampaignPreviewResponse from(EngineEvaluationResult result) {
+            return new CampaignPreviewResponse(result.invalid(), result.complete(), result.failures(), result.simulation());
+        }
     }
 
     public record CampaignContentResponse(long revision, CampaignContent content, Instant updatedAt) {

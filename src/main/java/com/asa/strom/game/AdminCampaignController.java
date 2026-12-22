@@ -2,6 +2,8 @@ package com.asa.strom.game;
 
 import com.asa.strom.game.domain.CampaignPublication;
 import com.asa.strom.game.dto.CampaignPublicationDtos.CampaignContentResponse;
+import com.asa.strom.game.dto.CampaignPublicationDtos.CampaignPreviewRequest;
+import com.asa.strom.game.dto.CampaignPublicationDtos.CampaignPreviewResponse;
 import com.asa.strom.game.dto.CampaignPublicationDtos.PublishCampaignRequest;
 import com.asa.strom.security.AuthenticatedUser;
 import org.springframework.http.HttpStatus;
@@ -34,5 +36,14 @@ public class AdminCampaignController {
         }
         CampaignPublication updated = publication.publish(request, administrator.username());
         return CampaignContentResponse.from(updated);
+    }
+
+    @PostMapping("/preview")
+    public CampaignPreviewResponse preview(@RequestBody CampaignPreviewRequest request,
+                                           @AuthenticationPrincipal AuthenticatedUser administrator) {
+        if (administrator == null || administrator.roles() == null || !administrator.roles().contains("ADMIN")) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "ADMIN_ROLE_REQUIRED");
+        }
+        return publication.preview(request);
     }
 }
