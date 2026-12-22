@@ -1,0 +1,157 @@
+package com.asa.strom.game;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.DefaultApplicationArguments;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.data.mongodb.core.query.Update;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.json.JsonMapper;
+
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+class GameApiIntegrationTest {
+
+    @Value("${local.server.port}")
+    private int port;
+
+    private final HttpClient client = HttpClient.newHttpClient();
+    private final JsonMapper jsonMapper = JsonMapper.builder().build();
+    @Autowired private GameContent content;
+    @Autowired private MongoTemplate mongo;
+
+    @Test
+    void publicCampaignAndCatalogUseTypedContentDtos() throws Exception {
+        List<Map<String, Object>> levels = array(call("/api/game/campaign", "GET", null, null));
+        List<Map<String, Object>> components = array(call("/api/game/components", "GET", null, null));
+
+        assertEquals(100, levels.size());
+        assertEquals(1, ((Number) levels.getFirst().get("id")).intValue());
+        assertTrue(levels.getFirst().get("title") instanceof Map<?, ?>);
+        assertEquals("battery", components.getFirst().get("type"));
+        assertTrue(components.getFirst().get("terminals") instanceof List<?>);
+        assertEquals(1, ((Number) body(call("/api/game/campaign/1", "GET", null, null)).get("id")).intValue());
+    }
+
+    @Test
+    void contentRefreshLeavesUnknownCustomizedLevelFieldsIntact() {
+        mongo.updateFirst(Query.query(Criteria.where("_id").is(1)),
+            new Update().set("customMarker", "preserve-me"), "game_levels");
+
+        content.run(new DefaultApplicationArguments());
+
+        LevelFieldProbe level = mongo.findById(1, LevelFieldProbe.class, "game_levels");
+        assertEquals("preserve-me", level.customMarker());
+    }
+
+    @Test
+    void preferencesAndSavedCircuitsAreIsolatedByAuthenticatedAccount() throws Exception {
+        String owner = register();
+        String other = register();
+
+        assertEquals("de", body(call("/api/game/settings", "GET", null, owner)).get("language"));
+        assertEquals("ru", body(call("/api/game/settings", "PUT", Map.of("language", "ru"), owner)).get("language"));
+        assertEquals("ru", body(call("/api/game/settings", "GET", null, owner)).get("language"));
+
+        Map<String, Object> saved = body(call("/api/game/circuits", "POST", Map.of(
+            "clientId", "integration-save", "title", "Integration circuit", "levelId", 1,
+            "circuit", circuit(true)
+        ), owner));
+        String savedId = (String) saved.get("id");
+        assertTrue(savedId != null && !savedId.isBlank());
+        assertEquals(1, array(call("/api/game/circuits", "GET", null, owner)).size());
+        assertEquals(0, array(call("/api/game/circuits", "GET", null, other)).size());
+        assertEquals(404, call("/api/game/circuits/" + savedId, "DELETE", null, other).statusCode());
+        assertEquals(401, call("/api/game/settings", "GET", null, null).statusCode());
+    }
+
+    @Test
+    void validatedResultsAreServerScoredAndRetryIdsDoNotInflateAttempts() throws Exception {
+        String user = register();
+        Map<String, Object> payload = Map.of(
+            "levelId", 1, "circuit", circuit(true), "hintsUsed", 0, "timeSec", 12, "submissionId", "retry-safe-result"
+        );
+
+        Map<String, Object> first = body(call("/api/game/results", "POST", payload, user));
+        assertEquals(true, first.get("valid"));
+        assertEquals(true, first.get("completed"));
+        assertEquals(3, ((Number) first.get("stars")).intValue());
+        assertEquals(30, ((Number) first.get("xp")).intValue());
+        call("/api/game/results", "POST", payload, user);
+        List<Map<String, Object>> progress = array(call("/api/game/progress", "GET", null, user));
+        assertEquals(1, ((Number) progress.getFirst().get("attempts")).intValue());
+
+        Map<String, Object> openResult = Map.of(
+            "levelId", 1, "circuit", circuit(false), "hintsUsed", 0, "timeSec", 12, "submissionId", "open-circuit-result"
+        );
+        Map<String, Object> failed = body(call("/api/game/results", "POST", openResult, register()));
+        assertEquals(false, failed.get("valid"));
+        assertFalse(Boolean.TRUE.equals(failed.get("completed")));
+        assertEquals(0, ((Number) failed.get("stars")).intValue());
+    }
+
+    @Test
+    void prerequisiteChecksRejectAnUncompletedLevel() throws Exception {
+        HttpResponse<String> response = call("/api/game/results", "POST", Map.of(
+            "levelId", 2, "circuit", circuit(true), "hintsUsed", 0, "timeSec", 12, "submissionId", "blocked-level-result"
+        ), register());
+
+        assertEquals(409, response.statusCode());
+    }
+
+    private String register() throws Exception {
+        String username = "qa" + UUID.randomUUID().toString().replace("-", "").substring(0, 20);
+        HttpResponse<String> response = call("/api/auth/register", "POST", Map.of(
+            "username", username, "displayName", "QA Integration", "password", "temporary-qa-password"
+        ), null);
+        assertEquals(201, response.statusCode());
+        return (String) body(response).get("token");
+    }
+
+    private HttpResponse<String> call(String path, String method, Map<String, Object> body, String token) throws Exception {
+        HttpRequest.Builder request = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + path))
+            .header("Content-Type", "application/json");
+        if (token != null) request.header("Authorization", "Bearer " + token);
+        HttpRequest.BodyPublisher publisher = body == null ? HttpRequest.BodyPublishers.noBody()
+            : HttpRequest.BodyPublishers.ofString(jsonMapper.writeValueAsString(body));
+        return client.send(request.method(method, publisher).build(), HttpResponse.BodyHandlers.ofString());
+    }
+
+    private Map<String, Object> body(HttpResponse<String> response) throws Exception {
+        return jsonMapper.readValue(response.body(), new TypeReference<>() {});
+    }
+
+    private List<Map<String, Object>> array(HttpResponse<String> response) throws Exception {
+        return jsonMapper.readValue(response.body(), new TypeReference<>() {});
+    }
+
+    private static Map<String, Object> circuit(boolean connected) {
+        return Map.of(
+            "components", List.of(
+                Map.of("id", "source", "type", "battery", "x", 100, "y", 100, "rotation", 0, "params", Map.of("voltage", 9)),
+                Map.of("id", "load", "type", "bulb", "x", 300, "y", 100, "rotation", 0, "params", Map.of("resistance", 100))
+            ),
+            "wires", connected ? List.of(
+                Map.of("id", "wire-positive", "from", "source:p", "to", "load:p"),
+                Map.of("id", "wire-return", "from", "load:n", "to", "source:n")
+            ) : List.of()
+        );
+    }
+
+    private record LevelFieldProbe(@Id Integer id, String customMarker) {
+    }
+}

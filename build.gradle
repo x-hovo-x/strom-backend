@@ -23,6 +23,8 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-security'
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	implementation 'org.graalvm.polyglot:polyglot:24.1.2'
+	runtimeOnly 'org.graalvm.polyglot:js-community:24.1.2'
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
 
 // JWT support
@@ -40,4 +42,18 @@ dependencies {
 
 tasks.named('test') {
 	useJUnitPlatform()
+}
+
+tasks.named('processResources') {
+		from('../frontend/src') {
+			include 'physics/solver.js', 'game/home.js', 'game/home-model.js', 'game/state.js', 'game/catalog.js', 'game/catalog.json', 'game/campaign.js', 'game/campaign.json', 'game/campaign.v1.json', 'game/learning-hints.json', 'game/content-review.json'
+			into 'game-engine'
+		}
+		doLast {
+			['physics/solver.js', 'game/home.js', 'game/home-model.js', 'game/state.js', 'game/catalog.js', 'game/catalog.json', 'game/campaign.js', 'game/campaign.json', 'game/campaign.v1.json', 'game/learning-hints.json', 'game/content-review.json'].each {
+				if (!file("$destinationDir/game-engine/$it").isFile()) {
+					throw new GradleException("Missing shared game engine resource: $it; frontend/src must be present when building the backend")
+				}
+			}
+		}
 }
