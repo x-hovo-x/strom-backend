@@ -1,0 +1,1375 @@
+{
+  "schemaVersion": 1,
+  "previousHints": {
+    "1": [
+      {
+        "de": "Batterie p → Lampe p; Lampe n → Batterie n.",
+        "en": "Battery p → lamp p; lamp n → battery n.",
+        "ru": "Батарея p → лампа p; лампа n → батарея n."
+      }
+    ],
+    "2": [
+      {
+        "de": "Eine Glühlampe ist keine Diode; entscheidend ist der geschlossene Weg.",
+        "en": "A bulb is not a diode; the closed path matters.",
+        "ru": "Лампа — не диод; важен замкнутый путь."
+      }
+    ],
+    "3": [
+      {
+        "de": "Der Schalter gehört in Reihe, nicht über die Batterie.",
+        "en": "Put the switch in series, not across the battery.",
+        "ru": "Выключатель включается последовательно, не поперёк батареи."
+      }
+    ],
+    "4": [
+      {
+        "de": "Die Reihenfolge der beiden Bauteile ändert den Strom nicht.",
+        "en": "Swapping the two series parts does not change current.",
+        "ru": "Перестановка двух последовательных элементов не меняет ток."
+      }
+    ],
+    "5": [
+      {
+        "de": "I = U/R = 9/300 A.",
+        "en": "I = U/R = 9/300 A.",
+        "ru": "I = U/R = 9/300 А."
+      }
+    ],
+    "6": [
+      {
+        "de": "6 V geteilt durch 150 Ω ergibt 0,04 A.",
+        "en": "6 V divided by 150 Ω gives 0.04 A.",
+        "ru": "6 В, делённые на 150 Ом, дают 0,04 А."
+      }
+    ],
+    "7": [
+      {
+        "de": "Nie die beiden Batteriepole direkt verbinden.",
+        "en": "Never connect the battery terminals directly together.",
+        "ru": "Не соединяй полюса батареи напрямую."
+      }
+    ],
+    "8": [
+      {
+        "de": "Die Widerstände addieren sich zu 300 Ω.",
+        "en": "The resistances add up to 300 Ω.",
+        "ru": "Сопротивления складываются до 300 Ом."
+      }
+    ],
+    "9": [
+      {
+        "de": "Vergleiche 12/400 mit 3/100.",
+        "en": "Compare 12/400 with 3/100.",
+        "ru": "Сравни 12/400 и 3/100."
+      }
+    ],
+    "10": [
+      {
+        "de": "Jeder Strompfad muss durch beide Lasten führen.",
+        "en": "Every current path must pass through both loads.",
+        "ru": "Каждый путь тока должен проходить через обе нагрузки."
+      }
+    ],
+    "11": [
+      {
+        "de": "Ein Amperemeter direkt an der Quelle wäre ein Kurzschluss.",
+        "en": "An ammeter directly across a source would short it.",
+        "ru": "Амперметр поперёк источника создаёт короткое замыкание."
+      }
+    ],
+    "12": [
+      {
+        "de": "Teile Milliampere durch 1000, um Ampere zu erhalten.",
+        "en": "Divide milliamperes by 1000 to get amperes.",
+        "ru": "Для перевода миллиампер в амперы дели на 1000."
+      }
+    ],
+    "13": [
+      {
+        "de": "Das Messgerät darf vor, zwischen oder hinter den Lasten liegen.",
+        "en": "The meter may go before, between or after the loads.",
+        "ru": "Прибор можно поставить до, между или после нагрузок."
+      }
+    ],
+    "14": [
+      {
+        "de": "Beide Messleitungen gehören an die zwei Lampenknoten.",
+        "en": "Both probes belong on the two lamp nodes.",
+        "ru": "Два щупа подключаются к двум узлам лампы."
+      }
+    ],
+    "15": [
+      {
+        "de": "Das Voltmeter überbrückt nur r2, nicht beide Widerstände.",
+        "en": "The voltmeter spans r2 only, not both resistors.",
+        "ru": "Вольтметр охватывает только r2, не оба резистора."
+      }
+    ],
+    "16": [
+      {
+        "de": "Das Voltmeter führt fast keinen Strom; das Amperemeter den Laststrom.",
+        "en": "The voltmeter draws almost no current; the ammeter carries the load current.",
+        "ru": "Вольтметр почти не потребляет ток; амперметр проводит ток нагрузки."
+      }
+    ],
+    "17": [
+      {
+        "de": "0,09 A liegt unter dem Nennstrom von 0,2 A.",
+        "en": "0.09 A is below the 0.2 A rating.",
+        "ru": "0,09 А меньше номинала 0,2 А."
+      }
+    ],
+    "18": [
+      {
+        "de": "R ≈ 6/0,06 = 100 Ω; der Kontaktwiderstand ist klein.",
+        "en": "R ≈ 6/0.06 = 100 Ω; contact resistance is small.",
+        "ru": "R ≈ 6/0,06 = 100 Ом; сопротивление контакта мало."
+      }
+    ],
+    "19": [
+      {
+        "de": "Die Reihenfolge der Mess- und Schutzgeräte ist hier frei.",
+        "en": "The order of meter and fuse is free here.",
+        "ru": "Порядок прибора и предохранителя здесь произволен."
+      }
+    ],
+    "20": [
+      {
+        "de": "12/300 = 0,04; kleine Messgerätewiderstände sind toleriert.",
+        "en": "12/300 = 0.04; small meter resistances are tolerated.",
+        "ru": "12/300 = 0,04; малые сопротивления приборов учтены допуском."
+      }
+    ],
+    "21": [
+      {
+        "de": "6/100 = 0,06 A = 60 mA.",
+        "en": "6/100 = 0.06 A = 60 mA.",
+        "ru": "6/100 = 0,06 А = 60 мА."
+      }
+    ],
+    "22": [
+      {
+        "de": "R = 6/0,02 = 300 Ω.",
+        "en": "R = 6/0.02 = 300 Ω.",
+        "ru": "R = 6/0,02 = 300 Ом."
+      }
+    ],
+    "23": [
+      {
+        "de": "9/300 A entspricht 30 mA.",
+        "en": "9/300 A equals 30 mA.",
+        "ru": "9/300 А равняется 30 мА."
+      }
+    ],
+    "24": [
+      {
+        "de": "200 Ω · 0,04 A = 8 V.",
+        "en": "200 Ω · 0.04 A = 8 V.",
+        "ru": "200 Ом · 0,04 А = 8 В."
+      }
+    ],
+    "25": [
+      {
+        "de": "Der Widerstand bleibt gleich; nur die Spannung verdoppeln.",
+        "en": "Keep resistance unchanged; double only the voltage.",
+        "ru": "Сопротивление не меняй; удвой только напряжение."
+      }
+    ],
+    "26": [
+      {
+        "de": "0,03 A halbiert ergibt 0,015 A.",
+        "en": "Half of 0.03 A is 0.015 A.",
+        "ru": "Половина 0,03 А равна 0,015 А."
+      }
+    ],
+    "27": [
+      {
+        "de": "12/2000 = 0,006 A.",
+        "en": "12/2000 = 0.006 A.",
+        "ru": "12/2000 = 0,006 А."
+      }
+    ],
+    "28": [
+      {
+        "de": "Gesamt 300 Ω, davon 100 Ω Lampe: 200 Ω fehlen.",
+        "en": "Total 300 Ω minus the 100 Ω lamp leaves 200 Ω.",
+        "ru": "Всего 300 Ом минус 100 Ом лампы: остаётся 200 Ом."
+      }
+    ],
+    "29": [
+      {
+        "de": "Erst I = 6/300, dann P = 6 · I.",
+        "en": "First I = 6/300, then P = 6 · I.",
+        "ru": "Сначала I = 6/300, затем P = 6 · I."
+      }
+    ],
+    "30": [
+      {
+        "de": "R = 9/0,02; zusätzliche passende Widerstände sind erlaubt.",
+        "en": "R = 9/0.02; additional suitable resistors are allowed.",
+        "ru": "R = 9/0,02; дополнительные подходящие резисторы разрешены."
+      }
+    ],
+    "31": [
+      {
+        "de": "Rges = R1 + R2, nicht R1/2.",
+        "en": "Rtotal = R1 + R2, not R1/2.",
+        "ru": "Rобщ = R1 + R2, не R1/2."
+      }
+    ],
+    "32": [
+      {
+        "de": "200 Ω sind zwei Drittel von 300 Ω.",
+        "en": "200 Ω is two thirds of 300 Ω.",
+        "ru": "200 Ом — две трети от 300 Ом."
+      }
+    ],
+    "33": [
+      {
+        "de": "Es gibt nur einen Weg von der Quelle zurück zur Quelle.",
+        "en": "There is only one path from source back to source.",
+        "ru": "От источника обратно к нему есть только один путь."
+      }
+    ],
+    "34": [
+      {
+        "de": "100 + 200 + 300 = 600; I = 12/600 A.",
+        "en": "100 + 200 + 300 = 600; I = 12/600 A.",
+        "ru": "100 + 200 + 300 = 600; I = 12/600 А."
+      }
+    ],
+    "35": [
+      {
+        "de": "U2 = 12 · 300/(100 + 300).",
+        "en": "V2 = 12 · 300/(100 + 300).",
+        "ru": "U2 = 12 · 300/(100 + 300)."
+      }
+    ],
+    "36": [
+      {
+        "de": "Lage und Drehrichtung der Bauteile ändern ihre Werte nicht.",
+        "en": "Position and rotation do not change component values.",
+        "ru": "Положение и поворот не меняют номиналы элементов."
+      }
+    ],
+    "37": [
+      {
+        "de": "Nicht beide Lampen direkt an die Batterie legen.",
+        "en": "Do not put both lamps directly across the battery.",
+        "ru": "Не подключай обе лампы прямо поперёк батареи."
+      }
+    ],
+    "38": [
+      {
+        "de": "12/0,02 − 200 = 400 Ω.",
+        "en": "12/0.02 − 200 = 400 Ω.",
+        "ru": "12/0,02 − 200 = 400 Ом."
+      }
+    ],
+    "39": [
+      {
+        "de": "Multipliziere jeden Widerstand mit dem gemeinsamen Strom 0,02 A.",
+        "en": "Multiply each resistance by the shared 0.02 A current.",
+        "ru": "Умножь каждое сопротивление на общий ток 0,02 А."
+      }
+    ],
+    "40": [
+      {
+        "de": "Die Lampe wird wie ein weiterer Widerstand addiert.",
+        "en": "Add the lamp as another resistor.",
+        "ru": "Лампа складывается как ещё одно сопротивление."
+      }
+    ],
+    "41": [
+      {
+        "de": "Jeder Zweig erhält die vollen 6 V.",
+        "en": "Each branch receives the full 6 V.",
+        "ru": "Каждая ветвь получает полные 6 В."
+      }
+    ],
+    "42": [
+      {
+        "de": "Berechne jeden Zweig einzeln mit I = U/R.",
+        "en": "Calculate each branch separately with I = U/R.",
+        "ru": "Вычисли каждую ветвь отдельно по I = U/R."
+      }
+    ],
+    "43": [
+      {
+        "de": "Beide p-Anschlüsse an einen Quellpol, beide n an den anderen.",
+        "en": "Both p terminals go to one source pole, both n to the other.",
+        "ru": "Оба p к одному полюсу источника, оба n к другому."
+      }
+    ],
+    "44": [
+      {
+        "de": "12/400 = 0,03 A; erst danach die Zweigströme addieren.",
+        "en": "12/400 = 0.03 A; add the branch currents afterwards.",
+        "ru": "12/400 = 0,03 А; затем сложи токи ветвей."
+      }
+    ],
+    "45": [
+      {
+        "de": "Bei drei gleichen Zweigen gilt Rers = R/3.",
+        "en": "For three equal branches, Req = R/3.",
+        "ru": "Для трёх равных ветвей Rэкв = R/3."
+      }
+    ],
+    "46": [
+      {
+        "de": "1/Rers = 1/400 + 1/400.",
+        "en": "1/Req = 1/400 + 1/400.",
+        "ru": "1/Rэкв = 1/400 + 1/400."
+      }
+    ],
+    "47": [
+      {
+        "de": "R2 = 12/0,02 = 600 Ω.",
+        "en": "R2 = 12/0.02 = 600 Ω.",
+        "ru": "R2 = 12/0,02 = 600 Ом."
+      }
+    ],
+    "48": [
+      {
+        "de": "P1 = 6²/100 W; keine reale Helligkeitskalibrierung.",
+        "en": "P1 = 6²/100 W; this is not calibrated real brightness.",
+        "ru": "P1 = 6²/100 Вт; реальная яркость не калибруется."
+      }
+    ],
+    "49": [
+      {
+        "de": "Die ideale Spannungsquelle hält ihre Spannung konstant.",
+        "en": "The ideal voltage source holds its voltage constant.",
+        "ru": "Идеальный источник сохраняет постоянное напряжение."
+      }
+    ],
+    "50": [
+      {
+        "de": "Addiere die Ströme, nicht die Widerstände.",
+        "en": "Add currents, not resistances.",
+        "ru": "Складывай токи, не сопротивления."
+      }
+    ],
+    "51": [
+      {
+        "de": "200 || 200 = 100 Ω; plus 100 Ω ergibt 200 Ω.",
+        "en": "200 || 200 = 100 Ω; plus 100 Ω makes 200 Ω.",
+        "ru": "200 || 200 = 100 Ом; плюс 100 Ом даёт 200 Ом."
+      }
+    ],
+    "52": [
+      {
+        "de": "300 || 600 = 200 Ω; die Parallelgruppe erhält 6 V.",
+        "en": "300 || 600 = 200 Ω; the parallel group receives 6 V.",
+        "ru": "300 || 600 = 200 Ом; на параллельной группе 6 В."
+      }
+    ],
+    "53": [
+      {
+        "de": "Erst 100 + 200, danach 300 || 300.",
+        "en": "First 100 + 200, then 300 || 300.",
+        "ru": "Сначала 100 + 200, затем 300 || 300."
+      }
+    ],
+    "54": [
+      {
+        "de": "Die zusätzliche 200-Ω-Last halbiert den unteren Ersatzwiderstand.",
+        "en": "The added 200 Ω load halves the lower equivalent resistance.",
+        "ru": "Дополнительная нагрузка 200 Ом вдвое уменьшает нижнее эквивалентное сопротивление."
+      }
+    ],
+    "55": [
+      {
+        "de": "Die Parallelgruppe hat 100 Ω, zusammen mit 200 Ω also 300 Ω.",
+        "en": "The parallel group is 100 Ω, plus 200 Ω gives 300 Ω.",
+        "ru": "Параллельная группа — 100 Ом, плюс 200 Ом даёт 300 Ом."
+      }
+    ],
+    "56": [
+      {
+        "de": "200 || 400 = 133,333… Ω.",
+        "en": "200 || 400 = 133.333… Ω.",
+        "ru": "200 || 400 = 133,333… Ом."
+      }
+    ],
+    "57": [
+      {
+        "de": "9/(100 + 200) = 0,03 A.",
+        "en": "9/(100 + 200) = 0.03 A.",
+        "ru": "9/(100 + 200) = 0,03 А."
+      }
+    ]
+  },
+  "authoredHints": {
+    "1": [
+      {
+        "de": "Ein Stromkreis braucht einen geschlossenen Weg von der Quelle durch den Verbraucher zurück zur Quelle.",
+        "en": "A circuit needs a complete path from the source, through the load, and back to the source.",
+        "ru": "Цепи нужен замкнутый путь от источника через нагрузку обратно к источнику."
+      },
+      {
+        "de": "Verfolge die beiden Anschlüsse der Lampe einzeln. Jeder braucht eine Verbindung zu einem anderen Pol der Batterie.",
+        "en": "Trace the bulb’s two terminals separately. Each needs a connection to a different battery terminal.",
+        "ru": "Проследи отдельно оба вывода лампы. Каждый нужно соединить с отдельным полюсом батареи."
+      },
+      {
+        "de": "Batterie p → Lampe p; Lampe n → Batterie n.",
+        "en": "Battery p → lamp p; lamp n → battery n.",
+        "ru": "Батарея p → лампа p; лампа n → батарея n."
+      }
+    ],
+    "2": [
+      {
+        "de": "Bei einer Glühlampe zählt der vollständige Stromweg, nicht eine bestimmte Polung.",
+        "en": "For a bulb, the complete current path matters; its polarity does not.",
+        "ru": "Для лампы важен полный путь тока, а не полярность."
+      },
+      {
+        "de": "Wenn die Lampe nicht leuchtet, suche nach einer offenen Stelle im Hin- oder Rückweg.",
+        "en": "If the bulb stays dark, look for a break in either the outgoing or return path.",
+        "ru": "Если лампа не горит, найди разрыв в прямом или обратном пути."
+      },
+      {
+        "de": "Eine Glühlampe ist keine Diode; entscheidend ist der geschlossene Weg.",
+        "en": "A bulb is not a diode; the closed path matters.",
+        "ru": "Лампа — не диод; важен замкнутый путь."
+      }
+    ],
+    "3": [
+      {
+        "de": "Ein Schalter öffnet oder schließt einen Weg im Stromkreis.",
+        "en": "A switch opens or closes a path in the circuit.",
+        "ru": "Выключатель размыкает или замыкает путь в цепи."
+      },
+      {
+        "de": "Setze den Schalter in denselben Weg wie den Verbraucher, damit er den Stromfluss unterbrechen kann.",
+        "en": "Place the switch in the same path as the load so it can interrupt the current.",
+        "ru": "Поставь выключатель на один путь с нагрузкой, чтобы он мог прервать ток."
+      },
+      {
+        "de": "Der Schalter gehört in Reihe, nicht über die Batterie.",
+        "en": "Put the switch in series, not across the battery.",
+        "ru": "Выключатель включается последовательно, не поперёк батареи."
+      }
+    ],
+    "4": [
+      {
+        "de": "Ein offener Schalter unterbricht den Stromkreis; ein geschlossener Schalter verbindet seine Kontakte.",
+        "en": "An open switch breaks the circuit; a closed switch joins its contacts.",
+        "ru": "Разомкнутый выключатель прерывает цепь, а замкнутый соединяет контакты."
+      },
+      {
+        "de": "Prüfe zuerst den Schalterzustand und verfolge dann den gesamten Rückweg zur Quelle.",
+        "en": "Check the switch state first, then trace the full return path to the source.",
+        "ru": "Сначала проверь состояние выключателя, затем проследи весь обратный путь к источнику."
+      },
+      {
+        "de": "Die Reihenfolge der beiden Bauteile ändert den Strom nicht.",
+        "en": "Swapping the two series parts does not change current.",
+        "ru": "Перестановка двух последовательных элементов не меняет ток."
+      }
+    ],
+    "5": [
+      {
+        "de": "Metallische Leiter lassen Ladungen leichter fließen; ein Isolator kann den Weg unterbrechen.",
+        "en": "Conductors let charge flow more easily; an insulator can break the path.",
+        "ru": "Проводники облегчают движение зарядов, а изолятор может разорвать путь."
+      },
+      {
+        "de": "Suche die Stelle, an der der Stromkreis offen ist, und ersetze dort den unterbrochenen Abschnitt durch einen Leiter.",
+        "en": "Find where the circuit is open and replace the broken section with a conductor.",
+        "ru": "Найди разрыв цепи и замени прерванный участок проводником."
+      },
+      {
+        "de": "I = U/R = 9/300 A.",
+        "en": "I = U/R = 9/300 A.",
+        "ru": "I = U/R = 9/300 А."
+      }
+    ],
+    "6": [
+      {
+        "de": "Strom fließt nur, wenn die Quelle und der Verbraucher einen geschlossenen Weg bilden.",
+        "en": "Current flows only when the source and load form a complete path.",
+        "ru": "Ток течёт только тогда, когда источник и нагрузка образуют замкнутый путь."
+      },
+      {
+        "de": "Kontrolliere jede Verbindung vom ersten Pol der Quelle durch alle Bauteile bis zum zweiten Pol.",
+        "en": "Check every connection from one source terminal, through all components, to the other terminal.",
+        "ru": "Проверь каждое соединение от одного вывода источника через все компоненты до другого вывода."
+      },
+      {
+        "de": "6 V geteilt durch 150 Ω ergibt 0,04 A.",
+        "en": "6 V divided by 150 Ω gives 0.04 A.",
+        "ru": "6 В, делённые на 150 Ом, дают 0,04 А."
+      }
+    ],
+    "7": [
+      {
+        "de": "Ein Verbraucher wandelt elektrische Energie um; ohne geschlossenen Kreis kann kein dauerhafter Strom fließen.",
+        "en": "A load converts electrical energy; without a closed circuit, steady current cannot flow.",
+        "ru": "Нагрузка преобразует электрическую энергию; без замкнутой цепи постоянный ток течь не может."
+      },
+      {
+        "de": "Verfolge den Weg durch Quelle, Verbraucher und Rückleitung. Achte auf offene Schalter oder fehlende Drähte.",
+        "en": "Trace the path through source, load, and return. Look for an open switch or a missing wire.",
+        "ru": "Проследи путь через источник, нагрузку и обратное соединение. Проверь выключатели и недостающие провода."
+      },
+      {
+        "de": "Nie die beiden Batteriepole direkt verbinden.",
+        "en": "Never connect the battery terminals directly together.",
+        "ru": "Не соединяй полюса батареи напрямую."
+      }
+    ],
+    "8": [
+      {
+        "de": "Eine Reihenschaltung besitzt nur einen Stromweg; eine Unterbrechung stoppt den Strom überall.",
+        "en": "A series circuit has one current path; a break stops current everywhere.",
+        "ru": "В последовательной цепи только один путь тока; разрыв останавливает ток во всей цепи."
+      },
+      {
+        "de": "Prüfe, ob jedes Bauteil Ende an Ende im selben geschlossenen Weg liegt.",
+        "en": "Check that every component is connected end to end in the same closed path.",
+        "ru": "Проверь, что все компоненты соединены последовательно в одном замкнутом пути."
+      },
+      {
+        "de": "Die Widerstände addieren sich zu 300 Ω.",
+        "en": "The resistances add up to 300 Ω.",
+        "ru": "Сопротивления складываются до 300 Ом."
+      }
+    ],
+    "9": [
+      {
+        "de": "Eine Parallelschaltung hat getrennte Zweige, die dieselben beiden Knoten verbinden.",
+        "en": "A parallel circuit has separate branches joining the same two nodes.",
+        "ru": "В параллельной цепи отдельные ветви соединяют одну и ту же пару узлов."
+      },
+      {
+        "de": "Vergleiche die Start- und Endknoten der Zweige. Eine bloße räumliche Nähe ist keine elektrische Verbindung.",
+        "en": "Compare the start and end nodes of each branch. Nearby parts are not electrically connected by position alone.",
+        "ru": "Сравни начальные и конечные узлы ветвей. Близкое расположение компонентов не означает соединение."
+      },
+      {
+        "de": "Vergleiche 12/400 mit 3/100.",
+        "en": "Compare 12/400 with 3/100.",
+        "ru": "Сравни 12/400 и 3/100."
+      }
+    ],
+    "10": [
+      {
+        "de": "In einem geschlossenen Stromkreis fließt derselbe Strom durch alle Bauteile eines unverzweigten Weges.",
+        "en": "In a closed circuit, the same current passes through every component on an unbranched path.",
+        "ru": "В замкнутой цепи через все компоненты неразветвлённого пути течёт одинаковый ток."
+      },
+      {
+        "de": "Folge dem Weg Klemme für Klemme. Jeder Abschnitt muss Teil desselben geschlossenen Kreises sein.",
+        "en": "Follow the path terminal by terminal. Every section must belong to the same closed loop.",
+        "ru": "Проследи путь от клеммы к клемме. Каждый участок должен входить в одну замкнутую цепь."
+      },
+      {
+        "de": "Jeder Strompfad muss durch beide Lasten führen.",
+        "en": "Every current path must pass through both loads.",
+        "ru": "Каждый путь тока должен проходить через обе нагрузки."
+      }
+    ],
+    "11": [
+      {
+        "de": "Ein Amperemeter misst Stromstärke und wird deshalb in Reihe in den Stromweg eingefügt.",
+        "en": "An ammeter measures current, so it must be inserted in series in the current path.",
+        "ru": "Амперметр измеряет силу тока, поэтому его включают последовательно в цепь."
+      },
+      {
+        "de": "Öffne den Stromweg an einer Stelle und setze das Amperemeter dort ein, damit der Strom durch das Messgerät fließt.",
+        "en": "Open the path at one point and place the ammeter there so the current passes through the meter.",
+        "ru": "Разомкни путь в одном месте и установи там амперметр, чтобы ток проходил через прибор."
+      },
+      {
+        "de": "Ein Amperemeter direkt an der Quelle wäre ein Kurzschluss.",
+        "en": "An ammeter directly across a source would short it.",
+        "ru": "Амперметр поперёк источника создаёт короткое замыкание."
+      }
+    ],
+    "12": [
+      {
+        "de": "Einheiten helfen, Messwerte richtig zu lesen: 1 A entspricht 1000 mA.",
+        "en": "Units help you read measurements: 1 A equals 1000 mA.",
+        "ru": "Единицы помогают читать измерения: 1 А равен 1000 мА."
+      },
+      {
+        "de": "Lass das Amperemeter in Reihe und vergleiche seine Anzeige in Ampere mit dem Zielwert.",
+        "en": "Keep the ammeter in series and compare its reading in amperes with the target.",
+        "ru": "Оставь амперметр включённым последовательно и сравни показание в амперах с целевым значением."
+      },
+      {
+        "de": "Teile Milliampere durch 1000, um Ampere zu erhalten.",
+        "en": "Divide milliamperes by 1000 to get amperes.",
+        "ru": "Для перевода миллиампер в амперы дели на 1000."
+      }
+    ],
+    "13": [
+      {
+        "de": "In einer Reihenschaltung ist die Stromstärke an jeder Stelle gleich.",
+        "en": "Current is the same at every point in a series circuit.",
+        "ru": "В последовательной цепи сила тока одинакова в каждой точке."
+      },
+      {
+        "de": "Setze das Amperemeter in den gemeinsamen Weg und prüfe, ob alle Bauteile dort hintereinander liegen.",
+        "en": "Place the ammeter in the shared path and check that all components lie one after another there.",
+        "ru": "Установи амперметр в общий путь и проверь, что все компоненты стоят там последовательно."
+      },
+      {
+        "de": "Das Messgerät darf vor, zwischen oder hinter den Lasten liegen.",
+        "en": "The meter may go before, between or after the loads.",
+        "ru": "Прибор можно поставить до, между или после нагрузок."
+      }
+    ],
+    "14": [
+      {
+        "de": "Ein Voltmeter misst die Spannung zwischen zwei Punkten und wird parallel zum Bauteil angeschlossen.",
+        "en": "A voltmeter measures the potential difference between two points and connects in parallel across a component.",
+        "ru": "Вольтметр измеряет напряжение между двумя точками и подключается параллельно компоненту."
+      },
+      {
+        "de": "Verbinde je einen Anschluss des Voltmeters mit jedem Ende der Lampe; unterbrich dafür nicht den Hauptstromweg.",
+        "en": "Connect one voltmeter terminal to each end of the bulb; do not break the main current path.",
+        "ru": "Подключи по одному выводу вольтметра к каждому концу лампы, не разрывая основной путь тока."
+      },
+      {
+        "de": "Beide Messleitungen gehören an die zwei Lampenknoten.",
+        "en": "Both probes belong on the two lamp nodes.",
+        "ru": "Два щупа подключаются к двум узлам лампы."
+      }
+    ],
+    "15": [
+      {
+        "de": "Bei Widerständen in Reihe teilt sich die Quellspannung auf die Bauteile auf.",
+        "en": "In a series circuit, the source voltage is shared across the resistors.",
+        "ru": "В последовательной цепи напряжение источника распределяется между сопротивлениями."
+      },
+      {
+        "de": "Das Voltmeter gehört parallel zum gesuchten Widerstand. Prüfe danach, ob der Messwert zur Spannungsteilung passt.",
+        "en": "Connect the voltmeter across the target resistor, then check whether the reading matches the voltage division.",
+        "ru": "Подключи вольтметр параллельно нужному резистору и проверь, соответствует ли показание делению напряжения."
+      },
+      {
+        "de": "Das Voltmeter überbrückt nur r2, nicht beide Widerstände.",
+        "en": "The voltmeter spans r2 only, not both resistors.",
+        "ru": "Вольтметр охватывает только r2, не оба резистора."
+      }
+    ],
+    "16": [
+      {
+        "de": "Strom misst man in Reihe, Spannung parallel zum Bauteil.",
+        "en": "Measure current in series and voltage in parallel across the component.",
+        "ru": "Ток измеряют последовательно, а напряжение — параллельно компоненту."
+      },
+      {
+        "de": "Prüfe die beiden Messgeräte getrennt: Der Stromweg muss durch das Amperemeter führen, das Voltmeter überbrückt das Bauteil.",
+        "en": "Check each meter separately: the current path must pass through the ammeter, while the voltmeter spans the component.",
+        "ru": "Проверь приборы отдельно: путь тока должен проходить через амперметр, а вольтметр подключается к концам компонента."
+      },
+      {
+        "de": "Das Voltmeter führt fast keinen Strom; das Amperemeter den Laststrom.",
+        "en": "The voltmeter draws almost no current; the ammeter carries the load current.",
+        "ru": "Вольтметр почти не потребляет ток; амперметр проводит ток нагрузки."
+      }
+    ],
+    "17": [
+      {
+        "de": "Eine Sicherung schützt den Stromkreis, indem sie bei zu großer Stromstärke öffnet.",
+        "en": "A fuse protects a circuit by opening it when the current is too high.",
+        "ru": "Предохранитель защищает цепь, размыкая её при слишком большом токе."
+      },
+      {
+        "de": "Vergleiche die gemessene Stromstärke mit dem Nennwert der Sicherung und baue sie in Reihe ein.",
+        "en": "Compare the current with the fuse rating and place the fuse in series.",
+        "ru": "Сравни ток с номиналом предохранителя и включи его последовательно."
+      },
+      {
+        "de": "0,09 A liegt unter dem Nennstrom von 0,2 A.",
+        "en": "0.09 A is below the 0.2 A rating.",
+        "ru": "0,09 А меньше номинала 0,2 А."
+      }
+    ],
+    "18": [
+      {
+        "de": "Ein größerer Gesamtwiderstand verringert bei gleicher Spannung die Stromstärke: I = U / R.",
+        "en": "With the same voltage, greater total resistance reduces current: I = U / R.",
+        "ru": "При неизменном напряжении большее общее сопротивление уменьшает ток: I = U / R."
+      },
+      {
+        "de": "Füge einen Widerstand in Reihe ein und prüfe, ob der Strom unter dem Auslösewert des Schutzes liegt.",
+        "en": "Add a resistor in series and check whether current stays below the protection rating.",
+        "ru": "Добавь резистор последовательно и проверь, что ток ниже номинала защиты."
+      },
+      {
+        "de": "R ≈ 6/0,06 = 100 Ω; der Kontaktwiderstand ist klein.",
+        "en": "R ≈ 6/0.06 = 100 Ω; contact resistance is small.",
+        "ru": "R ≈ 6/0,06 = 100 Ом; сопротивление контакта мало."
+      }
+    ],
+    "19": [
+      {
+        "de": "Ein Messgerät zeigt nur dann einen sinnvollen Strom an, wenn es Teil eines geschlossenen Stromwegs ist.",
+        "en": "A meter gives a useful current reading only when it is part of a complete current path.",
+        "ru": "Прибор показывает ток, только если он включён в замкнутый путь тока."
+      },
+      {
+        "de": "Prüfe nacheinander den Schutz, den Widerstand und die Reihenschaltung des Amperemeters.",
+        "en": "Check the protection device, resistor, and ammeter’s series connection one at a time.",
+        "ru": "По очереди проверь защиту, резистор и последовательное включение амперметра."
+      },
+      {
+        "de": "Die Reihenfolge der Mess- und Schutzgeräte ist hier frei.",
+        "en": "The order of meter and fuse is free here.",
+        "ru": "Порядок прибора и предохранителя здесь произволен."
+      }
+    ],
+    "20": [
+      {
+        "de": "Amperemeter und Voltmeter haben verschiedene Aufgaben und unterschiedliche Anschlüsse.",
+        "en": "Ammeters and voltmeters have different jobs and different connections.",
+        "ru": "Амперметр и вольтметр измеряют разные величины и подключаются по-разному."
+      },
+      {
+        "de": "Führe den Hauptstromweg durch Amperemeter und Schutz; schließe das Voltmeter parallel zum Messobjekt an.",
+        "en": "Route the main current through the ammeter and protection; connect the voltmeter across the measured component.",
+        "ru": "Проведи основной ток через амперметр и защиту, а вольтметр подключи параллельно измеряемому компоненту."
+      },
+      {
+        "de": "12/300 = 0,04; kleine Messgerätewiderstände sind toleriert.",
+        "en": "12/300 = 0.04; small meter resistances are tolerated.",
+        "ru": "12/300 = 0,04; малые сопротивления приборов учтены допуском."
+      }
+    ],
+    "21": [
+      {
+        "de": "Das Ohmsche Gesetz verbindet Spannung, Widerstand und Stromstärke: U = R × I.",
+        "en": "Ohm’s law links voltage, resistance, and current: U = R × I.",
+        "ru": "Закон Ома связывает напряжение, сопротивление и ток: U = R × I."
+      },
+      {
+        "de": "Notiere die bekannten Größen mit Einheiten und stelle die Formel nach der gesuchten Größe um.",
+        "en": "Write down the known quantities with units, then rearrange the formula for the unknown.",
+        "ru": "Запиши известные величины с единицами и вырази из формулы искомую величину."
+      },
+      {
+        "de": "6/100 = 0,06 A = 60 mA.",
+        "en": "6/100 = 0.06 A = 60 mA.",
+        "ru": "6/100 = 0,06 А = 60 мА."
+      }
+    ],
+    "22": [
+      {
+        "de": "Das Ohmsche Gesetz kann nach jeder Größe umgestellt werden: U = R × I, I = U / R, R = U / I.",
+        "en": "Ohm’s law can be rearranged for any quantity: U = R × I, I = U / R, R = U / I.",
+        "ru": "Закон Ома можно выразить для любой величины: U = R × I, I = U / R, R = U / I."
+      },
+      {
+        "de": "Setze nur Werte in passenden Einheiten ein und prüfe, ob die Einheit deines Ergebnisses stimmt.",
+        "en": "Substitute values in consistent units and check that the result has the expected unit.",
+        "ru": "Подставляй величины в согласованных единицах и проверь единицу результата."
+      },
+      {
+        "de": "R = 6/0,02 = 300 Ω.",
+        "en": "R = 6/0.02 = 300 Ω.",
+        "ru": "R = 6/0,02 = 300 Ом."
+      }
+    ],
+    "23": [
+      {
+        "de": "Für einen Zielstrom gilt bei einer einzelnen ohmschen Last: R = U / I.",
+        "en": "For a target current through one ohmic load, use R = U / I.",
+        "ru": "Для заданного тока через омическую нагрузку используй R = U / I."
+      },
+      {
+        "de": "Wandle Milliampere zuerst in Ampere um und vergleiche danach Simulation und Rechnung.",
+        "en": "Convert milliamperes to amperes first, then compare the simulation with your calculation.",
+        "ru": "Сначала переведи миллиамперы в амперы, затем сравни расчёт с симуляцией."
+      },
+      {
+        "de": "9/300 A entspricht 30 mA.",
+        "en": "9/300 A equals 30 mA.",
+        "ru": "9/300 А равняется 30 мА."
+      }
+    ],
+    "24": [
+      {
+        "de": "In einer Reihenschaltung teilen Widerstände die Quellspannung; ihre Teilspannungen ergeben zusammen die Quellspannung.",
+        "en": "In series, resistors share the source voltage; their voltage drops add up to the source voltage.",
+        "ru": "В последовательной цепи резисторы делят напряжение источника, а падения напряжения в сумме равны ему."
+      },
+      {
+        "de": "Berechne zuerst den Spannungsabfall am bekannten Teil und ziehe ihn von der Quellspannung ab.",
+        "en": "Find the known voltage drop first, then subtract it from the source voltage.",
+        "ru": "Сначала вычисли известное падение напряжения, затем вычти его из напряжения источника."
+      },
+      {
+        "de": "200 Ω · 0,04 A = 8 V.",
+        "en": "200 Ω · 0.04 A = 8 V.",
+        "ru": "200 Ом · 0,04 А = 8 В."
+      }
+    ],
+    "25": [
+      {
+        "de": "Bei gleichem Widerstand steigt der Strom proportional zur Spannung.",
+        "en": "With resistance unchanged, current increases in proportion to voltage.",
+        "ru": "При неизменном сопротивлении ток пропорционален напряжению."
+      },
+      {
+        "de": "Vergleiche die beiden Zustände mit I = U / R und ändere nur die geforderte Größe.",
+        "en": "Compare both states with I = U / R and change only the requested quantity.",
+        "ru": "Сравни оба состояния по формуле I = U / R и изменяй только заданную величину."
+      },
+      {
+        "de": "Der Widerstand bleibt gleich; nur die Spannung verdoppeln.",
+        "en": "Keep resistance unchanged; double only the voltage.",
+        "ru": "Сопротивление не меняй; удвой только напряжение."
+      }
+    ],
+    "26": [
+      {
+        "de": "Bei konstantem Widerstand ändern sich Spannung und Strom im gleichen Verhältnis.",
+        "en": "At constant resistance, voltage and current change in the same ratio.",
+        "ru": "При постоянном сопротивлении напряжение и ток изменяются в одинаковое число раз."
+      },
+      {
+        "de": "Berechne den neuen Strom aus der neuen Spannung und dem unveränderten Widerstand.",
+        "en": "Calculate the new current from the new voltage and unchanged resistance.",
+        "ru": "Вычисли новый ток по новому напряжению и неизменному сопротивлению."
+      },
+      {
+        "de": "0,03 A halbiert ergibt 0,015 A.",
+        "en": "Half of 0.03 A is 0.015 A.",
+        "ru": "Половина 0,03 А равна 0,015 А."
+      }
+    ],
+    "27": [
+      {
+        "de": "Die Stromstärke hängt sowohl von der Spannung als auch vom Widerstand ab.",
+        "en": "Current depends on both voltage and resistance.",
+        "ru": "Сила тока зависит и от напряжения, и от сопротивления."
+      },
+      {
+        "de": "Prüfe, welche Größe verändert wird, und verwende für den neuen Zustand I = U / R.",
+        "en": "Identify which quantity changes, then use I = U / R for the new state.",
+        "ru": "Определи, какая величина меняется, и используй I = U / R для нового состояния."
+      },
+      {
+        "de": "12/2000 = 0,006 A.",
+        "en": "12/2000 = 0.006 A.",
+        "ru": "12/2000 = 0,006 А."
+      }
+    ],
+    "28": [
+      {
+        "de": "Ein Widerstand begrenzt den Strom; bei gleicher Spannung bedeutet mehr Widerstand weniger Strom.",
+        "en": "A resistor limits current; at the same voltage, more resistance means less current.",
+        "ru": "Резистор ограничивает ток: при том же напряжении большее сопротивление означает меньший ток."
+      },
+      {
+        "de": "Vergleiche den geforderten Strom mit I = U / R und ändere den Widerstand in kleinen Schritten.",
+        "en": "Compare the target current with I = U / R and adjust resistance in small steps.",
+        "ru": "Сравни целевой ток с I = U / R и меняй сопротивление небольшими шагами."
+      },
+      {
+        "de": "Gesamt 300 Ω, davon 100 Ω Lampe: 200 Ω fehlen.",
+        "en": "Total 300 Ω minus the 100 Ω lamp leaves 200 Ω.",
+        "ru": "Всего 300 Ом минус 100 Ом лампы: остаётся 200 Ом."
+      }
+    ],
+    "29": [
+      {
+        "de": "Die elektrische Leistung beschreibt, wie schnell elektrische Energie umgesetzt wird.",
+        "en": "Electrical power describes how quickly electrical energy is transferred.",
+        "ru": "Электрическая мощность показывает, как быстро передаётся энергия."
+      },
+      {
+        "de": "Nutze P = U × I und achte darauf, Spannung und Strom am selben Bauteil zu betrachten.",
+        "en": "Use P = U × I and make sure voltage and current refer to the same component.",
+        "ru": "Используй P = U × I и убедись, что напряжение и ток относятся к одному компоненту."
+      },
+      {
+        "de": "Erst I = 6/300, dann P = 6 · I.",
+        "en": "First I = 6/300, then P = 6 · I.",
+        "ru": "Сначала I = 6/300, затем P = 6 · I."
+      }
+    ],
+    "30": [
+      {
+        "de": "Leistung und Energie sind verschieden: Energie ist Leistung mal Zeit, E = P × t.",
+        "en": "Power and energy are different: energy is power multiplied by time, E = P × t.",
+        "ru": "Мощность и энергия — разные величины: энергия равна мощности, умноженной на время, E = P × t."
+      },
+      {
+        "de": "Setze die Zeit in Sekunden ein, wenn das Ergebnis in Joule angegeben werden soll.",
+        "en": "Use time in seconds when you want the result in joules.",
+        "ru": "Используй время в секундах, если результат нужен в джоулях."
+      },
+      {
+        "de": "R = 9/0,02; zusätzliche passende Widerstände sind erlaubt.",
+        "en": "R = 9/0.02; additional suitable resistors are allowed.",
+        "ru": "R = 9/0,02; дополнительные подходящие резисторы разрешены."
+      }
+    ],
+    "31": [
+      {
+        "de": "Eine Reihenschaltung hat einen gemeinsamen Stromweg und einen gemeinsamen Strom.",
+        "en": "A series circuit has one shared current path and one shared current.",
+        "ru": "В последовательной цепи один общий путь и один общий ток."
+      },
+      {
+        "de": "Verbinde die Bauteile hintereinander und kontrolliere, dass kein Zweig den Weg umgeht.",
+        "en": "Connect the components one after another and check that no branch bypasses the path.",
+        "ru": "Соедини компоненты последовательно и проверь, что ни одна ветвь не обходит путь."
+      },
+      {
+        "de": "Rges = R1 + R2, nicht R1/2.",
+        "en": "Rtotal = R1 + R2, not R1/2.",
+        "ru": "Rобщ = R1 + R2, не R1/2."
+      }
+    ],
+    "32": [
+      {
+        "de": "Der Gesamtwiderstand einer Reihenschaltung ist die Summe der Einzelwiderstände.",
+        "en": "Total resistance in series is the sum of the individual resistances.",
+        "ru": "Общее сопротивление последовательного соединения равно сумме отдельных сопротивлений."
+      },
+      {
+        "de": "Addiere die Widerstände und vergleiche den Wert mit dem berechneten Gesamtstrom.",
+        "en": "Add the resistances and compare the result with the calculated total current.",
+        "ru": "Сложи сопротивления и сравни результат с расчётным общим током."
+      },
+      {
+        "de": "200 Ω sind zwei Drittel von 300 Ω.",
+        "en": "200 Ω is two thirds of 300 Ω.",
+        "ru": "200 Ом — две трети от 300 Ом."
+      }
+    ],
+    "33": [
+      {
+        "de": "Bei einer Reihenschaltung fällt an jedem Widerstand ein Teil der Quellspannung ab.",
+        "en": "In a series circuit, each resistor takes part of the source voltage.",
+        "ru": "В последовательной цепи на каждом резисторе падает часть напряжения источника."
+      },
+      {
+        "de": "Berechne den Gesamtwiderstand, dann den gemeinsamen Strom und daraus die Teilspannung.",
+        "en": "Find total resistance first, then shared current, then the voltage drop across each part.",
+        "ru": "Сначала найди общее сопротивление, затем общий ток и падение напряжения на каждом участке."
+      },
+      {
+        "de": "Es gibt nur einen Weg von der Quelle zurück zur Quelle.",
+        "en": "There is only one path from source back to source.",
+        "ru": "От источника обратно к нему есть только один путь."
+      }
+    ],
+    "34": [
+      {
+        "de": "Bauteile liegen nur dann in Reihe, wenn sie im selben unverzweigten Strompfad liegen.",
+        "en": "Components are in series only when they share the same unbranched current path.",
+        "ru": "Компоненты соединены последовательно, только если находятся на одном неразветвлённом пути тока."
+      },
+      {
+        "de": "Achte auf echte Verbindungen zwischen den Klemmen und auf einen geschlossenen Rückweg zur Quelle.",
+        "en": "Check the actual terminal connections and the complete return path to the source.",
+        "ru": "Проверь соединения клемм и замкнутый обратный путь к источнику."
+      },
+      {
+        "de": "100 + 200 + 300 = 600; I = 12/600 A.",
+        "en": "100 + 200 + 300 = 600; I = 12/600 A.",
+        "ru": "100 + 200 + 300 = 600; I = 12/600 А."
+      }
+    ],
+    "35": [
+      {
+        "de": "Ein zusätzliches Bauteil in Reihe erhöht den Gesamtwiderstand.",
+        "en": "Adding another component in series increases total resistance.",
+        "ru": "Дополнительный компонент последовательно увеличивает общее сопротивление."
+      },
+      {
+        "de": "Addiere alle Widerstände im gemeinsamen Stromweg, auch wenn sie im Bild weit auseinander liegen.",
+        "en": "Add every resistance in the shared path, even if the components are far apart on the workspace.",
+        "ru": "Сложи все сопротивления в общем пути, даже если на поле компоненты находятся далеко друг от друга."
+      },
+      {
+        "de": "U2 = 12 · 300/(100 + 300).",
+        "en": "V2 = 12 · 300/(100 + 300).",
+        "ru": "U2 = 12 · 300/(100 + 300)."
+      }
+    ],
+    "36": [
+      {
+        "de": "Durch alle Bauteile eines unverzweigten Strompfads fließt dieselbe Stromstärke.",
+        "en": "The same current flows through every component in an unbranched path.",
+        "ru": "Через все компоненты неразветвлённого пути течёт одинаковый ток."
+      },
+      {
+        "de": "Prüfe, ob eine Verzweigung oder eine Umgehung den gemeinsamen Weg verändert.",
+        "en": "Check whether a branch or bypass changes the shared path.",
+        "ru": "Проверь, не меняет ли общий путь разветвление или обходное соединение."
+      },
+      {
+        "de": "Lage und Drehrichtung der Bauteile ändern ihre Werte nicht.",
+        "en": "Position and rotation do not change component values.",
+        "ru": "Положение и поворот не меняют номиналы элементов."
+      }
+    ],
+    "37": [
+      {
+        "de": "Eine offene Stelle unterbricht die ganze Reihenschaltung.",
+        "en": "One open connection interrupts the entire series circuit.",
+        "ru": "Один разрыв прерывает всю последовательную цепь."
+      },
+      {
+        "de": "Prüfe den Zustand jedes Schalters und verfolge den Stromweg bis zur Quelle zurück.",
+        "en": "Check each switch and trace the current path all the way back to the source.",
+        "ru": "Проверь каждый выключатель и проследи путь тока обратно к источнику."
+      },
+      {
+        "de": "Nicht beide Lampen direkt an die Batterie legen.",
+        "en": "Do not put both lamps directly across the battery.",
+        "ru": "Не подключай обе лампы прямо поперёк батареи."
+      }
+    ],
+    "38": [
+      {
+        "de": "Eine Parallelschaltung besitzt mehrere Zweige zwischen denselben beiden Knoten.",
+        "en": "A parallel circuit has multiple branches between the same two nodes.",
+        "ru": "В параллельной цепи несколько ветвей соединяют одну и ту же пару узлов."
+      },
+      {
+        "de": "Vergleiche Anfang und Ende jedes Zweigs; beide Enden müssen an den passenden gemeinsamen Knoten liegen.",
+        "en": "Compare both ends of each branch; they must meet the same pair of shared nodes.",
+        "ru": "Сравни оба конца каждой ветви: они должны соединяться с одной и той же парой общих узлов."
+      },
+      {
+        "de": "12/0,02 − 200 = 400 Ω.",
+        "en": "12/0.02 − 200 = 400 Ω.",
+        "ru": "12/0,02 − 200 = 400 Ом."
+      }
+    ],
+    "39": [
+      {
+        "de": "In parallelen Zweigen liegt dieselbe Spannung an, während sich der Strom aufteilt.",
+        "en": "Parallel branches have the same voltage while the current splits between them.",
+        "ru": "В параллельных ветвях одинаковое напряжение, а ток распределяется."
+      },
+      {
+        "de": "Prüfe, dass die Lasten wirklich eigene Zweige bilden und nicht versehentlich in Reihe liegen.",
+        "en": "Check that the loads form separate branches rather than accidentally sitting in series.",
+        "ru": "Проверь, что нагрузки образуют отдельные ветви и случайно не соединены последовательно."
+      },
+      {
+        "de": "Multipliziere jeden Widerstand mit dem gemeinsamen Strom 0,02 A.",
+        "en": "Multiply each resistance by the shared 0.02 A current.",
+        "ru": "Умножь каждое сопротивление на общий ток 0,02 А."
+      }
+    ],
+    "40": [
+      {
+        "de": "Ein zusätzlicher Parallelzweig bietet dem Strom einen weiteren Weg.",
+        "en": "An additional parallel branch gives current another path.",
+        "ru": "Дополнительная параллельная ветвь создаёт для тока новый путь."
+      },
+      {
+        "de": "Achte darauf, dass jede Last an beiden Enden mit den richtigen Knoten verbunden ist.",
+        "en": "Make sure each load is connected at both ends to the correct nodes.",
+        "ru": "Убедись, что оба конца каждой нагрузки подключены к нужным узлам."
+      },
+      {
+        "de": "Die Lampe wird wie ein weiterer Widerstand addiert.",
+        "en": "Add the lamp as another resistor.",
+        "ru": "Лампа складывается как ещё одно сопротивление."
+      }
+    ],
+    "41": [
+      {
+        "de": "In einer Parallelschaltung kann jeder Zweig einen eigenen Verbraucher enthalten.",
+        "en": "Each branch in a parallel circuit can contain its own load.",
+        "ru": "В каждой ветви параллельной цепи может быть собственная нагрузка."
+      },
+      {
+        "de": "Verfolge jeden Zweig separat zwischen den beiden gemeinsamen Knoten.",
+        "en": "Trace each branch separately between the two shared nodes.",
+        "ru": "Проследи каждую ветвь отдельно между двумя общими узлами."
+      },
+      {
+        "de": "Jeder Zweig erhält die vollen 6 V.",
+        "en": "Each branch receives the full 6 V.",
+        "ru": "Каждая ветвь получает полные 6 В."
+      }
+    ],
+    "42": [
+      {
+        "de": "Der Ersatzwiderstand paralleler Widerstände ergibt sich aus der Summe ihrer Kehrwerte.",
+        "en": "Equivalent resistance of parallel resistors comes from adding their reciprocals.",
+        "ru": "Эквивалентное сопротивление параллельных резисторов находят через сумму обратных величин."
+      },
+      {
+        "de": "Berechne 1/R_gesamt = 1/R1 + 1/R2 und prüfe, ob der Gesamtwiderstand kleiner als jeder Einzelwiderstand ist.",
+        "en": "Calculate 1/R_total = 1/R1 + 1/R2 and check that total resistance is below each individual resistance.",
+        "ru": "Вычисли 1/R_общ = 1/R1 + 1/R2 и проверь, что общее сопротивление меньше каждого отдельного."
+      },
+      {
+        "de": "Berechne jeden Zweig einzeln mit I = U/R.",
+        "en": "Calculate each branch separately with I = U/R.",
+        "ru": "Вычисли каждую ветвь отдельно по I = U/R."
+      }
+    ],
+    "43": [
+      {
+        "de": "Der Gesamtstrom einer Parallelschaltung ist die Summe der Zweigströme.",
+        "en": "Total current in parallel is the sum of the branch currents.",
+        "ru": "Общий ток в параллельной цепи равен сумме токов ветвей."
+      },
+      {
+        "de": "Berechne jeden Zweig mit seiner Spannung und seinem Widerstand, dann addiere die Ströme.",
+        "en": "Calculate each branch from its voltage and resistance, then add the currents.",
+        "ru": "Вычисли ток каждой ветви по её напряжению и сопротивлению, затем сложи токи."
+      },
+      {
+        "de": "Beide p-Anschlüsse an einen Quellpol, beide n an den anderen.",
+        "en": "Both p terminals go to one source pole, both n to the other.",
+        "ru": "Оба p к одному полюсу источника, оба n к другому."
+      }
+    ],
+    "44": [
+      {
+        "de": "Eine Zweigstromstärke gehört zu einer bestimmten Last in einem Parallelzweig.",
+        "en": "A branch current belongs to one particular load in a parallel branch.",
+        "ru": "Ток ветви относится к определённой нагрузке в параллельной ветви."
+      },
+      {
+        "de": "Finde den Strom dieses Zweigs mit I = U / R; verwechsle ihn nicht mit dem Gesamtstrom.",
+        "en": "Find that branch current with I = U / R; do not confuse it with total current.",
+        "ru": "Найди ток этой ветви по формуле I = U / R и не путай его с общим током."
+      },
+      {
+        "de": "12/400 = 0,03 A; erst danach die Zweigströme addieren.",
+        "en": "12/400 = 0.03 A; add the branch currents afterwards.",
+        "ru": "12/400 = 0,03 А; затем сложи токи ветвей."
+      }
+    ],
+    "45": [
+      {
+        "de": "Parallele Verbraucher können unabhängig voneinander arbeiten, wenn ihre Zweige eigene Schalter haben.",
+        "en": "Parallel loads can operate independently when their branches have separate switches.",
+        "ru": "Параллельные нагрузки могут работать независимо, если в ветвях стоят отдельные выключатели."
+      },
+      {
+        "de": "Ordne jedem Schalter einen Zweig zu und prüfe, ob ein anderer Zweig dabei geschlossen bleibt.",
+        "en": "Assign a switch to each branch and check that the other branch stays closed.",
+        "ru": "Свяжи каждый выключатель со своей ветвью и проверь, что другая ветвь остаётся замкнутой."
+      },
+      {
+        "de": "Bei drei gleichen Zweigen gilt Rers = R/3.",
+        "en": "For three equal branches, Req = R/3.",
+        "ru": "Для трёх равных ветвей Rэкв = R/3."
+      }
+    ],
+    "46": [
+      {
+        "de": "Die Spannung über jedem Parallelzweig entspricht der Spannung zwischen den gemeinsamen Knoten.",
+        "en": "Voltage across each parallel branch equals the voltage between the shared nodes.",
+        "ru": "Напряжение на каждой параллельной ветви равно напряжению между общими узлами."
+      },
+      {
+        "de": "Schließe das Voltmeter parallel zum Zweig an und prüfe beide Anschlussknoten.",
+        "en": "Connect the voltmeter across the branch and check both connection nodes.",
+        "ru": "Подключи вольтметр параллельно ветви и проверь оба узла подключения."
+      },
+      {
+        "de": "1/Rers = 1/400 + 1/400.",
+        "en": "1/Req = 1/400 + 1/400.",
+        "ru": "1/Rэкв = 1/400 + 1/400."
+      }
+    ],
+    "47": [
+      {
+        "de": "Ein Kurzschluss umgeht die vorgesehene Last über einen nahezu widerstandslosen Weg.",
+        "en": "A short circuit bypasses the intended load through a path with almost no resistance.",
+        "ru": "Короткое замыкание обходит нагрузку по пути с почти нулевым сопротивлением."
+      },
+      {
+        "de": "Suche nach einer direkten Verbindung zwischen den Quellenpolen und entferne den unbeabsichtigten Bypass.",
+        "en": "Look for a direct connection between source terminals and remove the unintended bypass.",
+        "ru": "Найди прямое соединение полюсов источника и удали непреднамеренный обходной путь."
+      },
+      {
+        "de": "R2 = 12/0,02 = 600 Ω.",
+        "en": "R2 = 12/0.02 = 600 Ω.",
+        "ru": "R2 = 12/0,02 = 600 Ом."
+      }
+    ],
+    "48": [
+      {
+        "de": "Bei gleicher Spannung bedeutet ein kleinerer Ersatzwiderstand einen größeren Gesamtstrom.",
+        "en": "At the same voltage, a lower equivalent resistance means more total current.",
+        "ru": "При том же напряжении меньшее эквивалентное сопротивление означает больший общий ток."
+      },
+      {
+        "de": "Berechne zuerst den Gesamtwiderstand aus den Zweigen und dann den Quellenstrom.",
+        "en": "Find the equivalent resistance from the branches first, then calculate source current.",
+        "ru": "Сначала найди эквивалентное сопротивление ветвей, затем вычисли ток источника."
+      },
+      {
+        "de": "P1 = 6²/100 W; keine reale Helligkeitskalibrierung.",
+        "en": "P1 = 6²/100 W; this is not calibrated real brightness.",
+        "ru": "P1 = 6²/100 Вт; реальная яркость не калибруется."
+      }
+    ],
+    "49": [
+      {
+        "de": "Eine Reihenschaltung und eine Parallelschaltung verhalten sich beim Gesamtwiderstand unterschiedlich.",
+        "en": "Series and parallel networks combine resistance in different ways.",
+        "ru": "В последовательном и параллельном соединениях сопротивления складываются по-разному."
+      },
+      {
+        "de": "Fasse zuerst die Teilgruppe zusammen, deren Anschlüsse dieselben Knoten oder denselben Weg teilen.",
+        "en": "Reduce the group whose terminals share the same nodes or path first.",
+        "ru": "Сначала упрости группу, чьи выводы соединены с теми же узлами или одним путём."
+      },
+      {
+        "de": "Die ideale Spannungsquelle hält ihre Spannung konstant.",
+        "en": "The ideal voltage source holds its voltage constant.",
+        "ru": "Идеальный источник сохраняет постоянное напряжение."
+      }
+    ],
+    "50": [
+      {
+        "de": "Bei einer gemischten Schaltung kannst du Teilgruppen schrittweise durch ihren Ersatzwiderstand ersetzen.",
+        "en": "In a combined circuit, reduce one group at a time to its equivalent resistance.",
+        "ru": "В смешанной цепи заменяй отдельные группы эквивалентным сопротивлением по шагам."
+      },
+      {
+        "de": "Markiere zuerst, welche Bauteile wirklich in Reihe oder parallel liegen, bevor du rechnest.",
+        "en": "Identify which components are truly in series or parallel before calculating.",
+        "ru": "Перед расчётом определи, какие компоненты действительно соединены последовательно или параллельно."
+      },
+      {
+        "de": "Addiere die Ströme, nicht die Widerstände.",
+        "en": "Add currents, not resistances.",
+        "ru": "Складывай токи, не сопротивления."
+      }
+    ],
+    "51": [
+      {
+        "de": "Für eine gemischte Schaltung musst du Reihen- und Parallelgruppen in der passenden Reihenfolge vereinfachen.",
+        "en": "A combined circuit needs series and parallel groups reduced in the right order.",
+        "ru": "Смешанную цепь нужно упрощать, последовательно сводя группы и параллельные участки в правильном порядке."
+      },
+      {
+        "de": "Arbeite von einer klar erkennbaren Teilgruppe nach außen und kontrolliere danach den Gesamtwiderstand.",
+        "en": "Start with a clear subnetwork and work outward, then check the total resistance.",
+        "ru": "Начни с понятной части схемы и постепенно переходи к остальной, затем проверь общее сопротивление."
+      },
+      {
+        "de": "200 || 200 = 100 Ω; plus 100 Ω ergibt 200 Ω.",
+        "en": "200 || 200 = 100 Ω; plus 100 Ω makes 200 Ω.",
+        "ru": "200 || 200 = 100 Ом; плюс 100 Ом даёт 200 Ом."
+      }
+    ],
+    "52": [
+      {
+        "de": "Elektrische Leistung ist das Produkt aus Spannung und Stromstärke: P = U × I.",
+        "en": "Electrical power is voltage multiplied by current: P = U × I.",
+        "ru": "Электрическая мощность равна произведению напряжения на ток: P = U × I."
+      },
+      {
+        "de": "Nutze Messwerte desselben Bauteils und achte darauf, dass das Ergebnis in Watt angegeben wird.",
+        "en": "Use readings from the same component and check that the result is in watts.",
+        "ru": "Используй показания одного компонента и проверь, что результат выражен в ваттах."
+      },
+      {
+        "de": "300 || 600 = 200 Ω; die Parallelgruppe erhält 6 V.",
+        "en": "300 || 600 = 200 Ω; the parallel group receives 6 V.",
+        "ru": "300 || 600 = 200 Ом; на параллельной группе 6 В."
+      }
+    ],
+    "53": [
+      {
+        "de": "Die Energie eines Verbrauchers hängt von Leistung und Betriebsdauer ab: E = P × t.",
+        "en": "A load’s energy use depends on power and operating time: E = P × t.",
+        "ru": "Энергия, потребляемая нагрузкой, зависит от мощности и времени работы: E = P × t."
+      },
+      {
+        "de": "Prüfe die Zeiteinheit und wandle sie passend zur gefragten Energieeinheit um.",
+        "en": "Check the time unit and convert it to match the requested energy unit.",
+        "ru": "Проверь единицу времени и переведи её в соответствии с требуемой единицей энергии."
+      },
+      {
+        "de": "Erst 100 + 200, danach 300 || 300.",
+        "en": "First 100 + 200, then 300 || 300.",
+        "ru": "Сначала 100 + 200, затем 300 || 300."
+      }
+    ],
+    "54": [
+      {
+        "de": "Nicht jede Schaltung benötigt gleich viel Energie; Leistung und Nutzungszeit bestimmen den Verbrauch.",
+        "en": "Circuits do not all use the same energy; power and operating time determine consumption.",
+        "ru": "Цепи расходуют разную энергию; потребление зависит от мощности и времени работы."
+      },
+      {
+        "de": "Vergleiche die Verbraucher anhand von P = U × I und berücksichtige, wie lange sie eingeschaltet sind.",
+        "en": "Compare loads using P = U × I and account for how long each is switched on.",
+        "ru": "Сравни нагрузки по формуле P = U × I и учти, как долго каждая включена."
+      },
+      {
+        "de": "Die zusätzliche 200-Ω-Last halbiert den unteren Ersatzwiderstand.",
+        "en": "The added 200 Ω load halves the lower equivalent resistance.",
+        "ru": "Дополнительная нагрузка 200 Ом вдвое уменьшает нижнее эквивалентное сопротивление."
+      }
+    ],
+    "55": [
+      {
+        "de": "Eine Sicherung reagiert auf die Stromstärke, nicht auf die räumliche Position eines Bauteils.",
+        "en": "A fuse responds to current, not to where a component is drawn on the workspace.",
+        "ru": "Предохранитель реагирует на силу тока, а не на положение компонента на поле."
+      },
+      {
+        "de": "Baue das Schutzgerät in den Stromweg ein und vergleiche den Strom mit seinem Nennwert.",
+        "en": "Place the protective device in the current path and compare current with its rating.",
+        "ru": "Включи защитное устройство в путь тока и сравни ток с его номиналом."
+      },
+      {
+        "de": "Die Parallelgruppe hat 100 Ω, zusammen mit 200 Ω also 300 Ω.",
+        "en": "The parallel group is 100 Ω, plus 200 Ω gives 300 Ω.",
+        "ru": "Параллельная группа — 100 Ом, плюс 200 Ом даёт 300 Ом."
+      }
+    ],
+    "56": [
+      {
+        "de": "Ein Multimeter muss auf die richtige Messgröße und einen passenden Messbereich eingestellt sein.",
+        "en": "A multimeter needs the correct measurement mode and a suitable range.",
+        "ru": "Мультиметр нужно настроить на нужную величину и подходящий диапазон."
+      },
+      {
+        "de": "Wähle für Strom die Reihenschaltung und für Spannung den Parallelanschluss; achte auf eine gültige Anzeige.",
+        "en": "Use a series connection for current and a parallel connection for voltage; check that the reading is in range.",
+        "ru": "Для измерения тока подключай прибор последовательно, для напряжения — параллельно; проверь диапазон."
+      },
+      {
+        "de": "200 || 400 = 133,333… Ω.",
+        "en": "200 || 400 = 133.333… Ω.",
+        "ru": "200 || 400 = 133,333… Ом."
+      }
+    ],
+    "57": [
+      {
+        "de": "Fehlersuche wird einfacher, wenn du jeweils nur eine Verbindung oder Einstellung veränderst.",
+        "en": "Troubleshooting is easier when you change only one connection or setting at a time.",
+        "ru": "Поиск неисправности проще, если менять только одно соединение или настройку за раз."
+      },
+      {
+        "de": "Lies die Diagnose und vergleiche den Stromweg, Messbereich und Schutzwert mit dem Missionsziel.",
+        "en": "Read the diagnostics and compare the current path, meter range, and protection rating with the objective.",
+        "ru": "Прочитай диагностику и сравни путь тока, диапазон прибора и номинал защиты с целью задания."
+      },
+      {
+        "de": "9/(100 + 200) = 0,03 A.",
+        "en": "9/(100 + 200) = 0.03 A.",
+        "ru": "9/(100 + 200) = 0,03 А."
+      }
+    ]
+  }
+}

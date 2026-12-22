@@ -38,6 +38,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/register", "/api/auth/login", "/api/health").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/game/campaign", "/api/game/campaign/*", "/api/game/components").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/game/validate").permitAll()
                 .requestMatchers("/api/**").authenticated()
                 .anyRequest().permitAll()
             )

@@ -1,0 +1,5242 @@
+{
+  "version": 1,
+  "levels": [
+    {
+      "id": 15,
+      "chapterId": 2,
+      "kind": "circuit",
+      "difficulty": 2,
+      "xpReward": 55,
+      "prerequisites": [
+        14
+      ],
+      "title": {
+        "de": "Halbe Spannung messen",
+        "en": "Measure half the voltage",
+        "ru": "Измерить половину напряжения"
+      },
+      "description": {
+        "de": "Gleiche Reihenwiderstände teilen die Spannung gleich auf.",
+        "en": "Equal series resistances share voltage equally.",
+        "ru": "Равные последовательные сопротивления делят напряжение поровну."
+      },
+      "instructions": {
+        "de": "Verbinde zwei 100-Ω-Widerstände in Reihe an 6 V; miss an r2.",
+        "en": "Put two 100 Ω resistors in series at 6 V; measure r2.",
+        "ru": "Соедини два резистора 100 Ом последовательно к 6 В; измерь r2."
+      },
+      "objectives": {
+        "de": "3 V an r2 und am Voltmeter.",
+        "en": "Obtain 3 V across r2 and the voltmeter.",
+        "ru": "Получи 3 В на r2 и вольтметре."
+      },
+      "hints": [
+        {
+          "de": "Bei Widerständen in Reihe teilt sich die Quellspannung auf die Bauteile auf.",
+          "en": "In a series circuit, the source voltage is shared across the resistors.",
+          "ru": "В последовательной цепи напряжение источника распределяется между сопротивлениями."
+        },
+        {
+          "de": "Das Voltmeter gehört parallel zum gesuchten Widerstand. Prüfe danach, ob der Messwert zur Spannungsteilung passt.",
+          "en": "Connect the voltmeter across the target resistor, then check whether the reading matches the voltage division.",
+          "ru": "Подключи вольтметр параллельно нужному резистору и проверь, соответствует ли показание делению напряжения."
+        },
+        {
+          "de": "Das Voltmeter überbrückt nur r2, nicht beide Widerstände.",
+          "en": "The voltmeter spans r2 only, not both resistors.",
+          "ru": "Вольтметр охватывает только r2, не оба резистора."
+        }
+      ],
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 2,
+        "voltmeter": 1
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "ammeter",
+        "voltmeter",
+        "switch"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 80,
+            "y": 260,
+            "rotation": 0,
+            "params": {
+              "voltage": 6
+            }
+          },
+          {
+            "id": "r1",
+            "type": "resistor",
+            "x": 260,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 100
+            }
+          },
+          {
+            "id": "r2",
+            "type": "resistor",
+            "x": 460,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 100
+            }
+          },
+          {
+            "id": "meter",
+            "type": "voltmeter",
+            "x": 460,
+            "y": 320,
+            "rotation": 0,
+            "params": {
+              "resistance": 1000000000
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "series",
+          "componentIds": [
+            "r1",
+            "r2"
+          ]
+        },
+        {
+          "kind": "voltage",
+          "componentId": "r2",
+          "value": 3,
+          "tolerance": 0.02
+        },
+        {
+          "kind": "voltage",
+          "componentId": "meter",
+          "value": 3,
+          "tolerance": 0.02
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.03,
+          "tolerance": 0.001
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 21,
+      "chapterId": 3,
+      "kind": "circuit",
+      "difficulty": 2,
+      "xpReward": 65,
+      "prerequisites": [
+        20
+      ],
+      "title": {
+        "de": "Strom berechnen: I = U/R",
+        "en": "Calculate current: I = U/R",
+        "ru": "Вычислить ток: I = U/R"
+      },
+      "description": {
+        "de": "Das Ohmsche Gesetz verbindet drei Größen.",
+        "en": "Ohm's law links three quantities.",
+        "ru": "Закон Ома связывает три величины."
+      },
+      "instructions": {
+        "de": "Berechne den Strom für 6 V und 100 Ω, dann verdrahte.",
+        "en": "Calculate the current for 6 V and 100 Ω, then wire it.",
+        "ru": "Вычисли ток для 6 В и 100 Ом, затем собери цепь."
+      },
+      "objectives": {
+        "de": "0,06 A durch den Widerstand.",
+        "en": "Carry 0.06 A through the resistor.",
+        "ru": "Получи 0,06 А через резистор."
+      },
+      "hints": [
+        {
+          "de": "Das Ohmsche Gesetz verbindet Spannung, Widerstand und Stromstärke: U = R × I.",
+          "en": "Ohm’s law links voltage, resistance, and current: U = R × I.",
+          "ru": "Закон Ома связывает напряжение, сопротивление и ток: U = R × I."
+        },
+        {
+          "de": "Notiere die bekannten Größen mit Einheiten und stelle die Formel nach der gesuchten Größe um.",
+          "en": "Write down the known quantities with units, then rearrange the formula for the unknown.",
+          "ru": "Запиши известные величины с единицами и вырази из формулы искомую величину."
+        },
+        {
+          "de": "6/100 = 0,06 A = 60 mA.",
+          "en": "6/100 = 0.06 A = 60 mA.",
+          "ru": "6/100 = 0,06 А = 60 мА."
+        }
+      ],
+      "calculation": {
+        "quantity": "current",
+        "answer": 0.06,
+        "tolerance": 0.001,
+        "unit": "A"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 1
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 120,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 6
+            }
+          },
+          {
+            "id": "load",
+            "type": "resistor",
+            "x": 420,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "resistance": 100
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "powered",
+          "type": "resistor",
+          "count": 1
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.06,
+          "tolerance": 0.001
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 22,
+      "chapterId": 3,
+      "kind": "circuit",
+      "difficulty": 2,
+      "xpReward": 65,
+      "prerequisites": [
+        21
+      ],
+      "title": {
+        "de": "Widerstand berechnen: R = U/I",
+        "en": "Calculate resistance: R = U/I",
+        "ru": "Вычислить сопротивление: R = U/I"
+      },
+      "description": {
+        "de": "Ein Zielstrom legt bei fester Spannung den Widerstand fest.",
+        "en": "At fixed voltage a target current determines resistance.",
+        "ru": "При заданном напряжении целевой ток определяет сопротивление."
+      },
+      "instructions": {
+        "de": "Stelle den Widerstand für 20 mA an 6 V ein und verbinde ihn.",
+        "en": "Set the resistor for 20 mA at 6 V and connect it.",
+        "ru": "Настрой резистор на 20 мА при 6 В и подключи."
+      },
+      "objectives": {
+        "de": "Die Quelle liefert 0,02 A.",
+        "en": "The source supplies 0.02 A.",
+        "ru": "Источник отдаёт 0,02 А."
+      },
+      "hints": [
+        {
+          "de": "Das Ohmsche Gesetz kann nach jeder Größe umgestellt werden: U = R × I, I = U / R, R = U / I.",
+          "en": "Ohm’s law can be rearranged for any quantity: U = R × I, I = U / R, R = U / I.",
+          "ru": "Закон Ома можно выразить для любой величины: U = R × I, I = U / R, R = U / I."
+        },
+        {
+          "de": "Setze nur Werte in passenden Einheiten ein und prüfe, ob die Einheit deines Ergebnisses stimmt.",
+          "en": "Substitute values in consistent units and check that the result has the expected unit.",
+          "ru": "Подставляй величины в согласованных единицах и проверь единицу результата."
+        },
+        {
+          "de": "R = 6/0,02 = 300 Ω.",
+          "en": "R = 6/0.02 = 300 Ω.",
+          "ru": "R = 6/0,02 = 300 Ом."
+        }
+      ],
+      "calculation": {
+        "quantity": "resistance",
+        "answer": 300,
+        "tolerance": 1,
+        "unit": "Ω"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 1
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 120,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 6
+            }
+          },
+          {
+            "id": "load",
+            "type": "resistor",
+            "x": 420,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "resistance": 100
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "powered",
+          "type": "resistor",
+          "count": 1
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.02,
+          "tolerance": 0.0005
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 23,
+      "chapterId": 3,
+      "kind": "circuit",
+      "difficulty": 2,
+      "xpReward": 70,
+      "prerequisites": [
+        22
+      ],
+      "title": {
+        "de": "Zielstrom: dreißig Milliampere",
+        "en": "Target current: thirty milliamperes",
+        "ru": "Целевой ток: тридцать миллиампер"
+      },
+      "description": {
+        "de": "Eine Vorhersage wird mit einem echten Stromkreis verglichen.",
+        "en": "Compare a prediction with an actual circuit.",
+        "ru": "Сравни прогноз с результатом собранной цепи."
+      },
+      "instructions": {
+        "de": "Berechne und erzeuge den Strom durch 300 Ω an 9 V.",
+        "en": "Calculate and produce the current through 300 Ω at 9 V.",
+        "ru": "Вычисли и получи ток через 300 Ом при 9 В."
+      },
+      "objectives": {
+        "de": "Quellenstrom 0,03 A mit maximal 0,0005 A Abweichung.",
+        "en": "Source current 0.03 A within 0.0005 A.",
+        "ru": "Ток источника 0,03 А с отклонением не более 0,0005 А."
+      },
+      "hints": [
+        {
+          "de": "Für einen Zielstrom gilt bei einer einzelnen ohmschen Last: R = U / I.",
+          "en": "For a target current through one ohmic load, use R = U / I.",
+          "ru": "Для заданного тока через омическую нагрузку используй R = U / I."
+        },
+        {
+          "de": "Wandle Milliampere zuerst in Ampere um und vergleiche danach Simulation und Rechnung.",
+          "en": "Convert milliamperes to amperes first, then compare the simulation with your calculation.",
+          "ru": "Сначала переведи миллиамперы в амперы, затем сравни расчёт с симуляцией."
+        },
+        {
+          "de": "9/300 A entspricht 30 mA.",
+          "en": "9/300 A equals 30 mA.",
+          "ru": "9/300 А равняется 30 мА."
+        }
+      ],
+      "calculation": {
+        "quantity": "current",
+        "answer": 0.03,
+        "tolerance": 0.0005,
+        "unit": "A"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 1
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 120,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 9
+            }
+          },
+          {
+            "id": "load",
+            "type": "resistor",
+            "x": 420,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "resistance": 300
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "powered",
+          "type": "resistor",
+          "count": 1
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.03,
+          "tolerance": 0.0005
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 24,
+      "chapterId": 3,
+      "kind": "circuit",
+      "difficulty": 2,
+      "xpReward": 70,
+      "prerequisites": [
+        23
+      ],
+      "title": {
+        "de": "Die fehlende Spannung",
+        "en": "The missing voltage",
+        "ru": "Недостающее напряжение"
+      },
+      "description": {
+        "de": "U = R · I bestimmt die benötigte Quellenspannung.",
+        "en": "U = R · I determines the required source voltage.",
+        "ru": "U = R · I определяет нужное напряжение источника."
+      },
+      "instructions": {
+        "de": "Stelle die Quelle für 0,04 A durch 200 Ω ein.",
+        "en": "Set the source for 0.04 A through 200 Ω.",
+        "ru": "Настрой источник на 0,04 А через 200 Ом."
+      },
+      "objectives": {
+        "de": "8 V an der Last und 0,04 A Quellenstrom.",
+        "en": "Reach 8 V across the load and 0.04 A source current.",
+        "ru": "Получи 8 В на нагрузке и ток источника 0,04 А."
+      },
+      "hints": [
+        {
+          "de": "In einer Reihenschaltung teilen Widerstände die Quellspannung; ihre Teilspannungen ergeben zusammen die Quellspannung.",
+          "en": "In series, resistors share the source voltage; their voltage drops add up to the source voltage.",
+          "ru": "В последовательной цепи резисторы делят напряжение источника, а падения напряжения в сумме равны ему."
+        },
+        {
+          "de": "Berechne zuerst den Spannungsabfall am bekannten Teil und ziehe ihn von der Quellspannung ab.",
+          "en": "Find the known voltage drop first, then subtract it from the source voltage.",
+          "ru": "Сначала вычисли известное падение напряжения, затем вычти его из напряжения источника."
+        },
+        {
+          "de": "200 Ω · 0,04 A = 8 V.",
+          "en": "200 Ω · 0.04 A = 8 V.",
+          "ru": "200 Ом · 0,04 А = 8 В."
+        }
+      ],
+      "calculation": {
+        "quantity": "voltage",
+        "answer": 8,
+        "tolerance": 0.02,
+        "unit": "V"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 1
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "ammeter",
+        "voltmeter",
+        "fuse",
+        "switch"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 120,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 4
+            }
+          },
+          {
+            "id": "load",
+            "type": "resistor",
+            "x": 420,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "resistance": 200
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "voltage",
+          "componentId": "load",
+          "value": 8,
+          "tolerance": 0.02
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.04,
+          "tolerance": 0.001
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 25,
+      "chapterId": 3,
+      "kind": "circuit",
+      "difficulty": 2,
+      "xpReward": 70,
+      "prerequisites": [
+        24
+      ],
+      "title": {
+        "de": "Doppelte Spannung, doppelter Strom",
+        "en": "Double voltage, double current",
+        "ru": "Двойное напряжение, двойной ток"
+      },
+      "description": {
+        "de": "Bei konstantem R ist I proportional zu U.",
+        "en": "At constant R, I is proportional to V.",
+        "ru": "При постоянном R ток пропорционален напряжению."
+      },
+      "instructions": {
+        "de": "Erhöhe 3 V auf 6 V bei 150 Ω und verbinde die Last.",
+        "en": "Raise 3 V to 6 V at 150 Ω and connect the load.",
+        "ru": "Увеличь 3 В до 6 В при 150 Ом и подключи нагрузку."
+      },
+      "objectives": {
+        "de": "Aus 0,02 A werden 0,04 A.",
+        "en": "Change 0.02 A into 0.04 A.",
+        "ru": "Вместо 0,02 А получи 0,04 А."
+      },
+      "hints": [
+        {
+          "de": "Bei gleichem Widerstand steigt der Strom proportional zur Spannung.",
+          "en": "With resistance unchanged, current increases in proportion to voltage.",
+          "ru": "При неизменном сопротивлении ток пропорционален напряжению."
+        },
+        {
+          "de": "Vergleiche die beiden Zustände mit I = U / R und ändere nur die geforderte Größe.",
+          "en": "Compare both states with I = U / R and change only the requested quantity.",
+          "ru": "Сравни оба состояния по формуле I = U / R и изменяй только заданную величину."
+        },
+        {
+          "de": "Der Widerstand bleibt gleich; nur die Spannung verdoppeln.",
+          "en": "Keep resistance unchanged; double only the voltage.",
+          "ru": "Сопротивление не меняй; удвой только напряжение."
+        }
+      ],
+      "calculation": {
+        "quantity": "current",
+        "answer": 0.04,
+        "tolerance": 0.001,
+        "unit": "A"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 1
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 120,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 3
+            }
+          },
+          {
+            "id": "load",
+            "type": "resistor",
+            "x": 420,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "resistance": 150
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "parameter",
+          "componentId": "load",
+          "param": "resistance",
+          "value": 150
+        },
+        {
+          "kind": "voltage",
+          "componentId": "load",
+          "value": 6,
+          "tolerance": 0.02
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.04,
+          "tolerance": 0.001
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 26,
+      "chapterId": 3,
+      "kind": "circuit",
+      "difficulty": 2,
+      "xpReward": 75,
+      "prerequisites": [
+        25
+      ],
+      "title": {
+        "de": "Doppelter Widerstand, halber Strom",
+        "en": "Double resistance, half current",
+        "ru": "Двойное сопротивление, половина тока"
+      },
+      "description": {
+        "de": "Bei fester Spannung sinkt I umgekehrt proportional zu R.",
+        "en": "At fixed voltage current is inversely proportional to resistance.",
+        "ru": "При постоянном напряжении ток обратно пропорционален сопротивлению."
+      },
+      "instructions": {
+        "de": "Verdopple 300 Ω an 9 V, ohne die Quelle zu ändern.",
+        "en": "Double 300 Ω at 9 V without changing the source.",
+        "ru": "Удвой 300 Ом при 9 В, не меняя источник."
+      },
+      "objectives": {
+        "de": "600 Ω Last und 15 mA Quellenstrom.",
+        "en": "Reach a 600 Ω load and 15 mA source current.",
+        "ru": "Получи нагрузку 600 Ом и ток источника 15 мА."
+      },
+      "hints": [
+        {
+          "de": "Bei konstantem Widerstand ändern sich Spannung und Strom im gleichen Verhältnis.",
+          "en": "At constant resistance, voltage and current change in the same ratio.",
+          "ru": "При постоянном сопротивлении напряжение и ток изменяются в одинаковое число раз."
+        },
+        {
+          "de": "Berechne den neuen Strom aus der neuen Spannung und dem unveränderten Widerstand.",
+          "en": "Calculate the new current from the new voltage and unchanged resistance.",
+          "ru": "Вычисли новый ток по новому напряжению и неизменному сопротивлению."
+        },
+        {
+          "de": "0,03 A halbiert ergibt 0,015 A.",
+          "en": "Half of 0.03 A is 0.015 A.",
+          "ru": "Половина 0,03 А равна 0,015 А."
+        }
+      ],
+      "calculation": {
+        "quantity": "current",
+        "answer": 0.015,
+        "tolerance": 0.0003,
+        "unit": "A"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 1
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 120,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 9
+            }
+          },
+          {
+            "id": "load",
+            "type": "resistor",
+            "x": 420,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "resistance": 300
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "parameter",
+          "componentId": "source",
+          "param": "voltage",
+          "value": 9
+        },
+        {
+          "kind": "equivalentResistance",
+          "value": 600,
+          "tolerance": 1
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.015,
+          "tolerance": 0.0003
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 27,
+      "chapterId": 3,
+      "kind": "circuit",
+      "difficulty": 2,
+      "xpReward": 75,
+      "prerequisites": [
+        26
+      ],
+      "title": {
+        "de": "Kiloohm verstehen",
+        "en": "Understand kilohms",
+        "ru": "Понять килоомы"
+      },
+      "description": {
+        "de": "2 kΩ sind 2000 Ω; das Präfix gehört zur Rechnung.",
+        "en": "2 kΩ is 2000 Ω; include the prefix in calculations.",
+        "ru": "2 кОм — это 2000 Ом; учитывай приставку в расчёте."
+      },
+      "instructions": {
+        "de": "Verbinde 2 kΩ mit 12 V und berechne den Strom in A.",
+        "en": "Connect 2 kΩ to 12 V and calculate current in A.",
+        "ru": "Подключи 2 кОм к 12 В и вычисли ток в А."
+      },
+      "objectives": {
+        "de": "Ein Strom von 6 mA.",
+        "en": "Produce a current of 6 mA.",
+        "ru": "Получи ток 6 мА."
+      },
+      "hints": [
+        {
+          "de": "Die Stromstärke hängt sowohl von der Spannung als auch vom Widerstand ab.",
+          "en": "Current depends on both voltage and resistance.",
+          "ru": "Сила тока зависит и от напряжения, и от сопротивления."
+        },
+        {
+          "de": "Prüfe, welche Größe verändert wird, und verwende für den neuen Zustand I = U / R.",
+          "en": "Identify which quantity changes, then use I = U / R for the new state.",
+          "ru": "Определи, какая величина меняется, и используй I = U / R для нового состояния."
+        },
+        {
+          "de": "12/2000 = 0,006 A.",
+          "en": "12/2000 = 0.006 A.",
+          "ru": "12/2000 = 0,006 А."
+        }
+      ],
+      "calculation": {
+        "quantity": "current",
+        "answer": 0.006,
+        "tolerance": 0.0001,
+        "unit": "A"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 1
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 120,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 12
+            }
+          },
+          {
+            "id": "load",
+            "type": "resistor",
+            "x": 420,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "resistance": 2000
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "powered",
+          "type": "resistor",
+          "count": 1
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.006,
+          "tolerance": 0.0001
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 28,
+      "chapterId": 3,
+      "kind": "circuit",
+      "difficulty": 3,
+      "xpReward": 80,
+      "prerequisites": [
+        27
+      ],
+      "title": {
+        "de": "Den Strom fein einstellen",
+        "en": "Tune the current",
+        "ru": "Точная настройка тока"
+      },
+      "description": {
+        "de": "Unser zweipoliger Stellwiderstand ist kein dreipoliger Spannungsteiler.",
+        "en": "Our two-terminal variable resistor is not a three-terminal divider.",
+        "ru": "Наш двухполюсный реостат — не трёхполюсный делитель."
+      },
+      "instructions": {
+        "de": "Stelle resistance so ein, dass die 100-Ω-Lampe an 9 V 30 mA führt.",
+        "en": "Adjust resistance so the 100 Ω lamp carries 30 mA at 9 V.",
+        "ru": "Настрой resistance, чтобы через лампу 100 Ом при 9 В шло 30 мА."
+      },
+      "objectives": {
+        "de": "Stellwiderstand und Lampe in Reihe bei 0,03 A.",
+        "en": "Run variable resistor and lamp in series at 0.03 A.",
+        "ru": "Реостат и лампа последовательно при 0,03 А."
+      },
+      "hints": [
+        {
+          "de": "Ein Widerstand begrenzt den Strom; bei gleicher Spannung bedeutet mehr Widerstand weniger Strom.",
+          "en": "A resistor limits current; at the same voltage, more resistance means less current.",
+          "ru": "Резистор ограничивает ток: при том же напряжении большее сопротивление означает меньший ток."
+        },
+        {
+          "de": "Vergleiche den geforderten Strom mit I = U / R und ändere den Widerstand in kleinen Schritten.",
+          "en": "Compare the target current with I = U / R and adjust resistance in small steps.",
+          "ru": "Сравни целевой ток с I = U / R и меняй сопротивление небольшими шагами."
+        },
+        {
+          "de": "Gesamt 300 Ω, davon 100 Ω Lampe: 200 Ω fehlen.",
+          "en": "Total 300 Ω minus the 100 Ω lamp leaves 200 Ω.",
+          "ru": "Всего 300 Ом минус 100 Ом лампы: остаётся 200 Ом."
+        }
+      ],
+      "calculation": {
+        "quantity": "resistance",
+        "answer": 200,
+        "tolerance": 1,
+        "unit": "Ω"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "potentiometer": 1,
+        "bulb": 1
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse",
+        "potentiometer"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 100,
+            "y": 250,
+            "rotation": 0,
+            "params": {
+              "voltage": 9
+            }
+          },
+          {
+            "id": "adjust",
+            "type": "potentiometer",
+            "x": 300,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 100
+            }
+          },
+          {
+            "id": "load",
+            "type": "bulb",
+            "x": 500,
+            "y": 250,
+            "rotation": 0,
+            "params": {
+              "resistance": 100
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "series",
+          "componentIds": [
+            "adjust",
+            "load"
+          ]
+        },
+        {
+          "kind": "powered",
+          "type": "bulb",
+          "count": 1
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.03,
+          "tolerance": 0.0005
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 29,
+      "chapterId": 3,
+      "kind": "circuit",
+      "difficulty": 3,
+      "xpReward": 80,
+      "prerequisites": [
+        28
+      ],
+      "title": {
+        "de": "Leistung ist nicht Strom",
+        "en": "Power is not current",
+        "ru": "Мощность — не ток"
+      },
+      "description": {
+        "de": "P = U · I wird in Watt gemessen, nicht in Ampere.",
+        "en": "P = U · I is measured in watts, not amperes.",
+        "ru": "P = U · I измеряется в ваттах, не в амперах."
+      },
+      "instructions": {
+        "de": "Baue 6 V an 300 Ω und berechne die elektrische Leistung.",
+        "en": "Build 6 V across 300 Ω and calculate electrical power.",
+        "ru": "Подай 6 В на 300 Ом и вычисли электрическую мощность."
+      },
+      "objectives": {
+        "de": "0,02 A und damit 0,12 W an der Last.",
+        "en": "Reach 0.02 A, hence 0.12 W at the load.",
+        "ru": "Получи 0,02 А, то есть 0,12 Вт в нагрузке."
+      },
+      "hints": [
+        {
+          "de": "Die elektrische Leistung beschreibt, wie schnell elektrische Energie umgesetzt wird.",
+          "en": "Electrical power describes how quickly electrical energy is transferred.",
+          "ru": "Электрическая мощность показывает, как быстро передаётся энергия."
+        },
+        {
+          "de": "Nutze P = U × I und achte darauf, Spannung und Strom am selben Bauteil zu betrachten.",
+          "en": "Use P = U × I and make sure voltage and current refer to the same component.",
+          "ru": "Используй P = U × I и убедись, что напряжение и ток относятся к одному компоненту."
+        },
+        {
+          "de": "Erst I = 6/300, dann P = 6 · I.",
+          "en": "First I = 6/300, then P = 6 · I.",
+          "ru": "Сначала I = 6/300, затем P = 6 · I."
+        }
+      ],
+      "calculation": {
+        "quantity": "power",
+        "answer": 0.12,
+        "tolerance": 0.002,
+        "unit": "W"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 1
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse",
+        "potentiometer"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 120,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 6
+            }
+          },
+          {
+            "id": "load",
+            "type": "resistor",
+            "x": 420,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "resistance": 300
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "voltage",
+          "componentId": "load",
+          "value": 6,
+          "tolerance": 0.02
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "load",
+          "value": 0.02,
+          "tolerance": 0.0005
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 30,
+      "chapterId": 3,
+      "kind": "circuit",
+      "difficulty": 3,
+      "xpReward": 100,
+      "prerequisites": [
+        29
+      ],
+      "title": {
+        "de": "Entwurf für zwanzig Milliampere",
+        "en": "Design for twenty milliamperes",
+        "ru": "Проект на двадцать миллиампер"
+      },
+      "description": {
+        "de": "Aus einem Sollstrom wird ein Bauteilwert.",
+        "en": "Turn a current specification into a component value.",
+        "ru": "Преобразуй требуемый ток в номинал элемента."
+      },
+      "instructions": {
+        "de": "Wähle bei 9 V einen Widerstand für genau 20 mA.",
+        "en": "Choose a resistance for exactly 20 mA at 9 V.",
+        "ru": "Выбери сопротивление ровно для 20 мА при 9 В."
+      },
+      "objectives": {
+        "de": "450 Ω Ersatzwiderstand und 0,02 A.",
+        "en": "Obtain 450 Ω equivalent resistance and 0.02 A.",
+        "ru": "Получи эквивалентное сопротивление 450 Ом и ток 0,02 А."
+      },
+      "hints": [
+        {
+          "de": "Leistung und Energie sind verschieden: Energie ist Leistung mal Zeit, E = P × t.",
+          "en": "Power and energy are different: energy is power multiplied by time, E = P × t.",
+          "ru": "Мощность и энергия — разные величины: энергия равна мощности, умноженной на время, E = P × t."
+        },
+        {
+          "de": "Setze die Zeit in Sekunden ein, wenn das Ergebnis in Joule angegeben werden soll.",
+          "en": "Use time in seconds when you want the result in joules.",
+          "ru": "Используй время в секундах, если результат нужен в джоулях."
+        },
+        {
+          "de": "R = 9/0,02; zusätzliche passende Widerstände sind erlaubt.",
+          "en": "R = 9/0.02; additional suitable resistors are allowed.",
+          "ru": "R = 9/0,02; дополнительные подходящие резисторы разрешены."
+        }
+      ],
+      "calculation": {
+        "quantity": "resistance",
+        "answer": 450,
+        "tolerance": 1,
+        "unit": "Ω"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 1
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse",
+        "potentiometer"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 120,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 9
+            }
+          },
+          {
+            "id": "load",
+            "type": "resistor",
+            "x": 420,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "resistance": 150
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "powered",
+          "type": "resistor",
+          "count": 1
+        },
+        {
+          "kind": "equivalentResistance",
+          "value": 450,
+          "tolerance": 1
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.02,
+          "tolerance": 0.0005
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 31,
+      "chapterId": 4,
+      "kind": "circuit",
+      "difficulty": 2,
+      "xpReward": 75,
+      "prerequisites": [
+        30
+      ],
+      "title": {
+        "de": "Zwei gleiche Widerstände",
+        "en": "Two equal resistors",
+        "ru": "Два равных резистора"
+      },
+      "description": {
+        "de": "In Reihe addieren sich Widerstände.",
+        "en": "Resistances add in series.",
+        "ru": "Последовательные сопротивления складываются."
+      },
+      "instructions": {
+        "de": "Schalte zweimal 100 Ω in Reihe an 6 V.",
+        "en": "Connect two 100 Ω resistors in series to 6 V.",
+        "ru": "Включи два резистора 100 Ом последовательно к 6 В."
+      },
+      "objectives": {
+        "de": "200 Ω insgesamt und 30 mA.",
+        "en": "Obtain 200 Ω total and 30 mA.",
+        "ru": "Получи всего 200 Ом и 30 мА."
+      },
+      "hints": [
+        {
+          "de": "Eine Reihenschaltung hat einen gemeinsamen Stromweg und einen gemeinsamen Strom.",
+          "en": "A series circuit has one shared current path and one shared current.",
+          "ru": "В последовательной цепи один общий путь и один общий ток."
+        },
+        {
+          "de": "Verbinde die Bauteile hintereinander und kontrolliere, dass kein Zweig den Weg umgeht.",
+          "en": "Connect the components one after another and check that no branch bypasses the path.",
+          "ru": "Соедини компоненты последовательно и проверь, что ни одна ветвь не обходит путь."
+        },
+        {
+          "de": "Rges = R1 + R2, nicht R1/2.",
+          "en": "Rtotal = R1 + R2, not R1/2.",
+          "ru": "Rобщ = R1 + R2, не R1/2."
+        }
+      ],
+      "calculation": {
+        "quantity": "resistance",
+        "answer": 200,
+        "tolerance": 1,
+        "unit": "Ω"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 2
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse",
+        "potentiometer"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 100,
+            "y": 250,
+            "rotation": 0,
+            "params": {
+              "voltage": 6
+            }
+          },
+          {
+            "id": "r1",
+            "type": "resistor",
+            "x": 300,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 100
+            }
+          },
+          {
+            "id": "r2",
+            "type": "resistor",
+            "x": 500,
+            "y": 250,
+            "rotation": 0,
+            "params": {
+              "resistance": 100
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "series",
+          "componentIds": [
+            "r1",
+            "r2"
+          ]
+        },
+        {
+          "kind": "equivalentResistance",
+          "value": 200,
+          "tolerance": 1
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.03,
+          "tolerance": 0.0005
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 32,
+      "chapterId": 4,
+      "kind": "circuit",
+      "difficulty": 2,
+      "xpReward": 75,
+      "prerequisites": [
+        31
+      ],
+      "title": {
+        "de": "Ungleiche Spannungsteilung",
+        "en": "Unequal voltage division",
+        "ru": "Неравное деление напряжения"
+      },
+      "description": {
+        "de": "Der größere Reihenwiderstand erhält mehr Spannung.",
+        "en": "The larger series resistor gets more voltage.",
+        "ru": "На большем последовательном сопротивлении больше напряжение."
+      },
+      "instructions": {
+        "de": "Verbinde 100 Ω und 200 Ω in Reihe an 9 V.",
+        "en": "Connect 100 Ω and 200 Ω in series to 9 V.",
+        "ru": "Соедини 100 Ом и 200 Ом последовательно к 9 В."
+      },
+      "objectives": {
+        "de": "6 V an r2 bei 30 mA.",
+        "en": "Obtain 6 V across r2 at 30 mA.",
+        "ru": "Получи 6 В на r2 при 30 мА."
+      },
+      "hints": [
+        {
+          "de": "Der Gesamtwiderstand einer Reihenschaltung ist die Summe der Einzelwiderstände.",
+          "en": "Total resistance in series is the sum of the individual resistances.",
+          "ru": "Общее сопротивление последовательного соединения равно сумме отдельных сопротивлений."
+        },
+        {
+          "de": "Addiere die Widerstände und vergleiche den Wert mit dem berechneten Gesamtstrom.",
+          "en": "Add the resistances and compare the result with the calculated total current.",
+          "ru": "Сложи сопротивления и сравни результат с расчётным общим током."
+        },
+        {
+          "de": "200 Ω sind zwei Drittel von 300 Ω.",
+          "en": "200 Ω is two thirds of 300 Ω.",
+          "ru": "200 Ом — две трети от 300 Ом."
+        }
+      ],
+      "calculation": {
+        "quantity": "voltage",
+        "answer": 6,
+        "tolerance": 0.02,
+        "unit": "V"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 2
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "ammeter",
+        "voltmeter",
+        "switch",
+        "fuse",
+        "potentiometer"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 100,
+            "y": 250,
+            "rotation": 0,
+            "params": {
+              "voltage": 9
+            }
+          },
+          {
+            "id": "r1",
+            "type": "resistor",
+            "x": 300,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 100
+            }
+          },
+          {
+            "id": "r2",
+            "type": "resistor",
+            "x": 500,
+            "y": 250,
+            "rotation": 0,
+            "params": {
+              "resistance": 200
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "series",
+          "componentIds": [
+            "r1",
+            "r2"
+          ]
+        },
+        {
+          "kind": "voltage",
+          "componentId": "r2",
+          "value": 6,
+          "tolerance": 0.02
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.03,
+          "tolerance": 0.0005
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 34,
+      "chapterId": 4,
+      "kind": "circuit",
+      "difficulty": 3,
+      "xpReward": 85,
+      "prerequisites": [
+        33
+      ],
+      "title": {
+        "de": "Ziel: 600 Ohm in Reihe",
+        "en": "Target: 600 ohms in series",
+        "ru": "Цель: 600 Ом последовательно"
+      },
+      "description": {
+        "de": "Die Summe zählt, nicht die Anordnung auf dem Brett.",
+        "en": "The sum matters, not board placement.",
+        "ru": "Важна сумма, не положение на плате."
+      },
+      "instructions": {
+        "de": "Baue 100 Ω, 200 Ω und 300 Ω in Reihe an 12 V.",
+        "en": "Wire 100 Ω, 200 Ω and 300 Ω in series at 12 V.",
+        "ru": "Включи 100 Ом, 200 Ом и 300 Ом последовательно к 12 В."
+      },
+      "objectives": {
+        "de": "600 Ω Ersatzwiderstand und 20 mA Quellenstrom.",
+        "en": "Reach 600 Ω equivalent resistance and 20 mA source current.",
+        "ru": "Получи 600 Ом эквивалентного сопротивления и ток источника 20 мА."
+      },
+      "hints": [
+        {
+          "de": "Bauteile liegen nur dann in Reihe, wenn sie im selben unverzweigten Strompfad liegen.",
+          "en": "Components are in series only when they share the same unbranched current path.",
+          "ru": "Компоненты соединены последовательно, только если находятся на одном неразветвлённом пути тока."
+        },
+        {
+          "de": "Achte auf echte Verbindungen zwischen den Klemmen und auf einen geschlossenen Rückweg zur Quelle.",
+          "en": "Check the actual terminal connections and the complete return path to the source.",
+          "ru": "Проверь соединения клемм и замкнутый обратный путь к источнику."
+        },
+        {
+          "de": "100 + 200 + 300 = 600; I = 12/600 A.",
+          "en": "100 + 200 + 300 = 600; I = 12/600 A.",
+          "ru": "100 + 200 + 300 = 600; I = 12/600 А."
+        }
+      ],
+      "calculation": {
+        "quantity": "resistance",
+        "answer": 600,
+        "tolerance": 1,
+        "unit": "Ω"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 3
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse",
+        "potentiometer"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 80,
+            "y": 260,
+            "rotation": 0,
+            "params": {
+              "voltage": 12
+            }
+          },
+          {
+            "id": "r1",
+            "type": "resistor",
+            "x": 240,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 100
+            }
+          },
+          {
+            "id": "r2",
+            "type": "resistor",
+            "x": 440,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 200
+            }
+          },
+          {
+            "id": "r3",
+            "type": "resistor",
+            "x": 440,
+            "y": 330,
+            "rotation": 0,
+            "params": {
+              "resistance": 300
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "series",
+          "componentIds": [
+            "r1",
+            "r2",
+            "r3"
+          ]
+        },
+        {
+          "kind": "powered",
+          "type": "resistor",
+          "count": 3
+        },
+        {
+          "kind": "equivalentResistance",
+          "value": 600,
+          "tolerance": 1
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.02,
+          "tolerance": 0.0005
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 35,
+      "chapterId": 4,
+      "kind": "circuit",
+      "difficulty": 3,
+      "xpReward": 85,
+      "prerequisites": [
+        34
+      ],
+      "title": {
+        "de": "Drei Viertel der Spannung",
+        "en": "Three quarters of the voltage",
+        "ru": "Три четверти напряжения"
+      },
+      "description": {
+        "de": "Ein Spannungsteiler ist zunächst eine unbelastete Näherung.",
+        "en": "A voltage divider is initially an unloaded approximation.",
+        "ru": "Делитель напряжения сначала рассматривают без дополнительной нагрузки."
+      },
+      "instructions": {
+        "de": "Schalte 100 Ω vor 300 Ω an 12 V.",
+        "en": "Put 100 Ω before 300 Ω in series at 12 V.",
+        "ru": "Включи 100 Ом перед 300 Ом последовательно к 12 В."
+      },
+      "objectives": {
+        "de": "9 V über r2 und 3 V über r1.",
+        "en": "Obtain 9 V across r2 and 3 V across r1.",
+        "ru": "Получи 9 В на r2 и 3 В на r1."
+      },
+      "hints": [
+        {
+          "de": "Ein zusätzliches Bauteil in Reihe erhöht den Gesamtwiderstand.",
+          "en": "Adding another component in series increases total resistance.",
+          "ru": "Дополнительный компонент последовательно увеличивает общее сопротивление."
+        },
+        {
+          "de": "Addiere alle Widerstände im gemeinsamen Stromweg, auch wenn sie im Bild weit auseinander liegen.",
+          "en": "Add every resistance in the shared path, even if the components are far apart on the workspace.",
+          "ru": "Сложи все сопротивления в общем пути, даже если на поле компоненты находятся далеко друг от друга."
+        },
+        {
+          "de": "U2 = 12 · 300/(100 + 300).",
+          "en": "V2 = 12 · 300/(100 + 300).",
+          "ru": "U2 = 12 · 300/(100 + 300)."
+        }
+      ],
+      "calculation": {
+        "quantity": "voltage",
+        "answer": 9,
+        "tolerance": 0.02,
+        "unit": "V"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 2
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse",
+        "potentiometer"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 100,
+            "y": 250,
+            "rotation": 0,
+            "params": {
+              "voltage": 12
+            }
+          },
+          {
+            "id": "r1",
+            "type": "resistor",
+            "x": 300,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 100
+            }
+          },
+          {
+            "id": "r2",
+            "type": "resistor",
+            "x": 500,
+            "y": 250,
+            "rotation": 0,
+            "params": {
+              "resistance": 300
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "series",
+          "componentIds": [
+            "r1",
+            "r2"
+          ]
+        },
+        {
+          "kind": "voltage",
+          "componentId": "r1",
+          "value": 3,
+          "tolerance": 0.02
+        },
+        {
+          "kind": "voltage",
+          "componentId": "r2",
+          "value": 9,
+          "tolerance": 0.02
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.03,
+          "tolerance": 0.0005
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 38,
+      "chapterId": 4,
+      "kind": "circuit",
+      "difficulty": 3,
+      "xpReward": 90,
+      "prerequisites": [
+        37
+      ],
+      "title": {
+        "de": "Den fehlenden Reihenwert finden",
+        "en": "Find the missing series value",
+        "ru": "Найти недостающий последовательный номинал"
+      },
+      "description": {
+        "de": "Ein Sollstrom verrät den nötigen Gesamtwiderstand.",
+        "en": "A target current reveals the required total resistance.",
+        "ru": "Целевой ток определяет нужное общее сопротивление."
+      },
+      "instructions": {
+        "de": "Ergänze zu 200 Ω den Wert für 20 mA an 12 V; ändere r2.",
+        "en": "Add the value needed beside 200 Ω for 20 mA at 12 V; edit r2.",
+        "ru": "Дополни 200 Ом для 20 мА при 12 В; измени r2."
+      },
+      "objectives": {
+        "de": "Reihenkreis mit 600 Ω und 8 V an r2.",
+        "en": "Build a 600 Ω series loop with 8 V across r2.",
+        "ru": "Собери последовательный контур 600 Ом с 8 В на r2."
+      },
+      "hints": [
+        {
+          "de": "Eine Parallelschaltung besitzt mehrere Zweige zwischen denselben beiden Knoten.",
+          "en": "A parallel circuit has multiple branches between the same two nodes.",
+          "ru": "В параллельной цепи несколько ветвей соединяют одну и ту же пару узлов."
+        },
+        {
+          "de": "Vergleiche Anfang und Ende jedes Zweigs; beide Enden müssen an den passenden gemeinsamen Knoten liegen.",
+          "en": "Compare both ends of each branch; they must meet the same pair of shared nodes.",
+          "ru": "Сравни оба конца каждой ветви: они должны соединяться с одной и той же парой общих узлов."
+        },
+        {
+          "de": "12/0,02 − 200 = 400 Ω.",
+          "en": "12/0.02 − 200 = 400 Ω.",
+          "ru": "12/0,02 − 200 = 400 Ом."
+        }
+      ],
+      "calculation": {
+        "quantity": "resistance",
+        "answer": 400,
+        "tolerance": 1,
+        "unit": "Ω"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 2
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse",
+        "potentiometer"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 100,
+            "y": 250,
+            "rotation": 0,
+            "params": {
+              "voltage": 12
+            }
+          },
+          {
+            "id": "r1",
+            "type": "resistor",
+            "x": 300,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 200
+            }
+          },
+          {
+            "id": "r2",
+            "type": "resistor",
+            "x": 500,
+            "y": 250,
+            "rotation": 0,
+            "params": {
+              "resistance": 100
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "series",
+          "componentIds": [
+            "r1",
+            "r2"
+          ]
+        },
+        {
+          "kind": "equivalentResistance",
+          "value": 600,
+          "tolerance": 1
+        },
+        {
+          "kind": "voltage",
+          "componentId": "r2",
+          "value": 8,
+          "tolerance": 0.02
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.02,
+          "tolerance": 0.0005
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 40,
+      "chapterId": 4,
+      "kind": "circuit",
+      "difficulty": 3,
+      "xpReward": 120,
+      "prerequisites": [
+        39
+      ],
+      "title": {
+        "de": "Reihen-Meisterprüfung",
+        "en": "Series mastery test",
+        "ru": "Экзамен по последовательным цепям"
+      },
+      "description": {
+        "de": "Unterschiedliche Lasten können denselben Reihenstrom führen.",
+        "en": "Different loads can carry the same series current.",
+        "ru": "Разные нагрузки могут проводить один последовательный ток."
+      },
+      "instructions": {
+        "de": "Verbinde 150 Ω, 250 Ω und eine 200-Ω-Lampe in Reihe an 12 V.",
+        "en": "Connect 150 Ω, 250 Ω and a 200 Ω lamp in series to 12 V.",
+        "ru": "Соедини 150 Ом, 250 Ом и лампу 200 Ом последовательно к 12 В."
+      },
+      "objectives": {
+        "de": "600 Ω gesamt, 20 mA und 4 V an der Lampe.",
+        "en": "Reach 600 Ω total, 20 mA and 4 V across the lamp.",
+        "ru": "Получи всего 600 Ом, 20 мА и 4 В на лампе."
+      },
+      "hints": [
+        {
+          "de": "Ein zusätzlicher Parallelzweig bietet dem Strom einen weiteren Weg.",
+          "en": "An additional parallel branch gives current another path.",
+          "ru": "Дополнительная параллельная ветвь создаёт для тока новый путь."
+        },
+        {
+          "de": "Achte darauf, dass jede Last an beiden Enden mit den richtigen Knoten verbunden ist.",
+          "en": "Make sure each load is connected at both ends to the correct nodes.",
+          "ru": "Убедись, что оба конца каждой нагрузки подключены к нужным узлам."
+        },
+        {
+          "de": "Die Lampe wird wie ein weiterer Widerstand addiert.",
+          "en": "Add the lamp as another resistor.",
+          "ru": "Лампа складывается как ещё одно сопротивление."
+        }
+      ],
+      "calculation": {
+        "quantity": "current",
+        "answer": 0.02,
+        "tolerance": 0.0005,
+        "unit": "A"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 2,
+        "bulb": 1
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse",
+        "potentiometer"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 80,
+            "y": 260,
+            "rotation": 0,
+            "params": {
+              "voltage": 12
+            }
+          },
+          {
+            "id": "r1",
+            "type": "resistor",
+            "x": 240,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 150
+            }
+          },
+          {
+            "id": "r2",
+            "type": "resistor",
+            "x": 440,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 250
+            }
+          },
+          {
+            "id": "load",
+            "type": "bulb",
+            "x": 440,
+            "y": 330,
+            "rotation": 0,
+            "params": {
+              "resistance": 200
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "series",
+          "componentIds": [
+            "r1",
+            "r2",
+            "load"
+          ]
+        },
+        {
+          "kind": "powered",
+          "type": "bulb",
+          "count": 1
+        },
+        {
+          "kind": "equivalentResistance",
+          "value": 600,
+          "tolerance": 1
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.02,
+          "tolerance": 0.0005
+        },
+        {
+          "kind": "voltage",
+          "componentId": "load",
+          "value": 4,
+          "tolerance": 0.02
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 41,
+      "chapterId": 5,
+      "kind": "circuit",
+      "difficulty": 3,
+      "xpReward": 85,
+      "prerequisites": [
+        40
+      ],
+      "title": {
+        "de": "Zwei Wege für den Strom",
+        "en": "Two paths for current",
+        "ru": "Два пути для тока"
+      },
+      "description": {
+        "de": "Parallele Lasten liegen an denselben zwei Knoten.",
+        "en": "Parallel loads share the same two nodes.",
+        "ru": "Параллельные нагрузки соединены с одной парой узлов."
+      },
+      "instructions": {
+        "de": "Lege zwei 200-Ω-Widerstände parallel an 6 V.",
+        "en": "Connect two 200 Ω resistors in parallel to 6 V.",
+        "ru": "Подключи два резистора 200 Ом параллельно к 6 В."
+      },
+      "objectives": {
+        "de": "100 Ω Ersatzwiderstand und 60 mA Gesamtstrom.",
+        "en": "Reach 100 Ω equivalent resistance and 60 mA total.",
+        "ru": "Получи 100 Ом эквивалентного сопротивления и всего 60 мА."
+      },
+      "hints": [
+        {
+          "de": "In einer Parallelschaltung kann jeder Zweig einen eigenen Verbraucher enthalten.",
+          "en": "Each branch in a parallel circuit can contain its own load.",
+          "ru": "В каждой ветви параллельной цепи может быть собственная нагрузка."
+        },
+        {
+          "de": "Verfolge jeden Zweig separat zwischen den beiden gemeinsamen Knoten.",
+          "en": "Trace each branch separately between the two shared nodes.",
+          "ru": "Проследи каждую ветвь отдельно между двумя общими узлами."
+        },
+        {
+          "de": "Jeder Zweig erhält die vollen 6 V.",
+          "en": "Each branch receives the full 6 V.",
+          "ru": "Каждая ветвь получает полные 6 В."
+        }
+      ],
+      "calculation": {
+        "quantity": "resistance",
+        "answer": 100,
+        "tolerance": 0.5,
+        "unit": "Ω"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 2
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse",
+        "potentiometer"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 100,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 6
+            }
+          },
+          {
+            "id": "r1",
+            "type": "resistor",
+            "x": 360,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 200
+            }
+          },
+          {
+            "id": "r2",
+            "type": "resistor",
+            "x": 360,
+            "y": 340,
+            "rotation": 0,
+            "params": {
+              "resistance": 200
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "parallel",
+          "componentIds": [
+            "r1",
+            "r2"
+          ]
+        },
+        {
+          "kind": "powered",
+          "type": "resistor",
+          "count": 2
+        },
+        {
+          "kind": "equivalentResistance",
+          "value": 100,
+          "tolerance": 0.5
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.06,
+          "tolerance": 0.001
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 42,
+      "chapterId": 5,
+      "kind": "circuit",
+      "difficulty": 3,
+      "xpReward": 85,
+      "prerequisites": [
+        41
+      ],
+      "title": {
+        "de": "Ungleiche Zweigströme",
+        "en": "Unequal branch currents",
+        "ru": "Неравные токи ветвей"
+      },
+      "description": {
+        "de": "Der kleinere Parallelwiderstand führt mehr Strom.",
+        "en": "The smaller parallel resistance carries more current.",
+        "ru": "Меньшее параллельное сопротивление проводит больший ток."
+      },
+      "instructions": {
+        "de": "Schalte 100 Ω und 300 Ω parallel an 6 V.",
+        "en": "Connect 100 Ω and 300 Ω in parallel to 6 V.",
+        "ru": "Соедини 100 Ом и 300 Ом параллельно к 6 В."
+      },
+      "objectives": {
+        "de": "60 mA in r1, 20 mA in r2, zusammen 80 mA.",
+        "en": "60 mA in r1, 20 mA in r2, 80 mA total.",
+        "ru": "60 мА в r1, 20 мА в r2, всего 80 мА."
+      },
+      "hints": [
+        {
+          "de": "Der Ersatzwiderstand paralleler Widerstände ergibt sich aus der Summe ihrer Kehrwerte.",
+          "en": "Equivalent resistance of parallel resistors comes from adding their reciprocals.",
+          "ru": "Эквивалентное сопротивление параллельных резисторов находят через сумму обратных величин."
+        },
+        {
+          "de": "Berechne 1/R_gesamt = 1/R1 + 1/R2 und prüfe, ob der Gesamtwiderstand kleiner als jeder Einzelwiderstand ist.",
+          "en": "Calculate 1/R_total = 1/R1 + 1/R2 and check that total resistance is below each individual resistance.",
+          "ru": "Вычисли 1/R_общ = 1/R1 + 1/R2 и проверь, что общее сопротивление меньше каждого отдельного."
+        },
+        {
+          "de": "Berechne jeden Zweig einzeln mit I = U/R.",
+          "en": "Calculate each branch separately with I = U/R.",
+          "ru": "Вычисли каждую ветвь отдельно по I = U/R."
+        }
+      ],
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 2
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse",
+        "potentiometer"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 100,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 6
+            }
+          },
+          {
+            "id": "r1",
+            "type": "resistor",
+            "x": 360,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 100
+            }
+          },
+          {
+            "id": "r2",
+            "type": "resistor",
+            "x": 360,
+            "y": 340,
+            "rotation": 0,
+            "params": {
+              "resistance": 300
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "parallel",
+          "componentIds": [
+            "r1",
+            "r2"
+          ]
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "r1",
+          "value": 0.06,
+          "tolerance": 0.001
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "r2",
+          "value": 0.02,
+          "tolerance": 0.0005
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.08,
+          "tolerance": 0.001
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 44,
+      "chapterId": 5,
+      "kind": "circuit",
+      "difficulty": 3,
+      "xpReward": 95,
+      "prerequisites": [
+        43
+      ],
+      "title": {
+        "de": "Zielstrom im Parallelzweig",
+        "en": "Target current in a branch",
+        "ru": "Целевой ток параллельной ветви"
+      },
+      "description": {
+        "de": "Ein Zweigstrom ist nicht der gesamte Quellenstrom.",
+        "en": "A branch current is not the whole source current.",
+        "ru": "Ток ветви — не весь ток источника."
+      },
+      "instructions": {
+        "de": "Verbinde 200 Ω und 400 Ω parallel mit 12 V.",
+        "en": "Connect 200 Ω and 400 Ω in parallel to 12 V.",
+        "ru": "Подключи 200 Ом и 400 Ом параллельно к 12 В."
+      },
+      "objectives": {
+        "de": "r1: 0,06 A; r2: 0,03 A; Quelle: 0,09 A.",
+        "en": "r1: 0.06 A; r2: 0.03 A; source: 0.09 A.",
+        "ru": "r1: 0,06 А; r2: 0,03 А; источник: 0,09 А."
+      },
+      "hints": [
+        {
+          "de": "Eine Zweigstromstärke gehört zu einer bestimmten Last in einem Parallelzweig.",
+          "en": "A branch current belongs to one particular load in a parallel branch.",
+          "ru": "Ток ветви относится к определённой нагрузке в параллельной ветви."
+        },
+        {
+          "de": "Finde den Strom dieses Zweigs mit I = U / R; verwechsle ihn nicht mit dem Gesamtstrom.",
+          "en": "Find that branch current with I = U / R; do not confuse it with total current.",
+          "ru": "Найди ток этой ветви по формуле I = U / R и не путай его с общим током."
+        },
+        {
+          "de": "12/400 = 0,03 A; erst danach die Zweigströme addieren.",
+          "en": "12/400 = 0.03 A; add the branch currents afterwards.",
+          "ru": "12/400 = 0,03 А; затем сложи токи ветвей."
+        }
+      ],
+      "calculation": {
+        "quantity": "current",
+        "answer": 0.03,
+        "tolerance": 0.0005,
+        "unit": "A"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 2
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse",
+        "potentiometer"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 100,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 12
+            }
+          },
+          {
+            "id": "r1",
+            "type": "resistor",
+            "x": 360,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 200
+            }
+          },
+          {
+            "id": "r2",
+            "type": "resistor",
+            "x": 360,
+            "y": 340,
+            "rotation": 0,
+            "params": {
+              "resistance": 400
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "parallel",
+          "componentIds": [
+            "r1",
+            "r2"
+          ]
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "r1",
+          "value": 0.06,
+          "tolerance": 0.001
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "r2",
+          "value": 0.03,
+          "tolerance": 0.0005
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.09,
+          "tolerance": 0.001
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 45,
+      "chapterId": 5,
+      "kind": "circuit",
+      "difficulty": 3,
+      "xpReward": 95,
+      "prerequisites": [
+        44
+      ],
+      "title": {
+        "de": "Drei parallele Wege",
+        "en": "Three parallel paths",
+        "ru": "Три параллельных пути"
+      },
+      "description": {
+        "de": "Weitere Zweige erhöhen den Quellenstrom.",
+        "en": "Adding branches increases source current.",
+        "ru": "Добавление ветвей увеличивает ток источника."
+      },
+      "instructions": {
+        "de": "Lege drei 300-Ω-Widerstände parallel an 9 V.",
+        "en": "Put three 300 Ω resistors in parallel at 9 V.",
+        "ru": "Подключи три резистора 300 Ом параллельно к 9 В."
+      },
+      "objectives": {
+        "de": "100 Ω Ersatzwiderstand, 90 mA Gesamtstrom.",
+        "en": "Reach 100 Ω equivalent resistance, 90 mA total.",
+        "ru": "Получи 100 Ом эквивалентного сопротивления и всего 90 мА."
+      },
+      "hints": [
+        {
+          "de": "Parallele Verbraucher können unabhängig voneinander arbeiten, wenn ihre Zweige eigene Schalter haben.",
+          "en": "Parallel loads can operate independently when their branches have separate switches.",
+          "ru": "Параллельные нагрузки могут работать независимо, если в ветвях стоят отдельные выключатели."
+        },
+        {
+          "de": "Ordne jedem Schalter einen Zweig zu und prüfe, ob ein anderer Zweig dabei geschlossen bleibt.",
+          "en": "Assign a switch to each branch and check that the other branch stays closed.",
+          "ru": "Свяжи каждый выключатель со своей ветвью и проверь, что другая ветвь остаётся замкнутой."
+        },
+        {
+          "de": "Bei drei gleichen Zweigen gilt Rers = R/3.",
+          "en": "For three equal branches, Req = R/3.",
+          "ru": "Для трёх равных ветвей Rэкв = R/3."
+        }
+      ],
+      "calculation": {
+        "quantity": "resistance",
+        "answer": 100,
+        "tolerance": 0.5,
+        "unit": "Ω"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 3
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse",
+        "potentiometer"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 80,
+            "y": 250,
+            "rotation": 0,
+            "params": {
+              "voltage": 9
+            }
+          },
+          {
+            "id": "r1",
+            "type": "resistor",
+            "x": 330,
+            "y": 80,
+            "rotation": 0,
+            "params": {
+              "resistance": 300
+            }
+          },
+          {
+            "id": "r2",
+            "type": "resistor",
+            "x": 430,
+            "y": 240,
+            "rotation": 0,
+            "params": {
+              "resistance": 300
+            }
+          },
+          {
+            "id": "r3",
+            "type": "resistor",
+            "x": 330,
+            "y": 400,
+            "rotation": 0,
+            "params": {
+              "resistance": 300
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "parallel",
+          "componentIds": [
+            "r1",
+            "r2",
+            "r3"
+          ]
+        },
+        {
+          "kind": "powered",
+          "type": "resistor",
+          "count": 3
+        },
+        {
+          "kind": "equivalentResistance",
+          "value": 100,
+          "tolerance": 0.5
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.09,
+          "tolerance": 0.001
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 46,
+      "chapterId": 5,
+      "kind": "circuit",
+      "difficulty": 3,
+      "xpReward": 95,
+      "prerequisites": [
+        45
+      ],
+      "title": {
+        "de": "Kleiner als der kleinste Zweig",
+        "en": "Below the smallest branch resistance",
+        "ru": "Меньше наименьшего сопротивления ветви"
+      },
+      "description": {
+        "de": "Ein paralleler Ersatzwiderstand ist kleiner als jeder einzelne Zweig.",
+        "en": "Parallel equivalent resistance is below every individual branch.",
+        "ru": "Эквивалентное параллельное сопротивление меньше каждой отдельной ветви."
+      },
+      "instructions": {
+        "de": "Verbinde zweimal 400 Ω parallel an 12 V.",
+        "en": "Connect two 400 Ω resistors in parallel to 12 V.",
+        "ru": "Подключи два резистора 400 Ом параллельно к 12 В."
+      },
+      "objectives": {
+        "de": "200 Ω statt 800 Ω; Quellenstrom 60 mA.",
+        "en": "Obtain 200 Ω, not 800 Ω; source current 60 mA.",
+        "ru": "Получи 200 Ом, не 800 Ом; ток источника 60 мА."
+      },
+      "hints": [
+        {
+          "de": "Die Spannung über jedem Parallelzweig entspricht der Spannung zwischen den gemeinsamen Knoten.",
+          "en": "Voltage across each parallel branch equals the voltage between the shared nodes.",
+          "ru": "Напряжение на каждой параллельной ветви равно напряжению между общими узлами."
+        },
+        {
+          "de": "Schließe das Voltmeter parallel zum Zweig an und prüfe beide Anschlussknoten.",
+          "en": "Connect the voltmeter across the branch and check both connection nodes.",
+          "ru": "Подключи вольтметр параллельно ветви и проверь оба узла подключения."
+        },
+        {
+          "de": "1/Rers = 1/400 + 1/400.",
+          "en": "1/Req = 1/400 + 1/400.",
+          "ru": "1/Rэкв = 1/400 + 1/400."
+        }
+      ],
+      "calculation": {
+        "quantity": "resistance",
+        "answer": 200,
+        "tolerance": 1,
+        "unit": "Ω"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 2
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse",
+        "potentiometer"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 100,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 12
+            }
+          },
+          {
+            "id": "r1",
+            "type": "resistor",
+            "x": 360,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 400
+            }
+          },
+          {
+            "id": "r2",
+            "type": "resistor",
+            "x": 360,
+            "y": 340,
+            "rotation": 0,
+            "params": {
+              "resistance": 400
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "parallel",
+          "componentIds": [
+            "r1",
+            "r2"
+          ]
+        },
+        {
+          "kind": "equivalentResistance",
+          "value": 200,
+          "tolerance": 1
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.06,
+          "tolerance": 0.001
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 47,
+      "chapterId": 5,
+      "kind": "circuit",
+      "difficulty": 3,
+      "xpReward": 100,
+      "prerequisites": [
+        46
+      ],
+      "title": {
+        "de": "Einen Parallelzweig dimensionieren",
+        "en": "Size a parallel branch",
+        "ru": "Подобрать параллельную ветвь"
+      },
+      "description": {
+        "de": "Ein fehlender Zweigstrom bestimmt seinen Widerstand.",
+        "en": "A missing branch current determines its resistance.",
+        "ru": "Недостающий ток ветви определяет её сопротивление."
+      },
+      "instructions": {
+        "de": "Ergänze parallel zu 300 Ω an 12 V einen Zweig für 20 mA; ändere r2.",
+        "en": "Beside 300 Ω at 12 V, make a parallel 20 mA branch; edit r2.",
+        "ru": "Параллельно 300 Ом при 12 В сделай ветвь на 20 мА; измени r2."
+      },
+      "objectives": {
+        "de": "60 mA gesamt bei 200 Ω Ersatzwiderstand.",
+        "en": "Reach 60 mA total at 200 Ω equivalent resistance.",
+        "ru": "Получи всего 60 мА при эквивалентном сопротивлении 200 Ом."
+      },
+      "hints": [
+        {
+          "de": "Ein Kurzschluss umgeht die vorgesehene Last über einen nahezu widerstandslosen Weg.",
+          "en": "A short circuit bypasses the intended load through a path with almost no resistance.",
+          "ru": "Короткое замыкание обходит нагрузку по пути с почти нулевым сопротивлением."
+        },
+        {
+          "de": "Suche nach einer direkten Verbindung zwischen den Quellenpolen und entferne den unbeabsichtigten Bypass.",
+          "en": "Look for a direct connection between source terminals and remove the unintended bypass.",
+          "ru": "Найди прямое соединение полюсов источника и удали непреднамеренный обходной путь."
+        },
+        {
+          "de": "R2 = 12/0,02 = 600 Ω.",
+          "en": "R2 = 12/0.02 = 600 Ω.",
+          "ru": "R2 = 12/0,02 = 600 Ом."
+        }
+      ],
+      "calculation": {
+        "quantity": "resistance",
+        "answer": 600,
+        "tolerance": 1,
+        "unit": "Ω"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 2
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse",
+        "potentiometer"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 100,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 12
+            }
+          },
+          {
+            "id": "r1",
+            "type": "resistor",
+            "x": 360,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 300
+            }
+          },
+          {
+            "id": "r2",
+            "type": "resistor",
+            "x": 360,
+            "y": 340,
+            "rotation": 0,
+            "params": {
+              "resistance": 100
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "parallel",
+          "componentIds": [
+            "r1",
+            "r2"
+          ]
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "r2",
+          "value": 0.02,
+          "tolerance": 0.0005
+        },
+        {
+          "kind": "equivalentResistance",
+          "value": 200,
+          "tolerance": 1
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.06,
+          "tolerance": 0.001
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 48,
+      "chapterId": 5,
+      "kind": "circuit",
+      "difficulty": 3,
+      "xpReward": 100,
+      "prerequisites": [
+        47
+      ],
+      "title": {
+        "de": "Gleiche Spannung, andere Leistung",
+        "en": "Same voltage, different power",
+        "ru": "Одно напряжение, разная мощность"
+      },
+      "description": {
+        "de": "Bei gleicher Spannung nimmt die kleinere ohmsche Last mehr Leistung auf.",
+        "en": "At equal voltage the lower resistance consumes more power.",
+        "ru": "При равном напряжении меньшее сопротивление потребляет больше мощности."
+      },
+      "instructions": {
+        "de": "Lege 100-Ω- und 200-Ω-Lampen parallel an 6 V.",
+        "en": "Connect 100 Ω and 200 Ω lamps in parallel at 6 V.",
+        "ru": "Подключи лампы 100 Ом и 200 Ом параллельно к 6 В."
+      },
+      "objectives": {
+        "de": "60 mA und 30 mA; l1 nimmt 0,36 W auf.",
+        "en": "Reach 60 mA and 30 mA; l1 consumes 0.36 W.",
+        "ru": "Получи 60 мА и 30 мА; l1 потребляет 0,36 Вт."
+      },
+      "hints": [
+        {
+          "de": "Bei gleicher Spannung bedeutet ein kleinerer Ersatzwiderstand einen größeren Gesamtstrom.",
+          "en": "At the same voltage, a lower equivalent resistance means more total current.",
+          "ru": "При том же напряжении меньшее эквивалентное сопротивление означает больший общий ток."
+        },
+        {
+          "de": "Berechne zuerst den Gesamtwiderstand aus den Zweigen und dann den Quellenstrom.",
+          "en": "Find the equivalent resistance from the branches first, then calculate source current.",
+          "ru": "Сначала найди эквивалентное сопротивление ветвей, затем вычисли ток источника."
+        },
+        {
+          "de": "P1 = 6²/100 W; keine reale Helligkeitskalibrierung.",
+          "en": "P1 = 6²/100 W; this is not calibrated real brightness.",
+          "ru": "P1 = 6²/100 Вт; реальная яркость не калибруется."
+        }
+      ],
+      "calculation": {
+        "quantity": "power",
+        "answer": 0.36,
+        "tolerance": 0.005,
+        "unit": "W"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "bulb": 2
+      },
+      "availableComponents": [
+        "battery",
+        "bulb",
+        "resistor",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse",
+        "potentiometer"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 100,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 6
+            }
+          },
+          {
+            "id": "l1",
+            "type": "bulb",
+            "x": 360,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 100
+            }
+          },
+          {
+            "id": "l2",
+            "type": "bulb",
+            "x": 360,
+            "y": 340,
+            "rotation": 0,
+            "params": {
+              "resistance": 200
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "parallel",
+          "componentIds": [
+            "l1",
+            "l2"
+          ]
+        },
+        {
+          "kind": "powered",
+          "type": "bulb",
+          "count": 2
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "l1",
+          "value": 0.06,
+          "tolerance": 0.001
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "l2",
+          "value": 0.03,
+          "tolerance": 0.0005
+        },
+        {
+          "kind": "voltage",
+          "componentId": "l1",
+          "value": 6,
+          "tolerance": 0.02
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 50,
+      "chapterId": 5,
+      "kind": "circuit",
+      "difficulty": 4,
+      "xpReward": 130,
+      "prerequisites": [
+        49
+      ],
+      "title": {
+        "de": "Die Knotenregel",
+        "en": "Kirchhoff's current law",
+        "ru": "Первый закон Кирхгофа"
+      },
+      "description": {
+        "de": "Zufließender Strom ist gleich der Summe der abfließenden Ströme.",
+        "en": "Incoming current equals the sum of outgoing currents.",
+        "ru": "Входящий ток равен сумме выходящих токов."
+      },
+      "instructions": {
+        "de": "Schalte 200 Ω, 300 Ω und 600 Ω parallel an 12 V.",
+        "en": "Connect 200 Ω, 300 Ω and 600 Ω in parallel to 12 V.",
+        "ru": "Подключи 200 Ом, 300 Ом и 600 Ом параллельно к 12 В."
+      },
+      "objectives": {
+        "de": "60 + 40 + 20 = 120 mA bei 100 Ω Ersatzwiderstand.",
+        "en": "60 + 40 + 20 = 120 mA at 100 Ω equivalent resistance.",
+        "ru": "60 + 40 + 20 = 120 мА при эквивалентном сопротивлении 100 Ом."
+      },
+      "hints": [
+        {
+          "de": "Bei einer gemischten Schaltung kannst du Teilgruppen schrittweise durch ihren Ersatzwiderstand ersetzen.",
+          "en": "In a combined circuit, reduce one group at a time to its equivalent resistance.",
+          "ru": "В смешанной цепи заменяй отдельные группы эквивалентным сопротивлением по шагам."
+        },
+        {
+          "de": "Markiere zuerst, welche Bauteile wirklich in Reihe oder parallel liegen, bevor du rechnest.",
+          "en": "Identify which components are truly in series or parallel before calculating.",
+          "ru": "Перед расчётом определи, какие компоненты действительно соединены последовательно или параллельно."
+        },
+        {
+          "de": "Addiere die Ströme, nicht die Widerstände.",
+          "en": "Add currents, not resistances.",
+          "ru": "Складывай токи, не сопротивления."
+        }
+      ],
+      "calculation": {
+        "quantity": "current",
+        "answer": 0.12,
+        "tolerance": 0.001,
+        "unit": "A"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 3
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse",
+        "potentiometer"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 80,
+            "y": 250,
+            "rotation": 0,
+            "params": {
+              "voltage": 12
+            }
+          },
+          {
+            "id": "r1",
+            "type": "resistor",
+            "x": 330,
+            "y": 80,
+            "rotation": 0,
+            "params": {
+              "resistance": 200
+            }
+          },
+          {
+            "id": "r2",
+            "type": "resistor",
+            "x": 430,
+            "y": 240,
+            "rotation": 0,
+            "params": {
+              "resistance": 300
+            }
+          },
+          {
+            "id": "r3",
+            "type": "resistor",
+            "x": 330,
+            "y": 400,
+            "rotation": 0,
+            "params": {
+              "resistance": 600
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "parallel",
+          "componentIds": [
+            "r1",
+            "r2",
+            "r3"
+          ]
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "r1",
+          "value": 0.06,
+          "tolerance": 0.001
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "r2",
+          "value": 0.04,
+          "tolerance": 0.001
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "r3",
+          "value": 0.02,
+          "tolerance": 0.0005
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.12,
+          "tolerance": 0.001
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 51,
+      "chapterId": 6,
+      "kind": "circuit",
+      "difficulty": 4,
+      "xpReward": 100,
+      "prerequisites": [
+        50
+      ],
+      "title": {
+        "de": "Ziel: gemischte 200 Ohm",
+        "en": "Target: combined 200 ohms",
+        "ru": "Цель: смешанные 200 Ом"
+      },
+      "description": {
+        "de": "Zuerst die Parallelgruppe vereinfachen, dann den Reihenwert addieren.",
+        "en": "Reduce the parallel group first, then add series resistance.",
+        "ru": "Сначала сверни параллельную группу, затем добавь последовательное сопротивление."
+      },
+      "instructions": {
+        "de": "Setze 100 Ω vor zwei parallele 200-Ω-Widerstände an 12 V.",
+        "en": "Put 100 Ω before two parallel 200 Ω resistors at 12 V.",
+        "ru": "Поставь 100 Ом перед двумя параллельными резисторами 200 Ом при 12 В."
+      },
+      "objectives": {
+        "de": "200 Ω gesamt, 60 mA Quelle, je 30 mA in r2/r3.",
+        "en": "200 Ω total, 60 mA source, 30 mA each in r2/r3.",
+        "ru": "Всего 200 Ом, источник 60 мА, по 30 мА в r2/r3."
+      },
+      "hints": [
+        {
+          "de": "Für eine gemischte Schaltung musst du Reihen- und Parallelgruppen in der passenden Reihenfolge vereinfachen.",
+          "en": "A combined circuit needs series and parallel groups reduced in the right order.",
+          "ru": "Смешанную цепь нужно упрощать, последовательно сводя группы и параллельные участки в правильном порядке."
+        },
+        {
+          "de": "Arbeite von einer klar erkennbaren Teilgruppe nach außen und kontrolliere danach den Gesamtwiderstand.",
+          "en": "Start with a clear subnetwork and work outward, then check the total resistance.",
+          "ru": "Начни с понятной части схемы и постепенно переходи к остальной, затем проверь общее сопротивление."
+        },
+        {
+          "de": "200 || 200 = 100 Ω; plus 100 Ω ergibt 200 Ω.",
+          "en": "200 || 200 = 100 Ω; plus 100 Ω makes 200 Ω.",
+          "ru": "200 || 200 = 100 Ом; плюс 100 Ом даёт 200 Ом."
+        }
+      ],
+      "calculation": {
+        "quantity": "resistance",
+        "answer": 200,
+        "tolerance": 1,
+        "unit": "Ω"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 3
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse",
+        "potentiometer"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 80,
+            "y": 250,
+            "rotation": 0,
+            "params": {
+              "voltage": 12
+            }
+          },
+          {
+            "id": "r1",
+            "type": "resistor",
+            "x": 270,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 100
+            }
+          },
+          {
+            "id": "r2",
+            "type": "resistor",
+            "x": 500,
+            "y": 140,
+            "rotation": 0,
+            "params": {
+              "resistance": 200
+            }
+          },
+          {
+            "id": "r3",
+            "type": "resistor",
+            "x": 500,
+            "y": 350,
+            "rotation": 0,
+            "params": {
+              "resistance": 200
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "parallel",
+          "componentIds": [
+            "r2",
+            "r3"
+          ]
+        },
+        {
+          "kind": "powered",
+          "type": "resistor",
+          "count": 3
+        },
+        {
+          "kind": "equivalentResistance",
+          "value": 200,
+          "tolerance": 1
+        },
+        {
+          "kind": "voltage",
+          "componentId": "r1",
+          "value": 6,
+          "tolerance": 0.02
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "r2",
+          "value": 0.03,
+          "tolerance": 0.0005
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.06,
+          "tolerance": 0.001
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 52,
+      "chapterId": 6,
+      "kind": "circuit",
+      "difficulty": 4,
+      "xpReward": 100,
+      "prerequisites": [
+        51
+      ],
+      "title": {
+        "de": "Asymmetrische Parallelgruppe",
+        "en": "Asymmetric parallel group",
+        "ru": "Несимметричная параллельная группа"
+      },
+      "description": {
+        "de": "Die Zweigströme können sich im Verhältnis zwei zu eins teilen.",
+        "en": "Branch currents can split in a two-to-one ratio.",
+        "ru": "Токи ветвей могут делиться в отношении два к одному."
+      },
+      "instructions": {
+        "de": "Schalte 200 Ω in Reihe zu 300 Ω || 600 Ω an 12 V.",
+        "en": "Put 200 Ω in series with 300 Ω || 600 Ω at 12 V.",
+        "ru": "Соедини 200 Ом последовательно с 300 Ом || 600 Ом при 12 В."
+      },
+      "objectives": {
+        "de": "400 Ω gesamt; r2: 20 mA, r3: 10 mA.",
+        "en": "400 Ω total; r2: 20 mA, r3: 10 mA.",
+        "ru": "Всего 400 Ом; r2: 20 мА, r3: 10 мА."
+      },
+      "hints": [
+        {
+          "de": "Elektrische Leistung ist das Produkt aus Spannung und Stromstärke: P = U × I.",
+          "en": "Electrical power is voltage multiplied by current: P = U × I.",
+          "ru": "Электрическая мощность равна произведению напряжения на ток: P = U × I."
+        },
+        {
+          "de": "Nutze Messwerte desselben Bauteils und achte darauf, dass das Ergebnis in Watt angegeben wird.",
+          "en": "Use readings from the same component and check that the result is in watts.",
+          "ru": "Используй показания одного компонента и проверь, что результат выражен в ваттах."
+        },
+        {
+          "de": "300 || 600 = 200 Ω; die Parallelgruppe erhält 6 V.",
+          "en": "300 || 600 = 200 Ω; the parallel group receives 6 V.",
+          "ru": "300 || 600 = 200 Ом; на параллельной группе 6 В."
+        }
+      ],
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 3
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse",
+        "potentiometer"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 80,
+            "y": 250,
+            "rotation": 0,
+            "params": {
+              "voltage": 12
+            }
+          },
+          {
+            "id": "r1",
+            "type": "resistor",
+            "x": 270,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 200
+            }
+          },
+          {
+            "id": "r2",
+            "type": "resistor",
+            "x": 500,
+            "y": 140,
+            "rotation": 0,
+            "params": {
+              "resistance": 300
+            }
+          },
+          {
+            "id": "r3",
+            "type": "resistor",
+            "x": 500,
+            "y": 350,
+            "rotation": 0,
+            "params": {
+              "resistance": 600
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "parallel",
+          "componentIds": [
+            "r2",
+            "r3"
+          ]
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "r1",
+          "value": 0.03,
+          "tolerance": 0.0005
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "r2",
+          "value": 0.02,
+          "tolerance": 0.0005
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "r3",
+          "value": 0.01,
+          "tolerance": 0.0003
+        },
+        {
+          "kind": "equivalentResistance",
+          "value": 400,
+          "tolerance": 1
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 53,
+      "chapterId": 6,
+      "kind": "circuit",
+      "difficulty": 4,
+      "xpReward": 105,
+      "prerequisites": [
+        52
+      ],
+      "title": {
+        "de": "Ein Reihenzweig parallel",
+        "en": "A series branch in parallel",
+        "ru": "Последовательная ветвь параллельно"
+      },
+      "description": {
+        "de": "Auch eine ganze Reihe kann einen Parallelzweig bilden.",
+        "en": "An entire series chain can form one parallel branch.",
+        "ru": "Целая последовательная цепочка может образовать параллельную ветвь."
+      },
+      "instructions": {
+        "de": "Lege 100 Ω + 200 Ω parallel zu 300 Ω an 9 V.",
+        "en": "Put 100 Ω + 200 Ω in parallel with 300 Ω at 9 V.",
+        "ru": "Подключи 100 Ом + 200 Ом параллельно 300 Ом к 9 В."
+      },
+      "objectives": {
+        "de": "Zwei 30-mA-Zweige; 150 Ω Ersatzwiderstand.",
+        "en": "Two 30 mA branches; 150 Ω equivalent resistance.",
+        "ru": "Две ветви по 30 мА; эквивалентное сопротивление 150 Ом."
+      },
+      "hints": [
+        {
+          "de": "Die Energie eines Verbrauchers hängt von Leistung und Betriebsdauer ab: E = P × t.",
+          "en": "A load’s energy use depends on power and operating time: E = P × t.",
+          "ru": "Энергия, потребляемая нагрузкой, зависит от мощности и времени работы: E = P × t."
+        },
+        {
+          "de": "Prüfe die Zeiteinheit und wandle sie passend zur gefragten Energieeinheit um.",
+          "en": "Check the time unit and convert it to match the requested energy unit.",
+          "ru": "Проверь единицу времени и переведи её в соответствии с требуемой единицей энергии."
+        },
+        {
+          "de": "Erst 100 + 200, danach 300 || 300.",
+          "en": "First 100 + 200, then 300 || 300.",
+          "ru": "Сначала 100 + 200, затем 300 || 300."
+        }
+      ],
+      "calculation": {
+        "quantity": "resistance",
+        "answer": 150,
+        "tolerance": 1,
+        "unit": "Ω"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 3
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse",
+        "potentiometer"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 80,
+            "y": 250,
+            "rotation": 0,
+            "params": {
+              "voltage": 9
+            }
+          },
+          {
+            "id": "r1",
+            "type": "resistor",
+            "x": 280,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 100
+            }
+          },
+          {
+            "id": "r2",
+            "type": "resistor",
+            "x": 500,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 200
+            }
+          },
+          {
+            "id": "r3",
+            "type": "resistor",
+            "x": 400,
+            "y": 350,
+            "rotation": 0,
+            "params": {
+              "resistance": 300
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "series",
+          "componentIds": [
+            "r1",
+            "r2"
+          ]
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "r1",
+          "value": 0.03,
+          "tolerance": 0.0005
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "r3",
+          "value": 0.03,
+          "tolerance": 0.0005
+        },
+        {
+          "kind": "equivalentResistance",
+          "value": 150,
+          "tolerance": 1
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.06,
+          "tolerance": 0.001
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 54,
+      "chapterId": 6,
+      "kind": "circuit",
+      "difficulty": 4,
+      "xpReward": 110,
+      "prerequisites": [
+        53
+      ],
+      "title": {
+        "de": "Der belastete Spannungsteiler",
+        "en": "The loaded voltage divider",
+        "ru": "Нагруженный делитель напряжения"
+      },
+      "description": {
+        "de": "Eine parallele Last verändert die Teilerspannung.",
+        "en": "A parallel load changes the divider output voltage.",
+        "ru": "Параллельная нагрузка меняет выходное напряжение делителя."
+      },
+      "instructions": {
+        "de": "Setze 100 Ω vor 200 Ω || 200 Ω an 9 V.",
+        "en": "Put 100 Ω before 200 Ω || 200 Ω at 9 V.",
+        "ru": "Поставь 100 Ом перед 200 Ом || 200 Ом при 9 В."
+      },
+      "objectives": {
+        "de": "4,5 V statt unbelasteter 6 V an r2.",
+        "en": "Obtain 4.5 V instead of the unloaded 6 V across r2.",
+        "ru": "Получи 4,5 В вместо ненагруженных 6 В на r2."
+      },
+      "hints": [
+        {
+          "de": "Nicht jede Schaltung benötigt gleich viel Energie; Leistung und Nutzungszeit bestimmen den Verbrauch.",
+          "en": "Circuits do not all use the same energy; power and operating time determine consumption.",
+          "ru": "Цепи расходуют разную энергию; потребление зависит от мощности и времени работы."
+        },
+        {
+          "de": "Vergleiche die Verbraucher anhand von P = U × I und berücksichtige, wie lange sie eingeschaltet sind.",
+          "en": "Compare loads using P = U × I and account for how long each is switched on.",
+          "ru": "Сравни нагрузки по формуле P = U × I и учти, как долго каждая включена."
+        },
+        {
+          "de": "Die zusätzliche 200-Ω-Last halbiert den unteren Ersatzwiderstand.",
+          "en": "The added 200 Ω load halves the lower equivalent resistance.",
+          "ru": "Дополнительная нагрузка 200 Ом вдвое уменьшает нижнее эквивалентное сопротивление."
+        }
+      ],
+      "calculation": {
+        "quantity": "voltage",
+        "answer": 4.5,
+        "tolerance": 0.02,
+        "unit": "V"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 3
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse",
+        "potentiometer"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 80,
+            "y": 250,
+            "rotation": 0,
+            "params": {
+              "voltage": 9
+            }
+          },
+          {
+            "id": "r1",
+            "type": "resistor",
+            "x": 270,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 100
+            }
+          },
+          {
+            "id": "r2",
+            "type": "resistor",
+            "x": 500,
+            "y": 140,
+            "rotation": 0,
+            "params": {
+              "resistance": 200
+            }
+          },
+          {
+            "id": "r3",
+            "type": "resistor",
+            "x": 500,
+            "y": 350,
+            "rotation": 0,
+            "params": {
+              "resistance": 200
+            }
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "from": "source:p",
+            "to": "r1:p"
+          }
+        ]
+      },
+      "validationRules": [
+        {
+          "kind": "parallel",
+          "componentIds": [
+            "r2",
+            "r3"
+          ]
+        },
+        {
+          "kind": "powered",
+          "type": "resistor",
+          "count": 3
+        },
+        {
+          "kind": "voltage",
+          "componentId": "r2",
+          "value": 4.5,
+          "tolerance": 0.02
+        },
+        {
+          "kind": "voltage",
+          "componentId": "r1",
+          "value": 4.5,
+          "tolerance": 0.02
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.045,
+          "tolerance": 0.001
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 57,
+      "chapterId": 6,
+      "kind": "circuit",
+      "difficulty": 4,
+      "xpReward": 115,
+      "prerequisites": [
+        56
+      ],
+      "title": {
+        "de": "Vom Gesamtstrom zum Zweigstrom",
+        "en": "From total to branch current",
+        "ru": "От общего тока к току ветви"
+      },
+      "description": {
+        "de": "Der Gesamtstrom fließt vor der Verzweigung durch r1.",
+        "en": "Before the split the total current flows through r1.",
+        "ru": "До разветвления общий ток проходит через r1."
+      },
+      "instructions": {
+        "de": "Baue 100 Ω + (300 Ω || 600 Ω) an 9 V.",
+        "en": "Build 100 Ω + (300 Ω || 600 Ω) at 9 V.",
+        "ru": "Собери 100 Ом + (300 Ом || 600 Ом) при 9 В."
+      },
+      "objectives": {
+        "de": "30 mA gesamt; 3 V an r1, 6 V an der Parallelgruppe.",
+        "en": "30 mA total; 3 V at r1, 6 V at the parallel group.",
+        "ru": "Всего 30 мА; 3 В на r1, 6 В на параллельной группе."
+      },
+      "hints": [
+        {
+          "de": "Fehlersuche wird einfacher, wenn du jeweils nur eine Verbindung oder Einstellung veränderst.",
+          "en": "Troubleshooting is easier when you change only one connection or setting at a time.",
+          "ru": "Поиск неисправности проще, если менять только одно соединение или настройку за раз."
+        },
+        {
+          "de": "Lies die Diagnose und vergleiche den Stromweg, Messbereich und Schutzwert mit dem Missionsziel.",
+          "en": "Read the diagnostics and compare the current path, meter range, and protection rating with the objective.",
+          "ru": "Прочитай диагностику и сравни путь тока, диапазон прибора и номинал защиты с целью задания."
+        },
+        {
+          "de": "9/(100 + 200) = 0,03 A.",
+          "en": "9/(100 + 200) = 0.03 A.",
+          "ru": "9/(100 + 200) = 0,03 А."
+        }
+      ],
+      "calculation": {
+        "quantity": "current",
+        "answer": 0.03,
+        "tolerance": 0.0005,
+        "unit": "A"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 3
+      },
+      "availableComponents": [
+        "battery",
+        "resistor",
+        "bulb",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse",
+        "potentiometer"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 80,
+            "y": 250,
+            "rotation": 0,
+            "params": {
+              "voltage": 9
+            }
+          },
+          {
+            "id": "r1",
+            "type": "resistor",
+            "x": 270,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 100
+            }
+          },
+          {
+            "id": "r2",
+            "type": "resistor",
+            "x": 500,
+            "y": 140,
+            "rotation": 0,
+            "params": {
+              "resistance": 300
+            }
+          },
+          {
+            "id": "r3",
+            "type": "resistor",
+            "x": 500,
+            "y": 350,
+            "rotation": 0,
+            "params": {
+              "resistance": 600
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "parallel",
+          "componentIds": [
+            "r2",
+            "r3"
+          ]
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "r1",
+          "value": 0.03,
+          "tolerance": 0.0005
+        },
+        {
+          "kind": "voltage",
+          "componentId": "r1",
+          "value": 3,
+          "tolerance": 0.02
+        },
+        {
+          "kind": "voltage",
+          "componentId": "r2",
+          "value": 6,
+          "tolerance": 0.02
+        },
+        {
+          "kind": "sourceCurrent",
+          "value": 0.03,
+          "tolerance": 0.0005
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 59,
+      "chapterId": 6,
+      "kind": "circuit",
+      "difficulty": 4,
+      "xpReward": 125,
+      "prerequisites": [
+        58
+      ],
+      "title": {
+        "de": "Elektrische Energie über eine Zeitspanne",
+        "en": "Electrical energy over a duration",
+        "ru": "Электрическая энергия за промежуток времени"
+      },
+      "description": {
+        "de": "Bei konstanter Leistung berechnet sich Energie mit E = P · t; das Modell simuliert keine Zeitentwicklung.",
+        "en": "At constant power, energy is E = P · t; this model does not simulate time evolution.",
+        "ru": "При постоянной мощности энергия равна E = P · t; модель не рассчитывает временную динамику."
+      },
+      "instructions": {
+        "de": "Baue 6 V an 200 Ω und bestimme die Energie für 60 s.",
+        "en": "Build 6 V across 200 Ω and calculate energy for 60 s.",
+        "ru": "Собери цепь 6 В и 200 Ом, затем вычисли энергию за 60 с."
+      },
+      "objectives": {
+        "de": "0,18 W über 60 s entsprechen 10,8 J.",
+        "en": "0.18 W over 60 s equals 10.8 J.",
+        "ru": "0,18 Вт за 60 с дают 10,8 Дж."
+      },
+      "hints": [
+        {
+          "de": "Berechne zuerst P = U²/R.",
+          "en": "First calculate P = U²/R.",
+          "ru": "Сначала вычисли P = U²/R."
+        },
+        {
+          "de": "Watt mal Sekunde ergibt Joule.",
+          "en": "Watts times seconds gives joules.",
+          "ru": "Ватты, умноженные на секунды, дают джоули."
+        },
+        {
+          "de": "Multipliziere 0,18 W mit 60 s.",
+          "en": "Multiply 0.18 W by 60 s.",
+          "ru": "Умножь 0,18 Вт на 60 с."
+        }
+      ],
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 1
+      },
+      "availableComponents": [
+        "battery",
+        "bulb",
+        "resistor",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse",
+        "potentiometer"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 120,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 6
+            }
+          },
+          {
+            "id": "load",
+            "type": "resistor",
+            "x": 420,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "resistance": 200
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "branchCurrent",
+          "componentId": "load",
+          "value": 0.03,
+          "tolerance": 0.001
+        },
+        {
+          "kind": "power",
+          "componentId": "load",
+          "value": 0.18,
+          "tolerance": 0.01
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumTopics": [
+        "electrical-power",
+        "electrical-energy"
+      ],
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-gymnasium-ph9-energy",
+        "bavaria-school-types"
+      ],
+      "calculation": {
+        "quantity": "energy",
+        "answer": 10.8,
+        "tolerance": 0.1,
+        "unit": "J"
+      }
+    },
+    {
+      "id": 60,
+      "chapterId": 6,
+      "kind": "circuit",
+      "difficulty": 5,
+      "xpReward": 150,
+      "prerequisites": [
+        59
+      ],
+      "title": {
+        "de": "Energieeffiziente Lastplanung",
+        "en": "Energy-efficient load planning",
+        "ru": "Энергоэффективное планирование нагрузки"
+      },
+      "description": {
+        "de": "Vergleiche parallele Widerstände anhand von Gesamtstrom, Gesamtleistung und Energie über eine festgelegte Zeit.",
+        "en": "Compare parallel resistors using total current, power and energy over a defined duration.",
+        "ru": "Сравни параллельные резисторы по общему току, мощности и энергии за заданное время."
+      },
+      "instructions": {
+        "de": "Verbinde 300 Ω und 600 Ω parallel an 12 V. Bestimme die Energie in 60 s.",
+        "en": "Connect 300 Ω and 600 Ω in parallel at 12 V. Calculate energy over 60 s.",
+        "ru": "Подключи 300 Ом и 600 Ом параллельно к 12 В. Вычисли энергию за 60 с."
+      },
+      "objectives": {
+        "de": "Gesamtstrom 0,06 A, Gesamtleistung 0,72 W und Energie 43,2 J in 60 s.",
+        "en": "Total current 0.06 A, total power 0.72 W and energy 43.2 J in 60 s.",
+        "ru": "Общий ток 0,06 А, мощность 0,72 Вт и энергия 43,2 Дж за 60 с."
+      },
+      "hints": [
+        {
+          "de": "Berechne beide Zweigströme einzeln.",
+          "en": "Calculate both branch currents separately.",
+          "ru": "Вычисли ток каждой ветви отдельно."
+        },
+        {
+          "de": "Addiere die Ströme und multipliziere mit 12 V.",
+          "en": "Add the currents and multiply by 12 V.",
+          "ru": "Сложи токи и умножь на 12 В."
+        },
+        {
+          "de": "0,72 W · 60 s ergibt 43,2 J.",
+          "en": "0.72 W · 60 s equals 43.2 J.",
+          "ru": "0,72 Вт · 60 с = 43,2 Дж."
+        }
+      ],
+      "calculation": {
+        "quantity": "energy",
+        "answer": 43.2,
+        "tolerance": 0.3,
+        "unit": "J"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 2
+      },
+      "availableComponents": [
+        "battery",
+        "bulb",
+        "resistor",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "fuse",
+        "potentiometer"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 120,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 12
+            }
+          },
+          {
+            "id": "r1",
+            "type": "resistor",
+            "x": 440,
+            "y": 110,
+            "rotation": 0,
+            "params": {
+              "resistance": 300
+            }
+          },
+          {
+            "id": "r2",
+            "type": "resistor",
+            "x": 440,
+            "y": 360,
+            "rotation": 0,
+            "params": {
+              "resistance": 600
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "parallel",
+          "componentIds": [
+            "r1",
+            "r2"
+          ]
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "r1",
+          "value": 0.04,
+          "tolerance": 0.001
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "r2",
+          "value": 0.02,
+          "tolerance": 0.001
+        },
+        {
+          "kind": "power",
+          "value": 0.72,
+          "tolerance": 0.02
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumTopics": [
+        "series-parallel",
+        "electrical-power",
+        "electrical-energy"
+      ],
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-gymnasium-ph9-energy",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 63,
+      "chapterId": 7,
+      "kind": "circuit",
+      "difficulty": 3,
+      "xpReward": 110,
+      "prerequisites": [
+        62
+      ],
+      "title": {
+        "de": "Spannung parallel messen",
+        "en": "Measure voltage in parallel",
+        "ru": "Измерь напряжение параллельно"
+      },
+      "description": {
+        "de": "Im Spannungsmodus vergleicht ein Multimeter zwei Knoten und besitzt einen hohen Eingangswiderstand.",
+        "en": "In voltage mode, a multimeter compares two nodes and has high input resistance.",
+        "ru": "В режиме напряжения мультиметр сравнивает два узла и имеет высокое входное сопротивление."
+      },
+      "instructions": {
+        "de": "Stelle 20 V Spannungsbereich ein und miss die 12 V über dem Widerstand.",
+        "en": "Select the 20 V range and measure across the 12 V resistor.",
+        "ru": "Выбери диапазон 20 В и измерь напряжение на резисторе, подключённом к 12 В."
+      },
+      "objectives": {
+        "de": "Das Voltmeter liegt parallel; seine Belastung ist im Modell sehr klein.",
+        "en": "The voltmeter is in parallel and loads the circuit only slightly in this model.",
+        "ru": "Вольтметр включён параллельно и почти не нагружает цепь в этой модели."
+      },
+      "hints": [
+        {
+          "de": "Spannung gehört zu zwei Knoten.",
+          "en": "Voltage is measured between two nodes.",
+          "ru": "Напряжение измеряется между двумя узлами."
+        },
+        {
+          "de": "Ein großer Messbereich verhindert eine Übersteuerung, verringert aber die Auflösung realer Geräte.",
+          "en": "A larger range avoids overload but reduces resolution on real instruments.",
+          "ru": "Больший диапазон предотвращает перегрузку, но снижает разрешение реального прибора."
+        },
+        {
+          "de": "Verbinde die beiden Multimeteranschlüsse mit den Enden des Widerstands.",
+          "en": "Connect the meter terminals across the resistor.",
+          "ru": "Подключи выводы мультиметра к двум концам резистора."
+        }
+      ],
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 1,
+        "multimeter": 1
+      },
+      "availableComponents": [
+        "battery",
+        "bulb",
+        "resistor",
+        "switch",
+        "fuse",
+        "breaker",
+        "ammeter",
+        "voltmeter",
+        "multimeter"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 120,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 12
+            }
+          },
+          {
+            "id": "load",
+            "type": "resistor",
+            "x": 360,
+            "y": 130,
+            "rotation": 0,
+            "params": {
+              "resistance": 200
+            }
+          },
+          {
+            "id": "meter",
+            "type": "multimeter",
+            "x": 520,
+            "y": 350,
+            "rotation": 0,
+            "params": {
+              "mode": "voltage",
+              "range": 20
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "parameter",
+          "componentId": "meter",
+          "param": "mode",
+          "value": "voltage"
+        },
+        {
+          "kind": "parameter",
+          "componentId": "meter",
+          "param": "range",
+          "value": 20
+        },
+        {
+          "kind": "voltage",
+          "componentId": "meter",
+          "value": 12,
+          "tolerance": 0.05
+        },
+        {
+          "kind": "voltage",
+          "componentId": "load",
+          "value": 12,
+          "tolerance": 0.05
+        },
+        {
+          "kind": "meterPlacement",
+          "componentId": "meter",
+          "targetComponentId": "load",
+          "mode": "voltage"
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumTopics": [
+        "voltage-measurement",
+        "measurement-range"
+      ],
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-ph8-example",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 64,
+      "chapterId": 7,
+      "kind": "circuit",
+      "difficulty": 3,
+      "xpReward": 115,
+      "prerequisites": [
+        63
+      ],
+      "title": {
+        "de": "Überlast: Schutzschalter löst aus",
+        "en": "Overload: breaker trips",
+        "ru": "Перегрузка: выключатель срабатывает"
+      },
+      "description": {
+        "de": "Ein überlasteter virtueller Schutzschalter öffnet den Stromkreis. Das Modell hat keine reale Zeit-Strom-Kennlinie.",
+        "en": "An overloaded virtual breaker opens the circuit. The model has no real time-current trip curve.",
+        "ru": "При перегрузке виртуальный выключатель размыкает цепь. Модель не содержит реальной времятоковой характеристики."
+      },
+      "instructions": {
+        "de": "Beobachte, wie der 0,1-A-Schalter bei einer 30-Ω-Last und 6 V auslöst.",
+        "en": "Observe the 0.1 A breaker trip with a 30 Ω load at 6 V.",
+        "ru": "Понаблюдай, как выключатель 0,1 А срабатывает при нагрузке 30 Ом и напряжении 6 В."
+      },
+      "objectives": {
+        "de": "Der Schutzschalter öffnet; seine Auslösung wird als erwartetes Lernziel gewertet.",
+        "en": "The breaker opens; this expected protective trip completes the lesson.",
+        "ru": "Выключатель размыкает цепь; ожидаемое срабатывание защиты считается целью задания."
+      },
+      "hints": [
+        {
+          "de": "Vergleiche den berechneten Laststrom mit 0,1 A.",
+          "en": "Compare calculated load current with 0.1 A.",
+          "ru": "Сравни расчётный ток нагрузки с 0,1 А."
+        },
+        {
+          "de": "I = 6/30 A überschreitet den Nennstrom.",
+          "en": "I = 6/30 A exceeds the rating.",
+          "ru": "I = 6/30 А превышает номинал."
+        },
+        {
+          "de": "Schließe Last und Schalter in Reihe; die Auslösung ist hier beabsichtigt.",
+          "en": "Wire the load and breaker in series; tripping is intentional here.",
+          "ru": "Соедини нагрузку и выключатель последовательно; здесь срабатывание ожидаемо."
+        }
+      ],
+      "requiredComponents": {
+        "battery": 1,
+        "breaker": 1,
+        "resistor": 1
+      },
+      "availableComponents": [
+        "battery",
+        "bulb",
+        "resistor",
+        "switch",
+        "fuse",
+        "breaker",
+        "ammeter",
+        "voltmeter",
+        "multimeter"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 120,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 6
+            }
+          },
+          {
+            "id": "protect",
+            "type": "breaker",
+            "x": 300,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "rating": 0.1,
+              "resistance": 0.01
+            }
+          },
+          {
+            "id": "load",
+            "type": "resistor",
+            "x": 500,
+            "y": 250,
+            "rotation": 0,
+            "params": {
+              "resistance": 30
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "series",
+          "componentIds": [
+            "protect",
+            "load"
+          ]
+        },
+        {
+          "kind": "protectionTrip",
+          "componentId": "protect"
+        },
+        {
+          "kind": "parameter",
+          "componentId": "protect",
+          "param": "rating",
+          "value": 0.1
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumTopics": [
+        "overload",
+        "protective-device"
+      ],
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-ph8-example",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 75,
+      "chapterId": 8,
+      "kind": "circuit",
+      "difficulty": 3,
+      "xpReward": 120,
+      "prerequisites": [
+        74
+      ],
+      "title": {
+        "de": "Ein Fotowiderstand reagiert auf Licht",
+        "en": "A photoresistor responds to light",
+        "ru": "Фоторезистор реагирует на свет"
+      },
+      "description": {
+        "de": "Das LDR-Modell nutzt einen normierten Lichtwert von 0 bis 1, nicht Lux.",
+        "en": "The LDR model uses a normalized light value from 0 to 1, not lux.",
+        "ru": "Модель фоторезистора использует относительное значение света от 0 до 1, а не люксы."
+      },
+      "instructions": {
+        "de": "Setze den LDR auf hell (1) und schalte ihn mit einer 100-Ω-Lampe in Reihe an 6 V.",
+        "en": "Set the LDR to bright (1) and connect it in series with a 100 Ω lamp at 6 V.",
+        "ru": "Установи яркость фоторезистора на 1 и включи его последовательно с лампой 100 Ом при 6 В."
+      },
+      "objectives": {
+        "de": "Bei vollem Licht hat der LDR 100 Ω; der Gesamtstrom beträgt etwa 0,03 A.",
+        "en": "At full light the LDR is 100 Ω; total current is about 0.03 A.",
+        "ru": "При полном освещении сопротивление фоторезистора 100 Ом; общий ток около 0,03 А."
+      },
+      "hints": [
+        {
+          "de": "Mehr Licht verringert den Modellwiderstand.",
+          "en": "More light lowers the modeled resistance.",
+          "ru": "Больше света уменьшает модельное сопротивление."
+        },
+        {
+          "de": "Der eingestellte Wert ist relativ und nicht in Lux kalibriert.",
+          "en": "The setting is relative and not calibrated in lux.",
+          "ru": "Значение относительное и не откалибровано в люксах."
+        },
+        {
+          "de": "Setze light auf 1 und verbinde Sensor und Lampe in Reihe.",
+          "en": "Set light to 1 and wire the sensor and lamp in series.",
+          "ru": "Установи light = 1 и соедини датчик с лампой последовательно."
+        }
+      ],
+      "requiredComponents": {
+        "battery": 1,
+        "ldr": 1,
+        "bulb": 1
+      },
+      "availableComponents": [
+        "battery",
+        "bulb",
+        "resistor",
+        "switch",
+        "diode",
+        "led",
+        "ldr",
+        "ntc",
+        "transistor",
+        "relay",
+        "motion",
+        "multimeter",
+        "fuse"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 120,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 6
+            }
+          },
+          {
+            "id": "sensor",
+            "type": "ldr",
+            "x": 300,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 100,
+              "light": 1,
+              "darkResistance": 10000,
+              "lightResistance": 100
+            }
+          },
+          {
+            "id": "load",
+            "type": "bulb",
+            "x": 500,
+            "y": 250,
+            "rotation": 0,
+            "params": {
+              "resistance": 100
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "series",
+          "componentIds": [
+            "sensor",
+            "load"
+          ]
+        },
+        {
+          "kind": "parameter",
+          "componentId": "sensor",
+          "param": "light",
+          "value": 1
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "load",
+          "value": 0.03,
+          "tolerance": 0.002
+        }
+      ],
+      "curriculumBand": "additional",
+      "curriculumTopics": [
+        "sensors",
+        "light-dependent-resistance"
+      ],
+      "curriculumReferences": [
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 84,
+      "chapterId": 9,
+      "kind": "circuit",
+      "difficulty": 4,
+      "xpReward": 135,
+      "prerequisites": [
+        83
+      ],
+      "title": {
+        "de": "Solar-Modell unter weniger Licht",
+        "en": "Solar model in reduced light",
+        "ru": "Модель солнечной панели при меньшем освещении"
+      },
+      "description": {
+        "de": "Das Solarmodell skaliert seine ideale Gleichspannung mit einem Lichtwert; es ist keine reale Kennlinie oder Ertragsprognose.",
+        "en": "The solar model scales ideal DC voltage with a light setting; it is not a real I-V curve or yield forecast.",
+        "ru": "Модель солнечной панели масштабирует постоянное напряжение в зависимости от освещения; это не реальная вольт-амперная характеристика или прогноз выработки."
+      },
+      "instructions": {
+        "de": "Stelle die 12-V-Nennquelle auf light = 0,5 und verbinde 300 Ω.",
+        "en": "Set the 12 V nominal source to light = 0.5 and connect 300 Ω.",
+        "ru": "Установи освещённость источника с номиналом 12 В на 0,5 и подключи 300 Ом."
+      },
+      "objectives": {
+        "de": "Das Modell liefert 6 V, 0,02 A und 0,12 W.",
+        "en": "The model gives 6 V, 0.02 A and 0.12 W.",
+        "ru": "Модель выдаёт 6 В, 0,02 А и 0,12 Вт."
+      },
+      "hints": [
+        {
+          "de": "Der Lichtwert liegt zwischen 0 und 1.",
+          "en": "The light setting ranges from 0 to 1.",
+          "ru": "Значение освещённости от 0 до 1."
+        },
+        {
+          "de": "Bei 0,5 wird die ideale Quellspannung halbiert.",
+          "en": "At 0.5, ideal source voltage is halved.",
+          "ru": "При значении 0,5 идеальное напряжение источника уменьшается вдвое."
+        },
+        {
+          "de": "Setze 12 V, light = 0,5 und eine 300-Ω-Last.",
+          "en": "Set 12 V, light = 0.5 and a 300 Ω load.",
+          "ru": "Установи 12 В, light = 0,5 и нагрузку 300 Ом."
+        }
+      ],
+      "requiredComponents": {
+        "solar": 1,
+        "resistor": 1
+      },
+      "availableComponents": [
+        "battery",
+        "bulb",
+        "resistor",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "multimeter",
+        "fuse",
+        "breaker",
+        "capacitor",
+        "coil",
+        "motor",
+        "generator",
+        "transformer",
+        "solar",
+        "storage",
+        "heater"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "solar",
+            "x": 120,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 12,
+              "light": 0.5
+            }
+          },
+          {
+            "id": "load",
+            "type": "resistor",
+            "x": 420,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "resistance": 300
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "parameter",
+          "componentId": "source",
+          "param": "light",
+          "value": 0.5
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "load",
+          "value": 0.02,
+          "tolerance": 0.001
+        },
+        {
+          "kind": "voltage",
+          "componentId": "load",
+          "value": 6,
+          "tolerance": 0.02
+        },
+        {
+          "kind": "power",
+          "value": 0.12,
+          "tolerance": 0.01
+        }
+      ],
+      "curriculumBand": "enrichment",
+      "curriculumTopics": [
+        "renewable-energy",
+        "source-model"
+      ],
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph9-energy",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 85,
+      "chapterId": 9,
+      "kind": "circuit",
+      "difficulty": 3,
+      "xpReward": 130,
+      "prerequisites": [
+        84
+      ],
+      "title": {
+        "de": "Speicher: Ladung und idealisierte Laufzeit",
+        "en": "Storage: charge and idealized runtime",
+        "ru": "Накопитель: заряд и расчётное время работы"
+      },
+      "description": {
+        "de": "Die Speicherkapazität ist in Coulomb angegeben. Ladezustand, Verluste und tatsächliche Entladung über die Zeit werden nicht simuliert.",
+        "en": "Storage capacity is expressed in coulombs. State of charge, losses and real discharge over time are not simulated.",
+        "ru": "Ёмкость накопителя задана в кулонах. Уровень заряда, потери и реальный разряд во времени не моделируются."
+      },
+      "instructions": {
+        "de": "Versorge 200 Ω aus dem vollen 6-V-Speichermodell. Berechne mit 3600 C und konstantem Strom die idealisierte Laufzeit.",
+        "en": "Supply 200 Ω from the full 6 V storage model. Calculate ideal runtime from 3600 C at constant current.",
+        "ru": "Запитай 200 Ом от полной модели накопителя 6 В. Вычисли идеальное время работы при заряде 3600 Кл и постоянном токе."
+      },
+      "objectives": {
+        "de": "Der Laststrom beträgt 0,03 A; der ideale Quotient 3600 C / 0,03 A beträgt 120000 s.",
+        "en": "Load current is 0.03 A; ideal 3600 C / 0.03 A gives 120000 s.",
+        "ru": "Ток нагрузки 0,03 А; идеальное отношение 3600 Кл / 0,03 А равно 120000 с."
+      },
+      "hints": [
+        {
+          "de": "Coulomb ist eine Einheit der elektrischen Ladung.",
+          "en": "The coulomb is a unit of electric charge.",
+          "ru": "Кулон — единица электрического заряда."
+        },
+        {
+          "de": "Bei konstantem I gilt t = Q/I; reale Verluste fehlen.",
+          "en": "At constant I, t = Q/I; real losses are omitted.",
+          "ru": "При постоянном I: t = Q/I; реальные потери не учитываются."
+        },
+        {
+          "de": "Berechne 3600 C geteilt durch den gemessenen Strom 0,03 A.",
+          "en": "Divide 3600 C by the measured 0.03 A.",
+          "ru": "Раздели 3600 Кл на измеренный ток 0,03 А."
+        }
+      ],
+      "requiredComponents": {
+        "storage": 1,
+        "resistor": 1
+      },
+      "availableComponents": [
+        "battery",
+        "bulb",
+        "resistor",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "multimeter",
+        "fuse",
+        "breaker",
+        "capacitor",
+        "coil",
+        "motor",
+        "generator",
+        "transformer",
+        "solar",
+        "storage",
+        "heater"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "storage",
+            "x": 120,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 6,
+              "capacity": 3600,
+              "charge": 1
+            }
+          },
+          {
+            "id": "load",
+            "type": "resistor",
+            "x": 420,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "resistance": 200
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "branchCurrent",
+          "componentId": "load",
+          "value": 0.03,
+          "tolerance": 0.001
+        },
+        {
+          "kind": "voltage",
+          "componentId": "load",
+          "value": 6,
+          "tolerance": 0.02
+        },
+        {
+          "kind": "power",
+          "componentId": "load",
+          "value": 0.18,
+          "tolerance": 0.01
+        }
+      ],
+      "curriculumBand": "enrichment",
+      "curriculumTopics": [
+        "energy-storage",
+        "charge",
+        "model-limits"
+      ],
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph9-energy",
+        "bavaria-school-types"
+      ],
+      "calculation": {
+        "quantity": "time",
+        "answer": 120000,
+        "tolerance": 1,
+        "unit": "s"
+      }
+    },
+    {
+      "id": 87,
+      "chapterId": 9,
+      "kind": "circuit",
+      "difficulty": 4,
+      "xpReward": 140,
+      "prerequisites": [
+        86
+      ],
+      "title": {
+        "de": "Elektrische Energie aus Leistung",
+        "en": "Electrical energy from power",
+        "ru": "Электрическая энергия из мощности"
+      },
+      "description": {
+        "de": "Bei konstanter Leistung gilt E = P · t; die Schaltung selbst läuft in diesem DC-Modell nicht über die Zeit.",
+        "en": "At constant power, E = P · t; the DC circuit itself is not simulated over time.",
+        "ru": "При постоянной мощности E = P · t; сама цепь в этой DC-модели не рассчитывается во времени."
+      },
+      "instructions": {
+        "de": "Versorge 200 Ω an 6 V und berechne die Energie in 60 s.",
+        "en": "Supply 200 Ω at 6 V and calculate energy over 60 s.",
+        "ru": "Подай 6 В на 200 Ом и вычисли энергию за 60 с."
+      },
+      "objectives": {
+        "de": "Die Leistung ist 0,18 W; in 60 s werden rechnerisch 10,8 J umgesetzt.",
+        "en": "Power is 0.18 W; 10.8 J are transferred in 60 s by calculation.",
+        "ru": "Мощность равна 0,18 Вт; за 60 с расчётное значение энергии — 10,8 Дж."
+      },
+      "hints": [
+        {
+          "de": "Bestimme zuerst Strom und Leistung.",
+          "en": "First determine current and power.",
+          "ru": "Сначала найди ток и мощность."
+        },
+        {
+          "de": "Multipliziere Watt mit Sekunden, um Joule zu erhalten.",
+          "en": "Multiply watts by seconds to get joules.",
+          "ru": "Умножь ватты на секунды, чтобы получить джоули."
+        },
+        {
+          "de": "Berechne 0,18 W · 60 s.",
+          "en": "Calculate 0.18 W · 60 s.",
+          "ru": "Вычисли 0,18 Вт · 60 с."
+        }
+      ],
+      "calculation": {
+        "quantity": "energy",
+        "answer": 10.8,
+        "tolerance": 0.1,
+        "unit": "J"
+      },
+      "requiredComponents": {
+        "battery": 1,
+        "heater": 1
+      },
+      "availableComponents": [
+        "battery",
+        "bulb",
+        "resistor",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "multimeter",
+        "fuse",
+        "breaker",
+        "capacitor",
+        "coil",
+        "motor",
+        "generator",
+        "transformer",
+        "solar",
+        "storage",
+        "heater"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 120,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 6
+            }
+          },
+          {
+            "id": "load",
+            "type": "heater",
+            "x": 420,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "resistance": 200
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "branchCurrent",
+          "componentId": "load",
+          "value": 0.03,
+          "tolerance": 0.001
+        },
+        {
+          "kind": "power",
+          "componentId": "load",
+          "value": 0.18,
+          "tolerance": 0.01
+        }
+      ],
+      "curriculumBand": "enrichment",
+      "curriculumTopics": [
+        "electrical-energy",
+        "power"
+      ],
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph9-energy",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 89,
+      "chapterId": 9,
+      "kind": "circuit",
+      "difficulty": 4,
+      "xpReward": 150,
+      "prerequisites": [
+        88
+      ],
+      "title": {
+        "de": "Solarleistung in einem einfachen Lastkreis",
+        "en": "Solar power in a simple load circuit",
+        "ru": "Мощность солнечной модели в простой цепи"
+      },
+      "description": {
+        "de": "Die Solarquelle ist idealisiert: Licht skaliert die Spannung, nicht die reale Kennlinie oder Wetterausbeute.",
+        "en": "The solar source is idealized: light scales voltage, not a real I-V curve or weather yield.",
+        "ru": "Солнечный источник идеализирован: освещённость меняет напряжение, но не реальную ВАХ и выработку в зависимости от погоды."
+      },
+      "instructions": {
+        "de": "Stelle die Nennspannung auf 12 V, light auf 0,75 und verbinde eine 300-Ω-Last.",
+        "en": "Set nominal voltage to 12 V, light to 0.75 and connect a 300 Ω load.",
+        "ru": "Установи номинальное напряжение 12 В, light = 0,75 и подключи нагрузку 300 Ом."
+      },
+      "objectives": {
+        "de": "Die Modellquelle liefert 9 V, 0,03 A und 0,27 W.",
+        "en": "The model source gives 9 V, 0.03 A and 0.27 W.",
+        "ru": "Модельный источник выдаёт 9 В, 0,03 А и 0,27 Вт."
+      },
+      "hints": [
+        {
+          "de": "Die normierte Lichteinstellung ist keine Einheit in Lux.",
+          "en": "The normalized light setting is not measured in lux.",
+          "ru": "Нормированная освещённость не измеряется в люксах."
+        },
+        {
+          "de": "0,75 · 12 V ergibt die Modellspannung.",
+          "en": "0.75 · 12 V gives the modeled voltage.",
+          "ru": "0,75 · 12 В — модельное напряжение."
+        },
+        {
+          "de": "Verbinde nur diese Quelle mit der 300-Ω-Last.",
+          "en": "Connect this source to the 300 Ω load.",
+          "ru": "Подключи этот источник к нагрузке 300 Ом."
+        }
+      ],
+      "requiredComponents": {
+        "solar": 1,
+        "resistor": 1
+      },
+      "availableComponents": [
+        "battery",
+        "bulb",
+        "resistor",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "multimeter",
+        "fuse",
+        "breaker",
+        "capacitor",
+        "coil",
+        "motor",
+        "generator",
+        "transformer",
+        "solar",
+        "storage",
+        "heater"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "solar",
+            "x": 120,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 12,
+              "light": 0.75
+            }
+          },
+          {
+            "id": "load",
+            "type": "resistor",
+            "x": 420,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "resistance": 300
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "parameter",
+          "componentId": "source",
+          "param": "light",
+          "value": 0.75
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "load",
+          "value": 0.03,
+          "tolerance": 0.001
+        },
+        {
+          "kind": "voltage",
+          "componentId": "load",
+          "value": 9,
+          "tolerance": 0.02
+        },
+        {
+          "kind": "power",
+          "value": 0.27,
+          "tolerance": 0.01
+        }
+      ],
+      "curriculumBand": "enrichment",
+      "curriculumTopics": [
+        "renewable-energy",
+        "electrical-power"
+      ],
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph9-energy",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 90,
+      "chapterId": 9,
+      "kind": "circuit",
+      "difficulty": 5,
+      "xpReward": 180,
+      "prerequisites": [
+        89
+      ],
+      "title": {
+        "de": "Energieversorgung: Entwurfsprüfung",
+        "en": "Energy supply: design review",
+        "ru": "Энергоснабжение: проверка проекта"
+      },
+      "description": {
+        "de": "Kombiniere eine vereinfachte Solarquelle mit parallelen elektrischen Lasten. Das Ergebnis ist ein stationärer Leistungswert, keine Auslegung einer realen Hausanlage.",
+        "en": "Combine a simplified solar source with parallel electrical loads. This is a steady-state power result, not a real household system design.",
+        "ru": "Объедини упрощённую солнечную модель с параллельными электрическими нагрузками. Результат относится к установившейся мощности, а не к проектированию реальной домашней установки."
+      },
+      "instructions": {
+        "de": "Versorge Motor, Spule und Heizwiderstand mit je 600 Ω parallel aus der 12-V-Solarquelle bei light = 0,75.",
+        "en": "Supply a motor, coil and heater of 600 Ω each in parallel from the 12 V solar model at light = 0.75.",
+        "ru": "Запитай двигатель, катушку и нагреватель по 600 Ом параллельно от солнечной модели 12 В при light = 0,75."
+      },
+      "objectives": {
+        "de": "Jeder Zweig führt 0,015 A; zusammen 0,045 A und 0,405 W.",
+        "en": "Each branch draws 0.015 A; total is 0.045 A and 0.405 W.",
+        "ru": "Каждая ветвь потребляет 0,015 А; всего 0,045 А и 0,405 Вт."
+      },
+      "hints": [
+        {
+          "de": "Die drei Verbraucher liegen an derselben Spannung.",
+          "en": "All three loads share the same voltage.",
+          "ru": "На всех трёх нагрузках одинаковое напряжение."
+        },
+        {
+          "de": "Die Ströme der Zweige addieren sich.",
+          "en": "Branch currents add together.",
+          "ru": "Токи ветвей складываются."
+        },
+        {
+          "de": "Nutze 9 V Modellspannung und drei parallele 600-Ω-Lasten.",
+          "en": "Use the 9 V modeled voltage and three parallel 600 Ω loads.",
+          "ru": "Используй модельное напряжение 9 В и три параллельные нагрузки 600 Ом."
+        }
+      ],
+      "requiredComponents": {
+        "solar": 1,
+        "motor": 1,
+        "coil": 1,
+        "heater": 1
+      },
+      "availableComponents": [
+        "battery",
+        "bulb",
+        "resistor",
+        "switch",
+        "ammeter",
+        "voltmeter",
+        "multimeter",
+        "fuse",
+        "breaker",
+        "capacitor",
+        "coil",
+        "motor",
+        "generator",
+        "transformer",
+        "solar",
+        "storage",
+        "heater"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "solar",
+            "x": 120,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 12,
+              "light": 0.75
+            }
+          },
+          {
+            "id": "motor",
+            "type": "motor",
+            "x": 400,
+            "y": 100,
+            "rotation": 0,
+            "params": {
+              "resistance": 600
+            }
+          },
+          {
+            "id": "winding",
+            "type": "coil",
+            "x": 550,
+            "y": 250,
+            "rotation": 0,
+            "params": {
+              "resistance": 600,
+              "inductance": 0.1
+            }
+          },
+          {
+            "id": "heat",
+            "type": "heater",
+            "x": 400,
+            "y": 400,
+            "rotation": 0,
+            "params": {
+              "resistance": 600
+            }
+          }
+        ],
+        "wires": []
+      },
+      "validationRules": [
+        {
+          "kind": "parallel",
+          "componentIds": [
+            "motor",
+            "winding",
+            "heat"
+          ]
+        },
+        {
+          "kind": "parameter",
+          "componentId": "source",
+          "param": "light",
+          "value": 0.75
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "motor",
+          "value": 0.015,
+          "tolerance": 0.001
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "winding",
+          "value": 0.015,
+          "tolerance": 0.001
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "heat",
+          "value": 0.015,
+          "tolerance": 0.001
+        },
+        {
+          "kind": "power",
+          "value": 0.405,
+          "tolerance": 0.02
+        }
+      ],
+      "curriculumBand": "enrichment",
+      "curriculumTopics": [
+        "electromagnetism",
+        "energy-generation",
+        "power-budget"
+      ],
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph9-energy",
+        "bavaria-school-types"
+      ]
+    }
+  ]
+}

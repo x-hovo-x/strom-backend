@@ -23,8 +23,6 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-security'
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
-	implementation 'org.graalvm.polyglot:polyglot:24.1.2'
-	runtimeOnly 'org.graalvm.polyglot:js-community:24.1.2'
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
 
 // JWT support
@@ -44,16 +42,45 @@ tasks.named('test') {
 	useJUnitPlatform()
 }
 
+
+def sharedGameContentFiles = [
+	'game/catalog.json',
+	'game/campaign.json',
+	'game/campaign.v1.json',
+	'game/learning-hints.json',
+	'game/content-review.json'
+]
+
 tasks.named('processResources') {
-		from('../frontend/src') {
-			include 'physics/solver.js', 'game/home.js', 'game/home-model.js', 'game/state.js', 'game/catalog.js', 'game/catalog.json', 'game/campaign.js', 'game/campaign.json', 'game/campaign.v1.json', 'game/learning-hints.json', 'game/content-review.json'
-			into 'game-engine'
+	inputs.files(fileTree('../frontend/src') {
+		sharedGameContentFiles.each { include it }
+	})
+	doFirst {
+		File bundledEngine = file('src/main/resources/game-engine')
+		File processedEngine = file("$buildDir/resources/main/game-engine")
+		List<String> missingFiles = sharedGameContentFiles.findAll { path ->
+			!new File(bundledEngine, path).isFile()
 		}
-		doLast {
-			['physics/solver.js', 'game/home.js', 'game/home-model.js', 'game/state.js', 'game/catalog.js', 'game/catalog.json', 'game/campaign.js', 'game/campaign.json', 'game/campaign.v1.json', 'game/learning-hints.json', 'game/content-review.json'].each {
-				if (!file("$destinationDir/game-engine/$it").isFile()) {
-					throw new GradleException("Missing shared game engine resource: $it; frontend/src must be present when building the backend")
-				}
+		if (!missingFiles.isEmpty()) {
+			throw new GradleException("Missing bundled game engine resources: ${missingFiles.join(', ')}. Run 'npm run sync:backend-engine' from frontend and commit the exported files.")
+		}
+		Set<String> expectedFiles = sharedGameContentFiles as Set<String>
+		Set<String> bundledFiles = fileTree(bundledEngine).files.collect { bundledEngine.toPath().relativize(it.toPath()).toString().replace('\\', '/') } as Set<String>
+		List<String> unexpectedFiles = (bundledFiles - expectedFiles).toList().sort()
+		if (!unexpectedFiles.isEmpty()) {
+			throw new GradleException("Unexpected backend game engine resources: ${unexpectedFiles.join(', ')}. Remove only files confirmed to be unused and update the export list.")
+		}
+
+		File siblingFrontend = file('../frontend/src')
+		if (siblingFrontend.isDirectory()) {
+			List<String> staleFiles = sharedGameContentFiles.findAll { path ->
+				File frontendFile = new File(siblingFrontend, path)
+				File backendFile = new File(bundledEngine, path)
+				!frontendFile.isFile() || !java.util.Arrays.equals(frontendFile.bytes, backendFile.bytes)
+			}
+			if (!staleFiles.isEmpty()) {
+				throw new GradleException("Bundled game engine resources are stale: ${staleFiles.join(', ')}. Run 'npm run sync:backend-engine' from frontend and commit the exported files.")
 			}
 		}
+	}
 }

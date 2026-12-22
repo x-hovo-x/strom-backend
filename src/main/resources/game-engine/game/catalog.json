@@ -1,0 +1,689 @@
+[
+  {
+    "type": "battery",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "voltage": 9
+    },
+    "unlockLevel": 1,
+    "name": {
+      "de": "Batterie",
+      "en": "Battery",
+      "ru": "Батарея"
+    },
+    "description": {
+      "de": "Ideale Gleichspannungsquelle; Spannung in Volt (V). Nur sichere virtuelle Kleinspannung verwenden.",
+      "en": "Ideal DC voltage source; voltage in volts (V). Use only safe virtual low voltage.",
+      "ru": "Идеальный источник постоянного напряжения; напряжение в вольтах (В). Только безопасное виртуальное низкое напряжение."
+    },
+    "symbol": "▥"
+  },
+  {
+    "type": "bulb",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "resistance": 100
+    },
+    "unlockLevel": 1,
+    "name": {
+      "de": "Glühlampe",
+      "en": "Light bulb",
+      "ru": "Лампа"
+    },
+    "description": {
+      "de": "Vereinfachte ohmsche Lampe mit konstantem Widerstand in Ohm (Ω); reale Glühfäden ändern ihren Widerstand.",
+      "en": "Simplified resistive lamp with constant resistance in ohms (Ω); real filaments change resistance.",
+      "ru": "Упрощённая лампа с постоянным сопротивлением в омах (Ом); сопротивление реальной нити меняется."
+    },
+    "symbol": "⊗"
+  },
+  {
+    "type": "switch",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "closed": true,
+      "onResistance": 0.001
+    },
+    "unlockLevel": 3,
+    "name": {
+      "de": "Schalter",
+      "en": "Switch",
+      "ru": "Выключатель"
+    },
+    "description": {
+      "de": "Geschlossen leitend, offen unterbrochen; kleiner Kontaktwiderstand in Ω.",
+      "en": "Conducts when closed, disconnects when open; small contact resistance in Ω.",
+      "ru": "Проводит в замкнутом состоянии, разрывает цепь в разомкнутом; малое сопротивление контакта в Ом."
+    },
+    "symbol": "⏻"
+  },
+  {
+    "type": "resistor",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "resistance": 100
+    },
+    "unlockLevel": 5,
+    "name": {
+      "de": "Widerstand",
+      "en": "Resistor",
+      "ru": "Резистор"
+    },
+    "description": {
+      "de": "Ohmscher Widerstand: U = R · I, P = U · I. Widerstand in Ω, Strom in A, Leistung in W.",
+      "en": "Ohmic resistor: U = R · I, P = U · I. Resistance in Ω, current in A, power in W.",
+      "ru": "Закон Ома: U = R · I, P = U · I. Сопротивление в Ом, ток в А, мощность в Вт."
+    },
+    "symbol": "▭"
+  },
+  {
+    "type": "ammeter",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "resistance": 0.01
+    },
+    "unlockLevel": 11,
+    "name": {
+      "de": "Amperemeter",
+      "en": "Ammeter",
+      "ru": "Амперметр"
+    },
+    "description": {
+      "de": "Misst Strom in Ampere (A); in Reihe schalten. Der kleine Innenwiderstand verhindert kein Kurzschließen einer Quelle.",
+      "en": "Measures current in amperes (A); connect in series. Its small internal resistance does not protect a source from a short.",
+      "ru": "Измеряет ток в амперах (А); включается последовательно. Малое внутреннее сопротивление не защищает источник от замыкания."
+    },
+    "symbol": "Ⓐ"
+  },
+  {
+    "type": "voltmeter",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "resistance": 1000000000
+    },
+    "unlockLevel": 14,
+    "name": {
+      "de": "Voltmeter",
+      "en": "Voltmeter",
+      "ru": "Вольтметр"
+    },
+    "description": {
+      "de": "Misst Spannung in Volt (V); parallel zum Bauteil. Sehr hoher Innenwiderstand, daher praktisch kein Messstrom.",
+      "en": "Measures voltage in volts (V); connect across the component. Very high input resistance draws practically no current.",
+      "ru": "Измеряет напряжение в вольтах (В); подключается параллельно элементу. Очень большое входное сопротивление почти исключает ток."
+    },
+    "symbol": "Ⓥ"
+  },
+  {
+    "type": "fuse",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "rating": 0.2,
+      "resistance": 0.01
+    },
+    "unlockLevel": 17,
+    "name": {
+      "de": "Sicherung",
+      "en": "Fuse",
+      "ru": "Предохранитель"
+    },
+    "description": {
+      "de": "Unterbricht bei zu hohem Strom; Nennstrom in A. Das Modell bildet keine zeitabhängige Auslösekennlinie ab.",
+      "en": "Interrupts excessive current; rating in A. The model does not simulate time-dependent trip curves.",
+      "ru": "Разрывает цепь при избыточном токе; номинал в А. Модель не воспроизводит времятоковую характеристику."
+    },
+    "symbol": "⊟"
+  },
+  {
+    "type": "potentiometer",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "resistance": 100
+    },
+    "unlockLevel": 28,
+    "name": {
+      "de": "Stellwiderstand",
+      "en": "Variable resistor",
+      "ru": "Переменный резистор"
+    },
+    "description": {
+      "de": "Zweipoliges Stellwiderstandsmodell, kein dreipoliger Spannungsteiler. resistance in Ω bestimmt den wirksamen Widerstand.",
+      "en": "Two-terminal variable-resistor model, not a three-terminal divider. resistance in Ω is the effective resistance.",
+      "ru": "Двухполюсная модель переменного резистора, не трёхполюсный делитель. resistance в Ом задаёт действующее сопротивление."
+    },
+    "symbol": "↗"
+  },
+  {
+    "type": "capacitor",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "capacitance": 0.0001
+    },
+    "unlockLevel": 86,
+    "name": {
+      "de": "Kondensator",
+      "en": "Capacitor",
+      "ru": "Конденсатор"
+    },
+    "description": {
+      "de": "Kapazität in Farad (F). Im stationären Gleichstrommodell offen; Laden, Entladen und Einschaltstrom werden nicht simuliert.",
+      "en": "Capacitance in farads (F). Open in the steady-state DC model; charging, discharging and inrush are not simulated.",
+      "ru": "Ёмкость в фарадах (Ф). В установившемся режиме постоянного тока — разрыв; заряд, разряд и пусковой ток не моделируются."
+    },
+    "symbol": "⊣"
+  },
+  {
+    "type": "diode",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "forwardVoltage": 0.7,
+      "onResistance": 1
+    },
+    "unlockLevel": 71,
+    "name": {
+      "de": "Diode",
+      "en": "Diode",
+      "ru": "Диод"
+    },
+    "description": {
+      "de": "Vereinfachte Durchlassrichtung p → n mit 0,7 V Schwellspannung und 1 Ω Durchlasswiderstand; kein Durchbruchmodell.",
+      "en": "Simplified forward direction p → n with 0.7 V drop and 1 Ω on-resistance; no breakdown model.",
+      "ru": "Упрощённое прямое направление p → n: падение 0,7 В и сопротивление 1 Ом; пробой не моделируется."
+    },
+    "symbol": "▷"
+  },
+  {
+    "type": "led",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "forwardVoltage": 2,
+      "onResistance": 1,
+      "maxCurrent": 0.02
+    },
+    "unlockLevel": 73,
+    "name": {
+      "de": "Leuchtdiode",
+      "en": "LED",
+      "ru": "Светодиод"
+    },
+    "description": {
+      "de": "Licht bei Durchlassstrom; 2 V Modellschwelle, maximal 0,02 A. Immer einen passenden Vorwiderstand vorsehen.",
+      "en": "Emits light with forward current; 2 V model drop, maximum 0.02 A. Always use an appropriate series resistor.",
+      "ru": "Светится при прямом токе; модельное падение 2 В, максимум 0,02 А. Нужен подходящий последовательный резистор."
+    },
+    "symbol": "✧"
+  },
+  {
+    "type": "ldr",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "resistance": 100,
+      "light": 1
+    },
+    "unlockLevel": 75,
+    "name": {
+      "de": "Fotowiderstand",
+      "en": "Photoresistor",
+      "ru": "Фоторезистор"
+    },
+    "description": {
+      "de": "Mehr Licht senkt den Widerstand: R = resistance/max(light, 0,001). light ist normiert von 0 bis 1, nicht Lux; resistance gilt bei vollem Licht.",
+      "en": "More light lowers resistance: R = resistance/max(light, 0.001). light is normalized from 0 to 1, not lux; resistance applies at full light.",
+      "ru": "Свет снижает сопротивление: R = resistance/max(light, 0,001). light нормирован от 0 до 1, не люксы; resistance задано при полном свете."
+    },
+    "symbol": "☀"
+  },
+  {
+    "type": "ntc",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "resistance": 100,
+      "temperature": 25
+    },
+    "unlockLevel": 76,
+    "name": {
+      "de": "NTC-Thermistor",
+      "en": "NTC thermistor",
+      "ru": "NTC-термистор"
+    },
+    "description": {
+      "de": "Mit steigender Temperatur sinkt der Widerstand. Eingabe in °C; Modellrechnung in Kelvin mit festem B = 3950 K. resistance gilt bei 25 °C.",
+      "en": "Resistance falls as temperature rises. Input is °C; the model uses kelvin with fixed B = 3950 K. resistance is specified at 25 °C.",
+      "ru": "Сопротивление падает при нагреве. Ввод в °C; модель использует кельвины с фиксированным B = 3950 К. resistance задано при 25 °C."
+    },
+    "symbol": "ϑ"
+  },
+  {
+    "type": "transistor",
+    "terminals": [
+      "b",
+      "c",
+      "e"
+    ],
+    "params": {
+      "thresholdVoltage": 0.7,
+      "onResistance": 1
+    },
+    "unlockLevel": 77,
+    "name": {
+      "de": "NPN-Transistor",
+      "en": "NPN transistor",
+      "ru": "NPN-транзистор"
+    },
+    "description": {
+      "de": "Vereinfachter gesteuerter Schalter: Basis b, Kollektor c, Emitter e; Schwelle 0,7 V. Basis ideal stromlos, keine Stromverstärkungs- oder Sättigungsrechnung.",
+      "en": "Simplified controlled switch: base b, collector c, emitter e; threshold 0.7 V. Ideal zero base current, no gain or saturation calculation.",
+      "ru": "Упрощённый ключ: база b, коллектор c, эмиттер e; порог 0,7 В. Ток базы идеально нулевой, усиление и насыщение не рассчитываются."
+    },
+    "symbol": "Υ"
+  },
+  {
+    "type": "relay",
+    "terminals": [
+      "p",
+      "n",
+      "com",
+      "no"
+    ],
+    "params": {
+      "pickupVoltage": 3,
+      "resistance": 100,
+      "onResistance": 0.01
+    },
+    "unlockLevel": 78,
+    "name": {
+      "de": "Relais",
+      "en": "Relay",
+      "ru": "Реле"
+    },
+    "description": {
+      "de": "Spule p/n: 100 Ω, Anzug bei 3 V; potentialfreier Schließer com/no. Kein zeitlicher Schaltvorgang im DC-Modell.",
+      "en": "Coil p/n: 100 Ω, pickup at 3 V; isolated normally-open contact com/no. No switching-time dynamics in the DC model.",
+      "ru": "Катушка p/n: 100 Ом, срабатывание при 3 В; изолированный контакт com/no. Динамика переключения в DC-модели отсутствует."
+    },
+    "symbol": "⌁"
+  },
+  {
+    "type": "motor",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "resistance": 100
+    },
+    "unlockLevel": 82,
+    "name": {
+      "de": "Motor-Modell",
+      "en": "Motor model",
+      "ru": "Модель двигателя"
+    },
+    "description": {
+      "de": "Hier eine ohmsche DC-Ersatzlast. Drehzahl, Gegen-EMK und mechanische Leistung werden nicht berechnet.",
+      "en": "A resistive DC surrogate here. Speed, back EMF and mechanical output are not calculated.",
+      "ru": "Здесь — резистивная DC-нагрузка. Скорость, противо-ЭДС и механическая мощность не рассчитываются."
+    },
+    "symbol": "Ⓜ"
+  },
+  {
+    "type": "generator",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "voltage": 9
+    },
+    "unlockLevel": 83,
+    "name": {
+      "de": "Generator-Modell",
+      "en": "Generator model",
+      "ru": "Модель генератора"
+    },
+    "description": {
+      "de": "Vorgegebene Gleichspannungsquelle in V als Lehrmodell. Keine Wechselspannung, Drehbewegung oder Energie aus dem Nichts.",
+      "en": "Preset DC voltage source in V for teaching. No AC waveform, rotation or energy from nothing.",
+      "ru": "Учебный источник заданного постоянного напряжения в В. Ни переменного сигнала, ни вращения, ни энергии из ничего."
+    },
+    "symbol": "Ⓖ"
+  },
+  {
+    "type": "solar",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "voltage": 9,
+      "light": 1
+    },
+    "unlockLevel": 84,
+    "name": {
+      "de": "Solarmodul-Modell",
+      "en": "Solar module model",
+      "ru": "Модель солнечной панели"
+    },
+    "description": {
+      "de": "Vereinfachte DC-Quelle; keine reale I-U-Kennlinie, MPPT- oder Wettervorhersage. light: 0 bis 1.",
+      "en": "Simplified DC source; no real I-V curve, MPPT or weather prediction. light: 0 to 1.",
+      "ru": "Упрощённый DC-источник; без реальной ВАХ, MPPT и прогноза погоды. light: от 0 до 1."
+    },
+    "symbol": "☼"
+  },
+  {
+    "type": "storage",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "voltage": 9,
+      "capacity": 3600,
+      "charge": 1
+    },
+    "unlockLevel": 85,
+    "name": {
+      "de": "Speicher-Modell",
+      "en": "Storage model",
+      "ru": "Модель накопителя"
+    },
+    "description": {
+      "de": "DC-Quelle mit nomineller Kapazität in Coulomb (C), nicht Farad. charge: 0 bis 1; Ladezustandsverlauf und Wirkungsgrad werden nicht simuliert.",
+      "en": "DC source with nominal capacity in coulombs (C), not farads. charge: 0 to 1; state-of-charge dynamics and efficiency are not simulated.",
+      "ru": "DC-источник с номинальной ёмкостью в кулонах (Кл), не фарадах. charge: от 0 до 1; динамика заряда и КПД не моделируются."
+    },
+    "symbol": "▣"
+  },
+  {
+    "type": "motion",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "active": false,
+      "resistance": 100
+    },
+    "unlockLevel": 79,
+    "name": {
+      "de": "Bewegungssensor",
+      "en": "Motion sensor",
+      "ru": "Датчик движения"
+    },
+    "description": {
+      "de": "Logischer Smart-Home-Eingang. Anwesenheit ist ein Szenariowert, kein physikalisch simulierter Sensorstrom.",
+      "en": "Logical smart-home input. Occupancy is a scenario value, not a physically simulated sensor current.",
+      "ru": "Логический вход умного дома. Присутствие задаётся сценарием, ток датчика физически не моделируется."
+    },
+    "symbol": "◉"
+  },
+  {
+    "type": "temperature",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "temperature": 20,
+      "resistance": 100
+    },
+    "unlockLevel": 94,
+    "name": {
+      "de": "Temperatursensor",
+      "en": "Temperature sensor",
+      "ru": "Датчик температуры"
+    },
+    "description": {
+      "de": "Logischer Temperaturwert in °C für Hausregeln; nicht mit dem NTC-Widerstand verwechseln.",
+      "en": "Logical temperature in °C for home rules; distinct from the NTC resistor model.",
+      "ru": "Логическая температура в °C для правил дома; не путать с моделью NTC-резистора."
+    },
+    "symbol": "♨"
+  },
+  {
+    "type": "door",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "open": false,
+      "resistance": 100
+    },
+    "unlockLevel": 95,
+    "name": {
+      "de": "Türkontakt",
+      "en": "Door sensor",
+      "ru": "Дверной контакт"
+    },
+    "description": {
+      "de": "Logischer Türzustand für Sicherheitsregeln. Alarm nur bei scharfgeschalteter Sicherheit.",
+      "en": "Logical door state for security rules. Alarm only while security is armed.",
+      "ru": "Логическое состояние двери для правил охраны. Сигнализация — только при включённой охране."
+    },
+    "symbol": "⊏"
+  },
+  {
+    "type": "controller",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "resistance": 100
+    },
+    "unlockLevel": 91,
+    "name": {
+      "de": "Haussteuerung",
+      "en": "Home controller",
+      "ru": "Контроллер дома"
+    },
+    "description": {
+      "de": "Verknüpft Szenarioeingänge und Hausaktionen. Keine Netzinstallation und kein Ersatz für zertifizierte Schutzgeräte.",
+      "en": "Links scenario inputs to home actions. Not a mains installation or a substitute for certified protective equipment.",
+      "ru": "Связывает входы сценария с действиями дома. Не электромонтаж сети и не замена сертифицированной защите."
+    },
+    "symbol": "▦"
+  },
+  {
+    "type": "coil",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "resistance": 100,
+      "inductance": 0.1
+    },
+    "unlockLevel": 81,
+    "name": {
+      "de": "Spule",
+      "en": "Coil",
+      "ru": "Катушка"
+    },
+    "description": {
+      "de": "Induktivität in Henry (H), Wicklungswiderstand in Ω. Stationär bleibt nur der Widerstand; kein Induktionsstoß oder Zeitverlauf.",
+      "en": "Inductance in henries (H), winding resistance in Ω. Only resistance remains at steady state; no inductive kick or time response.",
+      "ru": "Индуктивность в генри (Гн), сопротивление обмотки в Ом. В установившемся режиме учитывается лишь сопротивление; выбросы и переходы отсутствуют."
+    },
+    "symbol": "∿"
+  },
+  {
+    "type": "transformer",
+    "terminals": [
+      "p",
+      "n",
+      "s1",
+      "s2"
+    ],
+    "params": {
+      "ratio": 2,
+      "resistance": 100
+    },
+    "unlockLevel": 86,
+    "name": {
+      "de": "Transformator",
+      "en": "Transformer",
+      "ru": "Трансформатор"
+    },
+    "description": {
+      "de": "Ein Transformator benötigt veränderlichen magnetischen Fluss. Im DC-Lehrmodell keine Spannungsübertragung zur Sekundärseite; keine reale AC- oder Sättigungssimulation.",
+      "en": "A transformer needs changing magnetic flux. This DC teaching model transfers no voltage to the secondary; no real AC or saturation simulation.",
+      "ru": "Трансформатору нужен изменяющийся магнитный поток. Учебная DC-модель не передаёт напряжение на вторичную сторону; AC и насыщение не моделируются."
+    },
+    "symbol": "≋"
+  },
+  {
+    "type": "heater",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "resistance": 100
+    },
+    "unlockLevel": 90,
+    "name": {
+      "de": "Heizwiderstand",
+      "en": "Heater",
+      "ru": "Нагреватель"
+    },
+    "description": {
+      "de": "Elektrische Leistung P = U²/R in W. Raumtemperaturverlauf und Wärmeverluste sind nicht Teil des DC-Lösers.",
+      "en": "Electrical power P = U²/R in W. Room-temperature dynamics and heat loss are outside the DC solver.",
+      "ru": "Электрическая мощность P = U²/R в Вт. Изменение температуры комнаты и теплопотери не входят в DC-решатель."
+    },
+    "symbol": "♜"
+  },
+  {
+    "type": "alarm",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "resistance": 100
+    },
+    "unlockLevel": 96,
+    "name": {
+      "de": "Alarmgeber",
+      "en": "Alarm",
+      "ru": "Сигнализация"
+    },
+    "description": {
+      "de": "Ohmsche Ersatzlast im Stromkreis, logische Alarmaktion im Haus. Keine Berechnung von Schalldruck oder Sicherheitszertifizierung.",
+      "en": "Resistive surrogate in circuits, logical alarm action at home. No sound-pressure calculation or security certification.",
+      "ru": "В цепи — резистивная нагрузка, в доме — логическая тревога. Звуковое давление и сертификация охраны не рассчитываются."
+    },
+    "symbol": "⚑"
+  },
+  {
+    "type": "blinds",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "resistance": 100
+    },
+    "unlockLevel": 97,
+    "name": {
+      "de": "Jalousie-Antrieb",
+      "en": "Blinds drive",
+      "ru": "Привод жалюзи"
+    },
+    "description": {
+      "de": "Ohmsche Ersatzlast bzw. logische Schließaktion bei Dunkelheit. Fahrzeit, Endschalter und Mechanik werden nicht simuliert.",
+      "en": "Resistive surrogate or logical close action after dark. Travel time, limit switches and mechanics are not simulated.",
+      "ru": "Резистивная нагрузка или логическое закрытие в темноте. Время хода, концевики и механика не моделируются."
+    },
+    "symbol": "▤"
+  },
+  {
+    "type": "breaker",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "rating": 0.2,
+      "resistance": 0.01
+    },
+    "unlockLevel": 61,
+    "name": {
+      "de": "Leitungsschutzschalter",
+      "en": "Circuit breaker",
+      "ru": "Автоматический выключатель"
+    },
+    "description": {
+      "de": "Virtueller Schutzschalter mit sofortiger Auslösung über dem Nennstrom. Keine reale Zeit-Strom-Kennlinie oder Hausinstallation.",
+      "en": "Virtual protective switch with instantaneous trip above its rating. No real trip curve or household installation.",
+      "ru": "Виртуальный защитный выключатель с мгновенным срабатыванием выше номинала. Без реальной времятоковой характеристики и домашнего электромонтажа."
+    },
+    "symbol": "▱"
+  },
+  {
+    "type": "multimeter",
+    "terminals": [
+      "p",
+      "n"
+    ],
+    "params": {
+      "mode": "voltage",
+      "range": 20,
+      "inputResistance": 10000000,
+      "shuntResistance": 0.01
+    },
+    "unlockLevel": 61,
+    "name": {
+      "de": "Digitalmultimeter",
+      "en": "Digital multimeter",
+      "ru": "Цифровой мультиметр"
+    },
+    "description": {
+      "de": "Umschaltbares DC-Lehrmodell: Spannung mit hohem Eingangswiderstand parallel, Strom mit kleinem Shunt in Reihe. Messbereich in V oder A; keine AC-, Sicherungs- oder Genauigkeitsmodellierung.",
+      "en": "Selectable DC classroom model: voltage uses high input resistance in parallel; current uses a low-resistance shunt in series. Range is in V or A; no AC, instrument fuse or accuracy model.",
+      "ru": "Переключаемая учебная DC-модель: напряжение измеряется параллельно с большим входным сопротивлением, ток — последовательно через малый шунт. Диапазон в В или А; AC, предохранитель прибора и точность не моделируются."
+    },
+    "symbol": "⒨"
+  }
+]

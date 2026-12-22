@@ -20,6 +20,14 @@ public final class GameRequests {
         @Pattern(regexp = "[A-Za-z0-9_-]{1,80}") String submissionId
     ) {}
 
+    public record Validate(
+        @NotNull @Min(1) @Max(100) Integer levelId,
+        @NotNull Circuit circuit,
+        HomeDesign home,
+        @Min(0) @Max(1000) int hintsUsed,
+        Double calculationAnswer
+    ) {}
+
     public record SaveCircuit(
         @Size(max = 80) String id,
         @Pattern(regexp = "[A-Za-z0-9_-]{1,80}") String clientId,

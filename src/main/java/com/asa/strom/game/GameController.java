@@ -76,6 +76,21 @@ public class GameController {
             .map(GameController::progressResponse).toList();
     }
 
+    @PostMapping("/validate")
+    public EngineEvaluationResult validate(@Valid @RequestBody GameRequests.Validate request) {
+        checkCircuit(request.circuit(), request.home());
+        if (request.calculationAnswer() != null && !Double.isFinite(request.calculationAnswer())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid calculation answer");
+        }
+        CampaignLevel level = content.level(request.levelId());
+        EngineEvaluationResult evaluation = engine.evaluate(new EngineEvaluationRequest(level, request.circuit(),
+            request.home(), request.hintsUsed(), request.calculationAnswer(), false));
+        if (Boolean.TRUE.equals(evaluation.invalid())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid circuit");
+        }
+        return evaluation;
+    }
+
     @PostMapping("/results")
     public ResultResponse result(@AuthenticationPrincipal AuthenticatedUser user,
                                  @Valid @RequestBody GameRequests.Result request) {

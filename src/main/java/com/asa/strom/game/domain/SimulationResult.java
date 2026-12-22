@@ -19,6 +19,7 @@ public record SimulationResult(Boolean ok, SimulationFault fault, List<Simulatio
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record ComponentMeasurement(Double voltage, Double current, Double power, Boolean lit, Boolean tripped,
-                                       Map<String, Double> terminalCurrents) {
+                                       Map<String, Double> terminalCurrents, String meterMode, Double meterRange,
+                                       Double meterReading, Boolean overrange, Boolean on) {
     }
 }

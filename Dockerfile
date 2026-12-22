@@ -1,3 +1,5 @@
+# Standalone backend image: shared game-engine files are committed under src/main/resources/game-engine.
+# Export updated files from the frontend first with `npm run sync:backend-engine`.
 # Stage 1: Build Spring Boot JAR
 FROM eclipse-temurin:21-jdk-alpine AS build
 WORKDIR /app

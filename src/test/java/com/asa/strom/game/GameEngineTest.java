@@ -1,9 +1,12 @@
 package com.asa.strom.game;
 
 import com.asa.strom.game.domain.*;
-import org.junit.jupiter.api.AfterAll;
+import com.asa.strom.game.validation.CircuitSolver;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.springframework.core.io.ClassPathResource;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
 import java.util.List;
@@ -20,10 +23,6 @@ class GameEngineTest {
         engine = new GameEngine();
     }
 
-    @AfterAll
-    static void stopEngine() {
-        engine.close();
-    }
 
     @Test
     void sharedSolverAndCampaignRulesAcceptARealClosedCircuit() {
@@ -45,14 +44,48 @@ class GameEngineTest {
     }
 
     @Test
-    void calculationAnswerIsCheckedByTheSharedEngine() {
+    void javaSolverCalculatesSeriesAndParallelResistanceNetworks() throws IOException {
+        List<CatalogComponent> catalog = JsonMapper.builder().build().readValue(
+            new ClassPathResource("game-engine/game/catalog.json").getInputStream(), new TypeReference<>() {});
+        CircuitSolver solver = new CircuitSolver();
+        List<CircuitComponent> components = List.of(
+            new CircuitComponent("source", "battery", 0.0, 0.0, 0, Map.of("voltage", 9)),
+            new CircuitComponent("r1", "resistor", 0.0, 0.0, 0, Map.of("resistance", 100)),
+            new CircuitComponent("r2", "resistor", 0.0, 0.0, 0, Map.of("resistance", 100))
+        );
+        Circuit series = new Circuit(components, List.of(
+            new CircuitWire("series-1", "source:p", "r1:p"),
+            new CircuitWire("series-2", "r1:n", "r2:p"),
+            new CircuitWire("series-3", "r2:n", "source:n")
+        ), null);
+        Circuit parallel = new Circuit(components, List.of(
+            new CircuitWire("parallel-1", "source:p", "r1:p"),
+            new CircuitWire("parallel-2", "source:p", "r2:p"),
+            new CircuitWire("parallel-3", "r1:n", "source:n"),
+            new CircuitWire("parallel-4", "r2:n", "source:n")
+        ), null);
+
+        SimulationResult seriesResult = solver.solve(series, catalog);
+        SimulationResult parallelResult = solver.solve(parallel, catalog);
+
+        assertTrue(seriesResult.ok(), seriesResult.toString());
+        assertEquals(0.045, seriesResult.sourceCurrent(), 1e-9);
+        assertEquals(200, seriesResult.equivalentResistance(), 1e-7);
+        assertTrue(parallelResult.ok(), parallelResult.toString());
+        assertEquals(0.18, parallelResult.sourceCurrent(), 1e-9);
+        assertEquals(50, parallelResult.equivalentResistance(), 1e-7);
+    }
+
+    @Test
+    void calculationAnswerAffectsScoringButNotElectricalCompletion() {
         CampaignLevel level = level(23);
         double correctAnswer = level.calculation().answer();
-        EngineEvaluationResult wrong = evaluate(level, level.starter(), correctAnswer + 1, 0);
-        EngineEvaluationResult correct = evaluate(level, level.starter(), correctAnswer, 0);
+        EngineEvaluationResult wrong = evaluate(level, completedStarter(level), correctAnswer + 1, 0);
+        EngineEvaluationResult correct = evaluate(level, completedStarter(level), correctAnswer, 0);
 
-        assertTrue(wrong.failures().stream().anyMatch(failure -> "calculationAnswer".equals(failure.code())));
-        assertFalse(correct.failures().stream().anyMatch(failure -> "calculationAnswer".equals(failure.code())));
+        assertTrue(wrong.complete(), wrong.toString());
+        assertTrue(correct.complete(), correct.toString());
+        assertTrue(wrong.score().stars() < correct.score().stars());
     }
 
     @Test
@@ -63,6 +96,67 @@ class GameEngineTest {
 
         assertTrue(result.invalid());
         assertFalse(result.complete());
+    }
+
+    @Test
+    void backendPackagesOnlyCampaignContentAndNoExecutableJavaScript() {
+        assertTrue(new ClassPathResource("game-engine/game/campaign.json").exists());
+        assertTrue(new ClassPathResource("game-engine/game/catalog.json").exists());
+        assertFalse(new ClassPathResource("game-engine/physics/solver.js").exists());
+        assertFalse(new ClassPathResource("game-engine/game/circuit-validation.js").exists());
+        assertFalse(new ClassPathResource("game-engine/game/home-model.js").exists());
+        assertFalse(new ClassPathResource("game-engine/game/campaign.js").exists());
+        assertFalse(new ClassPathResource("game-engine/game/catalog.js").exists());
+        assertFalse(new ClassPathResource("game-engine/game/state.js").exists());
+        assertFalse(new ClassPathResource("game-engine/game/home.js").exists());
+    }
+
+    @Test
+    void saveOnlyStillUsesStructuralValidationWithoutRunningCircuitCompletion() {
+        EngineEvaluationResult accepted = engine.evaluate(new EngineEvaluationRequest(level(1), openCircuit(), null, 0, null, true));
+        Circuit malformed = new Circuit(openCircuit().components(),
+            List.of(new CircuitWire("bad-wire", "source:unknown", "load:p")), null);
+        EngineEvaluationResult rejected = engine.evaluate(new EngineEvaluationRequest(level(1), malformed, null, 0, null, true));
+
+        assertFalse(accepted.invalid());
+        assertNull(accepted.complete());
+        assertTrue(rejected.invalid());
+        assertFalse(rejected.complete());
+    }
+
+    @Test
+    void homeMissionValidationStillRunsThroughThePureHomeModel() {
+        Map<String, HomeRoomEnvironment> rooms = Map.of(
+            "living", roomEnvironment(), "kitchen", roomEnvironment(), "bedroom", roomEnvironment(),
+            "bathroom", roomEnvironment(), "hallway", roomEnvironment(), "garage", roomEnvironment(), "garden", roomEnvironment()
+        );
+        HomeDesign home = new HomeDesign(2, List.of(new HomeDevice("living-light", "living", "light", null, true)),
+            List.of(), List.of(), new HomeEnvironment(rooms, true, 0.7, null, null, null, null, null), 21.0);
+        EngineEvaluationResult result = engine.evaluate(new EngineEvaluationRequest(level(91), openCircuit(), home, 0, null, false));
+
+        assertTrue(result.complete(), result.toString());
+        assertNotNull(result.score());
+        assertTrue(result.score().stars() >= 1);
+    }
+
+    @Test
+    void disconnectedSensorControllerPathCannotCompleteHomeAutomationMission() {
+        HomeDesign home = new HomeDesign(2, List.of(
+            new HomeDevice("motion-sensor", "living", "sensor", "motion", null),
+            new HomeDevice("controller", "living", "controller", null, null),
+            new HomeDevice("living-light", "living", "light", null, null)
+        ), List.of(), List.of(new HomeRule("motion-rule", "living", "motion", "light", false,
+            "motion-sensor", null, "controller", "living-light", null)),
+            new HomeEnvironment(Map.of("living", roomEnvironment()), true, 0.7, null, null, null, null, null), 21.0);
+
+        EngineEvaluationResult result = engine.evaluate(new EngineEvaluationRequest(level(93), openCircuit(), home, 0, null, false));
+
+        assertFalse(result.complete());
+        assertTrue(result.failures().stream().anyMatch(failure -> "homeDisconnectedRule".equals(failure.code())));
+    }
+
+    private static HomeRoomEnvironment roomEnvironment() {
+        return new HomeRoomEnvironment(false, false, 18.0, false, false);
     }
 
     private static EngineEvaluationResult evaluate(CampaignLevel level, Circuit circuit, Double answer, int hints) {
@@ -77,6 +171,13 @@ class GameEngineTest {
         return new Circuit(openCircuit().components(), List.of(
             new CircuitWire("wire-positive", "source:p", "load:p"),
             new CircuitWire("wire-return", "load:n", "source:n")
+        ), null);
+    }
+
+    private static Circuit completedStarter(CampaignLevel level) {
+        return new Circuit(level.starter().components(), List.of(
+            new CircuitWire("positive", "source:p", "load:p"),
+            new CircuitWire("return", "load:n", "source:n")
         ), null);
     }
 

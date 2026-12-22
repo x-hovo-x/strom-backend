@@ -105,6 +105,21 @@ class GameApiIntegrationTest {
     }
 
     @Test
+    void guestValidationIsPublicAndDoesNotPersistProgress() throws Exception {
+        Map<String, Object> payload = Map.of("levelId", 1, "circuit", circuit(true), "hintsUsed", 0);
+        HttpResponse<String> response = call("/api/game/validate", "POST", payload, null);
+        Map<String, Object> evaluation = body(response);
+
+        assertEquals(200, response.statusCode());
+        assertEquals(true, evaluation.get("complete"));
+        Map<?, ?> score = (Map<?, ?>) evaluation.get("score");
+        assertEquals(3, ((Number) score.get("stars")).intValue());
+        assertEquals(0, array(call("/api/game/progress", "GET", null, register())).size());
+        assertEquals(400, call("/api/game/validate", "POST", Map.of("levelId", 1, "circuit", Map.of("components", List.of(), "wires", List.of(
+            Map.of("id", "bad", "from", "missing:p", "to", "missing:n"))), "hintsUsed", 0), null).statusCode());
+    }
+
+    @Test
     void prerequisiteChecksRejectAnUncompletedLevel() throws Exception {
         HttpResponse<String> response = call("/api/game/results", "POST", Map.of(
             "levelId", 2, "circuit", circuit(true), "hintsUsed", 0, "timeSec", 12, "submissionId", "blocked-level-result"
