@@ -45,11 +45,7 @@ tasks.named('test') {
 
 
 def sharedGameContentFiles = [
-	'game/catalog.json',
-	'game/campaign.json',
-	'game/campaign.v1.json',
-	'game/learning-hints.json',
-	'game/content-review.json'
+	'game/catalog.json'
 ]
 
 tasks.named('processResources') {
@@ -59,6 +55,9 @@ tasks.named('processResources') {
 	doFirst {
 		File bundledEngine = file('src/main/resources/game-engine')
 		File processedEngine = file("$buildDir/resources/main/game-engine")
+		['game/campaign.json', 'game/campaign.v1.json', 'game/learning-hints.json', 'game/content-review.json'].each { path ->
+			delete new File(processedEngine, path)
+		}
 		List<String> missingFiles = sharedGameContentFiles.findAll { path ->
 			!new File(bundledEngine, path).isFile()
 		}

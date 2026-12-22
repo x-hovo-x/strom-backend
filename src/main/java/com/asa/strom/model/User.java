@@ -5,6 +5,8 @@ import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 @Document(collection = "users")
 public class User {
@@ -20,6 +22,7 @@ public class User {
     @Indexed(unique = true, sparse = true)
     private String email;
     private String preferredLanguage = "de";
+    private Set<String> roles = Set.of("USER");
     private Instant emailVerifiedAt;
     private String verificationTokenHash;
     private Instant verificationExpiresAt;
@@ -58,6 +61,15 @@ public class User {
 
     public String getPreferredLanguage() { return preferredLanguage; }
     public void setPreferredLanguage(String preferredLanguage) { this.preferredLanguage = preferredLanguage; }
+
+    public Set<String> getRoles() { return roles == null || roles.isEmpty() ? Set.of("USER") : Set.copyOf(roles); }
+    public void setRoles(Set<String> roles) { this.roles = roles == null ? Set.of("USER") : Set.copyOf(roles); }
+
+    public void addRole(String role) {
+        Set<String> updated = new LinkedHashSet<>(getRoles());
+        updated.add(role);
+        roles = Set.copyOf(updated);
+    }
 
     public Instant getEmailVerifiedAt() { return emailVerifiedAt; }
     public void setEmailVerifiedAt(Instant emailVerifiedAt) { this.emailVerifiedAt = emailVerifiedAt; }

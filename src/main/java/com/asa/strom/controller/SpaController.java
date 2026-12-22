@@ -10,4 +10,9 @@ public class SpaController {
     public String index() {
         return "forward:/index.html";
     }
+
+    @GetMapping({"/admin", "/admin/"})
+    public String admin() {
+        return "forward:/index.html";
+    }
 }

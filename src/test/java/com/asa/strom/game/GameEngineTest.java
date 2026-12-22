@@ -18,10 +18,13 @@ import static org.junit.jupiter.api.Assertions.*;
 class GameEngineTest {
 
     private static GameEngine engine;
+    private static CampaignContent campaignFixture;
 
     @BeforeAll
     static void startEngine() throws IOException {
         engine = new GameEngine();
+        campaignFixture = JsonMapper.builder().build().readValue(
+            new ClassPathResource("fixtures/campaign.json").getInputStream(), CampaignContent.class);
     }
 
 
@@ -122,8 +125,9 @@ class GameEngineTest {
     }
 
     @Test
-    void backendPackagesOnlyCampaignContentAndNoExecutableJavaScript() {
-        assertTrue(new ClassPathResource("game-engine/game/campaign.json").exists());
+    void campaignIsAvailableAsTestFixtureButNotBackendRuntimeContent() {
+        assertTrue(new ClassPathResource("fixtures/campaign.json").exists());
+        assertFalse(new ClassPathResource("game-engine/game/campaign.json").exists());
         assertTrue(new ClassPathResource("game-engine/game/catalog.json").exists());
         assertFalse(new ClassPathResource("game-engine/physics/solver.js").exists());
         assertFalse(new ClassPathResource("game-engine/game/circuit-validation.js").exists());
@@ -132,6 +136,12 @@ class GameEngineTest {
         assertFalse(new ClassPathResource("game-engine/game/catalog.js").exists());
         assertFalse(new ClassPathResource("game-engine/game/state.js").exists());
         assertFalse(new ClassPathResource("game-engine/game/home.js").exists());
+    }
+
+    @Test
+    void importedCampaignPassesJavaValidationBeforePublication() {
+        CampaignContentValidator validator = new CampaignContentValidator();
+        assertDoesNotThrow(() -> validator.validate(campaignFixture, engine.catalog()));
     }
 
     @Test
@@ -187,7 +197,7 @@ class GameEngineTest {
     }
 
     private static CampaignLevel level(int id) {
-        return engine.campaign().levels().stream().filter(item -> item.id() == id).findFirst().orElseThrow();
+        return campaignFixture.levels().stream().filter(item -> item.id() == id).findFirst().orElseThrow();
     }
 
     private static Circuit closedCircuit() {

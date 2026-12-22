@@ -150,7 +150,8 @@ public class AuthController {
             "userId", user.getId(),
             "username", user.getUsername(),
             "displayName", user.getDisplayName(),
-            "emailVerified", user.isEmailVerified()
+            "emailVerified", user.isEmailVerified(),
+            "roles", user.getRoles()
         );
     }
 
@@ -174,6 +175,7 @@ public class AuthController {
     }
 
     private static AuthResponse authResponse(String token, User user) {
-        return new AuthResponse(token, user.getId(), user.getUsername(), user.getDisplayName(), user.getEmail(), user.isEmailVerified());
+        return new AuthResponse(token, user.getId(), user.getUsername(), user.getDisplayName(), user.getEmail(),
+            user.isEmailVerified(), user.getRoles());
     }
 }

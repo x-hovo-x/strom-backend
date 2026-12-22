@@ -1,6 +1,7 @@
 package com.asa.strom.game;
 
 import com.asa.strom.game.domain.*;
+import com.asa.strom.game.dto.CampaignPublicationDtos.CampaignContentResponse;
 import com.asa.strom.game.dto.GameDtos.*;
 import com.asa.strom.security.AuthenticatedUser;
 import jakarta.validation.Valid;
@@ -30,12 +31,15 @@ public class GameController {
 
     private final MongoTemplate mongo;
     private final GameContent content;
+    private final CampaignPublicationService publication;
     private final GameEngine engine;
     private final JsonMapper objectMapper;
 
-    public GameController(MongoTemplate mongo, GameContent content, GameEngine engine, JsonMapper objectMapper) {
+    public GameController(MongoTemplate mongo, GameContent content, CampaignPublicationService publication,
+                          GameEngine engine, JsonMapper objectMapper) {
         this.mongo = mongo;
         this.content = content;
+        this.publication = publication;
         this.engine = engine;
         this.objectMapper = objectMapper;
     }
@@ -43,6 +47,15 @@ public class GameController {
     @GetMapping("/campaign")
     public List<LevelResponse> campaign() {
         return content.levels().stream().map(LevelResponse::from).toList();
+    }
+
+    @GetMapping("/content")
+    public CampaignContentResponse campaignContent() {
+        com.asa.strom.game.domain.CampaignPublication current = publication.current();
+        if (current == null) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "CAMPAIGN_NOT_PUBLISHED");
+        }
+        return CampaignContentResponse.from(current);
     }
 
     @GetMapping("/campaign/{id}")

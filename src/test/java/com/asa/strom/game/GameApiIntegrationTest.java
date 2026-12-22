@@ -1,14 +1,18 @@
 package com.asa.strom.game;
 
+import com.asa.strom.game.domain.CampaignContent;
+import com.asa.strom.game.domain.CampaignPublication;
 import com.asa.strom.model.User;
 import com.asa.strom.repository.UserRepository;
 import com.asa.strom.security.JwtService;
 import com.asa.strom.service.VerificationMailer;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.DefaultApplicationArguments;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -16,6 +20,8 @@ import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
@@ -35,19 +41,51 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class GameApiIntegrationTest {
+    private static final String TEST_DATABASE = "strom_integration_" + UUID.randomUUID().toString().replace("-", "");
+
+    @DynamicPropertySource
+    static void useIsolatedMongoDatabase(DynamicPropertyRegistry registry) {
+        String configuredUri = System.getenv().getOrDefault("MONGODB_URI", "mongodb://127.0.0.1:27018");
+        String host = URI.create(configuredUri).getHost();
+        if (!"localhost".equalsIgnoreCase(host) && !"127.0.0.1".equals(host) && !"::1".equals(host)) {
+            throw new IllegalStateException("Integration tests require a loopback-only disposable MongoDB URI");
+        }
+        URI parsedUri = URI.create(configuredUri);
+        String baseUri = parsedUri.getScheme() + "://" + parsedUri.getRawAuthority();
+        registry.add("spring.mongodb.uri", () -> baseUri + "/" + TEST_DATABASE);
+    }
 
     @Value("${local.server.port}")
     private int port;
 
     private final HttpClient client = HttpClient.newHttpClient();
     private final JsonMapper jsonMapper = JsonMapper.builder().build();
-    @Autowired private GameContent content;
     @Autowired private MongoTemplate mongo;
     @Autowired private PasswordEncoder passwordEncoder;
     @Autowired private UserRepository userRepository;
     @Autowired private JwtService jwtService;
     @MockitoBean private VerificationMailer verificationMailer;
+    private CampaignContent campaignFixture;
+    private long campaignRevision;
+
+    @BeforeEach
+    void ensureCampaignIsPublished() throws Exception {
+        CampaignPublication current = mongo.findById("active", CampaignPublication.class);
+        if (current == null) {
+            campaignFixture = jsonMapper.readValue(new org.springframework.core.io.ClassPathResource("fixtures/campaign.json").getInputStream(), CampaignContent.class);
+            current = mongo.insert(new CampaignPublication("active", 1, campaignFixture, Instant.now(), "integration-test"));
+        } else {
+            campaignFixture = jsonMapper.readValue(new org.springframework.core.io.ClassPathResource("fixtures/campaign.json").getInputStream(), CampaignContent.class);
+        }
+        campaignRevision = current.revision();
+    }
+
+    @AfterAll
+    void removeOnlyThisRunDatabase() {
+        mongo.getMongoDatabaseFactory().getMongoDatabase().drop();
+    }
 
     @Test
     void publicCampaignAndCatalogUseTypedContentDtos() throws Exception {
@@ -63,14 +101,35 @@ class GameApiIntegrationTest {
     }
 
     @Test
-    void contentRefreshLeavesUnknownCustomizedLevelFieldsIntact() {
-        mongo.updateFirst(Query.query(Criteria.where("_id").is(1)),
-            new Update().set("customMarker", "preserve-me"), "game_levels");
+    void publishingUsesSeparateCollectionAndLeavesOldLessonDocumentsUntouched() throws Exception {
+        long oldLevelCount = mongo.count(new Query(), "game_levels");
+        int response = call("/api/admin/campaign", "GET", null, null).statusCode();
+        assertEquals(401, response);
+        assertEquals(oldLevelCount, mongo.count(new Query(), "game_levels"));
+        assertNotNull(mongo.findById("active", CampaignPublication.class));
+    }
 
-        content.run(new DefaultApplicationArguments());
+    @Test
+    void campaignChangesRequireStoredAdminRoleAndRejectClientRoleClaims() throws Exception {
+        String userToken = register();
+        Map<String, Object> spoofedRequest = Map.of("roles", List.of("ADMIN"), "expectedRevision", campaignRevision,
+            "content", campaignFixture);
+        assertEquals(403, call("/api/admin/campaign", "PUT", spoofedRequest, userToken).statusCode());
+        assertEquals(403, call("/api/admin/campaign", "GET", null, userToken).statusCode());
 
-        LevelFieldProbe level = mongo.findById(1, LevelFieldProbe.class, "game_levels");
-        assertEquals("preserve-me", level.customMarker());
+        Map<String, Object> profile = body(call("/api/auth/me", "GET", null, userToken));
+        String userId = (String) profile.get("userId");
+        mongo.updateFirst(Query.query(Criteria.where("_id").is(userId)),
+            new Update().set("roles", List.of("USER", "ADMIN")), "users");
+
+        HttpResponse<String> publish = call("/api/admin/campaign", "PUT", Map.of(
+            "expectedRevision", campaignRevision, "content", campaignFixture
+        ), userToken);
+        assertEquals(200, publish.statusCode());
+        assertEquals(campaignRevision + 1, ((Number) body(publish).get("revision")).intValue());
+        assertEquals(409, call("/api/admin/campaign", "PUT", Map.of(
+            "expectedRevision", campaignRevision, "content", campaignFixture
+        ), userToken).statusCode());
     }
 
     @Test

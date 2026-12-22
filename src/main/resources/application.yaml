@@ -9,6 +9,8 @@ spring:
     auto-index-creation: true
 
 app:
+  security:
+    bootstrap-admin-email: ${BOOTSTRAP_ADMIN_EMAIL:}
   jwt:
     # Must be at least 32 characters for HS256
     secret: ${JWT_SECRET:/YtHrCI7gg9OIYW4m37MzsGRz4eUepVnKYaKMEjelEc=}

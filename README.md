@@ -4,23 +4,30 @@ The backend runs Spring Boot on Java 21 and uses MongoDB. Its Docker image can b
 
 ## Shared game validation resources
 
-Simulation and mission validation run in typed Java services. The backend packages only campaign and catalog JSON content under `src/main/resources/game-engine` and has no GraalJS or Node.js runtime dependency. A combined deployment may package the built frontend assets as static files for serving the UI; the backend does not execute those assets for validation.
+Simulation and mission validation run in typed Java services. The backend packages only the component catalog JSON under `src/main/resources/game-engine` and has no GraalJS or Node.js runtime dependency. A combined deployment may package the built frontend assets as static files for serving the UI; the backend does not execute those assets for validation.
 
 | Resource | Backend use |
 | --- | --- |
-| `game/campaign.json`, `game/catalog.json` | Serve and seed campaign, component, and validation-rule data used by Java validators. |
-| `game/campaign.v1.json`, `game/learning-hints.json`, `game/content-review.json` | Guarded, additive updates for existing bundled database content. |
+| `game/catalog.json` | Seed the component catalog used by Java validators. |
 
-The campaign and catalog JSON remain shared data, not executable logic. Java recalculates circuit behavior, applies declarative level rules, and validates home scenarios; the frontend calls `POST /api/game/validate` for explicit Check actions.
+Campaign content is stored in MongoDB collection `game_campaign` as one active document with a monotonically increasing revision. Java recalculates circuit behavior, applies declarative level rules, and validates home scenarios; the frontend calls `POST /api/game/validate` for explicit Check actions. `frontend/src/game/campaign.json` is an explicit import/export fixture for the admin editor, not a backend runtime or startup-seed dependency. Existing `game_levels` documents, progress, and saved designs are left untouched.
 
-After changing campaign, catalog, or guarded migration JSON in the frontend, run from `frontend`:
+After changing the component catalog, run from `frontend`:
 
 ```sh
 npm run sync:backend-engine
 npm run check:backend-engine
 ```
 
-Commit the updated JSON resources with the frontend changes. When the sibling frontend exists, Gradle rejects stale content. A backend-only checkout uses the committed JSON snapshots.
+Commit the updated catalog resource with the frontend changes. When the sibling frontend exists, Gradle rejects stale catalog data. A backend-only checkout uses the committed catalog snapshot. Campaign edits are published from `/admin` and do not require a frontend rebuild.
+
+## Campaign administration and first administrator
+
+There is no public admin registration and no role field is accepted as a way to grant privileges. Register normally in the application and verify the account's email first. Then, as the deployment operator, temporarily set `BOOTSTRAP_ADMIN_EMAIL` in the **backend** environment to that exact verified email address and restart the backend. On startup, the backend finds that account and adds the persisted `ADMIN` role; it fails closed if the account is missing or unverified. Immediately remove `BOOTSTRAP_ADMIN_EMAIL` and restart again. The role remains on the account. Repeat the operator-only procedure to promote another verified user; there is no public role-promotion endpoint.
+
+Sign in with the promoted account and open `https://your-game.example/admin`. On a fresh database, choose the approved `campaign.json` file from `frontend/src/game/campaign.json` and publish it. The editor supports JSON import/export and direct edits to chapter/mission translations, starter circuits, hints, and validation rules. Server validation rejects malformed content before any write. Publishing uses an expected revision; concurrent or stale edits receive `409 Conflict` and cannot overwrite a newer publication. The active campaign is then served at `GET /api/game/content`; the browser caches validated publications for offline fallback. If no version has been published, that route returns `503 CAMPAIGN_NOT_PUBLISHED`, and the game displays a retry message rather than silently using bundled content.
+
+Every `/api/admin/**` request is protected by Spring route authorization and controller method authorization. The JWT filter loads the user's verified account and current roles from MongoDB for each request; roles in client payloads or stale token claims are never trusted. Requests without the stored `ADMIN` role are rejected with `403` (or `401` if unauthenticated). Public registration always creates a `USER` account.
 
 ## Local backend build
 
@@ -33,7 +40,7 @@ docker build -t electrician-backend .
 
 For Render's Docker deployment, set the service's root directory to `backend` and use this directory's `Dockerfile`. Existing accounts are not deleted; accounts without confirmed email can use the public email-attach endpoint to add one after authenticating with their username and password.
 
-If deploying the combined application from the repository root instead, use the parent `Dockerfile`; it builds the frontend separately, embeds its static distribution, and builds the Java-only backend using the committed game content.
+If deploying the combined application from the repository root instead, use the parent `Dockerfile`; it builds the frontend separately, embeds its static distribution, and builds the Java-only backend using the committed catalog resource. The first campaign still must be explicitly published from `/admin`.
 
 ## Email verification and guest trial
 
@@ -48,5 +55,6 @@ Configure Resend and the public frontend link using environment variables; keep 
 | `RESEND_API_KEY` | Yes for email delivery | Private Resend API key |
 | `EMAIL_FROM` | Yes for email delivery | Sender address verified with Resend, e.g. `no-reply@edubasic.app` |
 | `APP_PUBLIC_URL` | Yes outside local dev | Public frontend origin used in confirmation links |
+| `BOOTSTRAP_ADMIN_EMAIL` | Temporary, operator-only | Verified existing account to promote to `ADMIN`; remove immediately after the restart |
 
 The backend sends transactional messages to Resend's HTTPS API with 5-second connection/read timeouts. In Render, add these values to the backend service's Environment settings and redeploy; do not put `RESEND_API_KEY` in frontend variables. Verify the sender domain and address in Resend before sending. Without a configured API key and sender, or if Resend rejects the request, the backend leaves accounts pending and reports that it could not send mail; it never auto-verifies. The default local public URL is `http://localhost:5173`. Local mock-server checks do not prove inbox delivery; live delivery requires provider credentials and was not performed here.
