@@ -1,7 +1,9 @@
 package com.asa.strom.config;
 
+import com.asa.strom.observability.LoginTimingFilter;
 import com.asa.strom.security.JwtAuthenticationFilter;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -29,7 +31,8 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(
         HttpSecurity http,
-        JwtAuthenticationFilter jwtFilter
+        JwtAuthenticationFilter jwtFilter,
+        LoginTimingFilter loginTimingFilter
     ) {
         return http
             .csrf(AbstractHttpConfigurer::disable)
@@ -47,7 +50,20 @@ public class SecurityConfig {
                 .anyRequest().permitAll()
             )
             .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
+            .addFilterBefore(loginTimingFilter, JwtAuthenticationFilter.class)
             .build();
+    }
+
+    @Bean
+    public LoginTimingFilter loginTimingFilter() {
+        return new LoginTimingFilter();
+    }
+
+    @Bean
+    public FilterRegistrationBean<LoginTimingFilter> loginTimingFilterRegistration(LoginTimingFilter filter) {
+        FilterRegistrationBean<LoginTimingFilter> registration = new FilterRegistrationBean<>(filter);
+        registration.setEnabled(false);
+        return registration;
     }
 
     @Bean
@@ -69,6 +85,7 @@ public class SecurityConfig {
         config.setAllowedOriginPatterns(List.of("*"));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
+        config.setExposedHeaders(List.of("X-Request-ID", "Server-Timing"));
         config.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
