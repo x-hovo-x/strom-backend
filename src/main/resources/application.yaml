@@ -7,9 +7,23 @@ spring:
   mongodb:
     uri: ${MONGODB_URI:mongodb://localhost:27018/strom}
     auto-index-creation: true
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
 
 app:
   jwt:
     # Must be at least 32 characters for HS256
     secret: ${JWT_SECRET:/YtHrCI7gg9OIYW4m37MzsGRz4eUepVnKYaKMEjelEc=}
     expiration-ms: 2592000000 # 30 days so the iPad stays logged in
+  email:
+    from: ${EMAIL_FROM:}
+    public-url: ${APP_PUBLIC_URL:http://localhost:5173}

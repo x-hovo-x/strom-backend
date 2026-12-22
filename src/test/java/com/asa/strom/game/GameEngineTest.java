@@ -2,6 +2,7 @@ package com.asa.strom.game;
 
 import com.asa.strom.game.domain.*;
 import com.asa.strom.game.validation.CircuitSolver;
+import com.asa.strom.game.validation.CircuitValidator;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.core.io.ClassPathResource;
@@ -96,6 +97,28 @@ class GameEngineTest {
 
         assertTrue(result.invalid());
         assertFalse(result.complete());
+    }
+
+    @Test
+    void routePointsRoundTripAndDoNotChangeCircuitSimulation() throws IOException {
+        JsonMapper mapper = JsonMapper.builder().build();
+        Circuit routed = new Circuit(closedCircuit().components(), List.of(
+            new CircuitWire("wire-positive", "source:p", "load:p", List.of(new CircuitWire.RoutePoint(180.0, 40.0))),
+            new CircuitWire("wire-return", "load:n", "source:n")
+        ), null);
+        Circuit restored = mapper.readValue(mapper.writeValueAsBytes(routed), Circuit.class);
+
+        assertEquals(1, restored.wires().get(0).points().size());
+        assertEquals(new CircuitWire.RoutePoint(180.0, 40.0), restored.wires().get(0).points().get(0));
+        EngineEvaluationResult result = evaluate(level(1), restored, null, 0);
+        assertTrue(result.complete(), result.toString());
+        assertEquals(0.09, result.simulation().sourceCurrent(), 1e-9);
+
+        CircuitValidator validator = new CircuitValidator();
+        assertFalse(validator.isValid(new Circuit(routed.components(), List.of(new CircuitWire("wire-positive", "source:p", "load:p",
+            java.util.Collections.nCopies(33, new CircuitWire.RoutePoint(0.0, 0.0)))), null), engine.catalog()));
+        assertFalse(validator.isValid(new Circuit(routed.components(), List.of(new CircuitWire("wire-positive", "source:p", "load:p",
+            List.of(new CircuitWire.RoutePoint(9001.0, 0.0)))), null), engine.catalog()));
     }
 
     @Test

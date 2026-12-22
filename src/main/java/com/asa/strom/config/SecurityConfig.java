@@ -36,7 +36,8 @@ public class SecurityConfig {
             .exceptionHandling(ex -> ex.authenticationEntryPoint((request, response, authException) ->
                 response.sendError(HttpServletResponse.SC_UNAUTHORIZED)))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/auth/register", "/api/auth/login", "/api/health").permitAll()
+                .requestMatchers("/api/auth/register", "/api/auth/login", "/api/auth/verify",
+                    "/api/auth/verification/resend", "/api/auth/email/attach", "/api/health").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/game/campaign", "/api/game/campaign/*", "/api/game/components").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/game/validate").permitAll()
                 .requestMatchers("/api/**").authenticated()

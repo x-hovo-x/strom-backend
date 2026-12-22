@@ -31,6 +31,25 @@ From this directory:
 docker build -t electrician-backend .
 ```
 
-For Render's Docker deployment, set the service's root directory to `backend` and use this directory's `Dockerfile`. Keep the existing MongoDB and JWT environment configuration unchanged. No new environment variables, production database changes or frontend download are required by this build setup.
+For Render's Docker deployment, set the service's root directory to `backend` and use this directory's `Dockerfile`. Existing accounts are not deleted; accounts without confirmed email can use the public email-attach endpoint to add one after authenticating with their username and password.
 
 If deploying the combined application from the repository root instead, use the parent `Dockerfile`; it builds the frontend separately, embeds its static distribution, and builds the Java-only backend using the committed game content.
+
+## Email verification and guest trial
+
+Registration creates a pending account and does not issue a JWT. Confirmation tokens are random, single-use, expire after 30 minutes, and are stored only as SHA-256 hashes. `POST /api/auth/verify` consumes the token. `POST /api/auth/verification/resend` requires the account password and enforces a one-minute cooldown. Existing unverified accounts without an email can use `POST /api/auth/email/attach` with their username, password and email; an existing address cannot be replaced. The JWT filter also checks current verification state, so tokens issued before email confirmation do not grant protected API access.
+
+The public `POST /api/game/validate` allows unauthenticated checks only for missions 1–5. Mission 6 and later, saved cloud features, laboratory, smart-home construction and advanced experiments require a verified account. The frontend keeps guest progress and drafts locally during registration and merges them after the learner signs in.
+
+Configure outbound SMTP and the public frontend link using environment variables; never commit mail credentials:
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `SMTP_HOST` | Yes for email delivery | SMTP server hostname |
+| `SMTP_PORT` | Usually `587` | SMTP server port |
+| `SMTP_USERNAME` | Provider-dependent | SMTP login |
+| `SMTP_PASSWORD` | Provider-dependent | SMTP password or app password |
+| `EMAIL_FROM` | Yes for email delivery | Verified sender address |
+| `APP_PUBLIC_URL` | Yes outside local dev | Public frontend origin used in confirmation links |
+
+SMTP has 5-second connection/read/write timeouts and STARTTLS configuration. Without a configured sender/SMTP transport, the backend leaves accounts pending and reports that it could not send mail; it never auto-verifies. The default local public URL is `http://localhost:5173`. Live delivery requires provider credentials and was not verified as part of local code checks.

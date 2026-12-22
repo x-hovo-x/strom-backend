@@ -6,6 +6,8 @@ import java.util.*;
 import java.util.regex.Pattern;
 
 public final class CircuitValidator {
+    private static final int MAX_WIRE_POINTS = 32;
+    private static final double MAX_WIRE_COORDINATE = 9000;
     private static final Pattern IDENTIFIER = Pattern.compile("[\\w-]{1,80}");
     private static final Set<String> POSITIVE_PARAMETERS = Set.of("voltage", "resistance", "forwardVoltage", "maxCurrent",
         "onResistance", "rating", "pickupVoltage", "thresholdVoltage", "range", "inputResistance", "shuntResistance");
@@ -55,6 +57,13 @@ public final class CircuitValidator {
         for (CircuitWire wire : circuit.wires()) {
             if (wire == null || !identifier(wire.id()) || !wireIds.add(wire.id())
                 || !terminals.contains(wire.from()) || !terminals.contains(wire.to()) || wire.from().equals(wire.to())) return false;
+            if (wire.points() != null) {
+                if (wire.points().size() > MAX_WIRE_POINTS) return false;
+                for (CircuitWire.RoutePoint point : wire.points()) {
+                    if (point == null || !bounded(point.x(), MAX_WIRE_COORDINATE) || !bounded(point.y(), MAX_WIRE_COORDINATE)
+                        || point.x() == null || point.y() == null) return false;
+                }
+            }
         }
         if (circuit.home() != null && !validHomeShape(circuit.home())) return false;
         return true;

@@ -1,6 +1,11 @@
 package com.asa.strom.game;
 
+import com.asa.strom.model.User;
+import com.asa.strom.repository.UserRepository;
+import com.asa.strom.security.JwtService;
+import com.asa.strom.service.VerificationMailer;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.DefaultApplicationArguments;
@@ -10,6 +15,8 @@ import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -17,11 +24,15 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.*;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class GameApiIntegrationTest {
@@ -33,6 +44,10 @@ class GameApiIntegrationTest {
     private final JsonMapper jsonMapper = JsonMapper.builder().build();
     @Autowired private GameContent content;
     @Autowired private MongoTemplate mongo;
+    @Autowired private PasswordEncoder passwordEncoder;
+    @Autowired private UserRepository userRepository;
+    @Autowired private JwtService jwtService;
+    @MockitoBean private VerificationMailer verificationMailer;
 
     @Test
     void publicCampaignAndCatalogUseTypedContentDtos() throws Exception {
@@ -120,6 +135,88 @@ class GameApiIntegrationTest {
     }
 
     @Test
+    void registrationRequiresEmailConfirmationAndVerificationTokensAreSingleUse() throws Exception {
+        when(verificationMailer.isConfigured()).thenReturn(true);
+        when(verificationMailer.send(anyString(), anyString(), anyString())).thenReturn(true);
+        String username = "verify" + UUID.randomUUID().toString().replace("-", "").substring(0, 16);
+        String email = username + "@example.test";
+        HttpResponse<String> registration = call("/api/auth/register", "POST", Map.of(
+            "username", username, "displayName", "Verification", "password", "temporary-qa-password",
+            "email", email, "language", "en"
+        ), null);
+        assertEquals(201, registration.statusCode());
+        assertFalse(body(registration).containsKey("token"));
+        assertEquals(true, body(registration).get("accepted"));
+        assertEquals(true, body(registration).get("emailSent"));
+        assertEquals(403, call("/api/auth/login", "POST", Map.of("username", username, "password", "temporary-qa-password"), null).statusCode());
+        User pendingAccount = userRepository.findByUsername(username).orElseThrow();
+        String oldUnverifiedSession = jwtService.generateToken(pendingAccount.getId(), pendingAccount.getUsername());
+        assertEquals(401, call("/api/game/settings", "GET", null, oldUnverifiedSession).statusCode());
+
+        ArgumentCaptor<String> tokenCaptor = ArgumentCaptor.forClass(String.class);
+        verify(verificationMailer).send(eq(email), tokenCaptor.capture(), eq("en"));
+        String token = tokenCaptor.getValue();
+        assertNotNull(token);
+        assertFalse(body(registration).containsValue(token));
+        assertEquals(200, call("/api/auth/verify", "POST", Map.of("token", token), null).statusCode());
+        assertEquals(400, call("/api/auth/verify", "POST", Map.of("token", token), null).statusCode());
+
+        HttpResponse<String> login = call("/api/auth/login", "POST", Map.of("username", username, "password", "temporary-qa-password"), null);
+        assertEquals(200, login.statusCode());
+        String verifiedSession = (String) body(login).get("token");
+        Map<String, Object> laterMission = Map.of("levelId", 6, "circuit", circuit(true), "hintsUsed", 0);
+        assertEquals(403, call("/api/game/validate", "POST", laterMission, null).statusCode());
+        assertEquals(200, call("/api/game/validate", "POST", laterMission, verifiedSession).statusCode());
+    }
+
+    @Test
+    void expiredVerificationTokensAreRejectedAndResendReplacesTheOldToken() throws Exception {
+        when(verificationMailer.isConfigured()).thenReturn(true);
+        when(verificationMailer.send(anyString(), anyString(), anyString())).thenReturn(true);
+        String username = "resend" + UUID.randomUUID().toString().replace("-", "").substring(0, 16);
+        String email = username + "@example.test";
+        call("/api/auth/register", "POST", Map.of("username", username, "displayName", "Resend",
+            "password", "temporary-qa-password", "email", email), null);
+        ArgumentCaptor<String> firstTokens = ArgumentCaptor.forClass(String.class);
+        verify(verificationMailer).send(eq(email), firstTokens.capture(), eq("de"));
+        String firstToken = firstTokens.getValue();
+        mongo.updateFirst(Query.query(Criteria.where("username").is(username)), new Update()
+            .set("verificationExpiresAt", Instant.now().minusSeconds(1))
+            .set("verificationLastSentAt", Instant.now().minusSeconds(120)), "users");
+        assertEquals(400, call("/api/auth/verify", "POST", Map.of("token", firstToken), null).statusCode());
+
+        assertEquals(200, call("/api/auth/verification/resend", "POST", Map.of(
+            "username", username, "password", "temporary-qa-password"), null).statusCode());
+        ArgumentCaptor<String> tokens = ArgumentCaptor.forClass(String.class);
+        verify(verificationMailer, times(2)).send(eq(email), tokens.capture(), eq("de"));
+        List<String> allTokens = tokens.getAllValues();
+        assertEquals(2, allTokens.size());
+        String secondToken = allTokens.getLast();
+        assertNotEquals(firstToken, secondToken);
+        assertEquals(400, call("/api/auth/verify", "POST", Map.of("token", firstToken), null).statusCode());
+        assertEquals(200, call("/api/auth/verify", "POST", Map.of("token", secondToken), null).statusCode());
+    }
+
+    @Test
+    void existingAccountsCanAttachAnEmailWithoutReceivingAnUnverifiedSession() throws Exception {
+        when(verificationMailer.isConfigured()).thenReturn(true);
+        when(verificationMailer.send(anyString(), anyString(), anyString())).thenReturn(true);
+        String username = "legacy" + UUID.randomUUID().toString().replace("-", "").substring(0, 16);
+        String password = "temporary-qa-password";
+        mongo.save(new User(username, passwordEncoder.encode(password), username));
+
+        HttpResponse<String> attach = call("/api/auth/email/attach", "POST", Map.of(
+            "username", username, "password", password, "email", username + "@example.test", "language", "ru"
+        ), null);
+        assertEquals(200, attach.statusCode());
+        assertEquals(403, call("/api/auth/login", "POST", Map.of("username", username, "password", password), null).statusCode());
+        ArgumentCaptor<String> token = ArgumentCaptor.forClass(String.class);
+        verify(verificationMailer).send(eq(username + "@example.test"), token.capture(), eq("ru"));
+        assertEquals(200, call("/api/auth/verify", "POST", Map.of("token", token.getValue()), null).statusCode());
+        assertEquals(200, call("/api/auth/login", "POST", Map.of("username", username, "password", password), null).statusCode());
+    }
+
+    @Test
     void prerequisiteChecksRejectAnUncompletedLevel() throws Exception {
         HttpResponse<String> response = call("/api/game/results", "POST", Map.of(
             "levelId", 2, "circuit", circuit(true), "hintsUsed", 0, "timeSec", 12, "submissionId", "blocked-level-result"
@@ -130,11 +227,17 @@ class GameApiIntegrationTest {
 
     private String register() throws Exception {
         String username = "qa" + UUID.randomUUID().toString().replace("-", "").substring(0, 20);
+        when(verificationMailer.isConfigured()).thenReturn(false);
         HttpResponse<String> response = call("/api/auth/register", "POST", Map.of(
-            "username", username, "displayName", "QA Integration", "password", "temporary-qa-password"
+            "username", username, "displayName", "QA Integration", "password", "temporary-qa-password",
+            "email", username + "@example.test", "language", "de"
         ), null);
         assertEquals(201, response.statusCode());
-        return (String) body(response).get("token");
+        assertFalse(body(response).containsKey("token"));
+        mongo.updateFirst(Query.query(Criteria.where("username").is(username)), new Update().set("emailVerifiedAt", Instant.now()), "users");
+        HttpResponse<String> login = call("/api/auth/login", "POST", Map.of("username", username, "password", "temporary-qa-password"), null);
+        assertEquals(200, login.statusCode());
+        return (String) body(login).get("token");
     }
 
     private HttpResponse<String> call(String path, String method, Map<String, Object> body, String token) throws Exception {
@@ -169,4 +272,5 @@ class GameApiIntegrationTest {
 
     private record LevelFieldProbe(@Id Integer id, String customMarker) {
     }
+
 }

@@ -77,12 +77,16 @@ public class GameController {
     }
 
     @PostMapping("/validate")
-    public EngineEvaluationResult validate(@Valid @RequestBody GameRequests.Validate request) {
+    public EngineEvaluationResult validate(@AuthenticationPrincipal AuthenticatedUser user,
+                                           @Valid @RequestBody GameRequests.Validate request) {
         checkCircuit(request.circuit(), request.home());
         if (request.calculationAnswer() != null && !Double.isFinite(request.calculationAnswer())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid calculation answer");
         }
         CampaignLevel level = content.level(request.levelId());
+        if (level.id() > 5 && user == null) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "REGISTRATION_REQUIRED");
+        }
         EngineEvaluationResult evaluation = engine.evaluate(new EngineEvaluationRequest(level, request.circuit(),
             request.home(), request.hintsUsed(), request.calculationAnswer(), false));
         if (Boolean.TRUE.equals(evaluation.invalid())) {

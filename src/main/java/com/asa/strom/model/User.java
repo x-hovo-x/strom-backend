@@ -17,6 +17,13 @@ public class User {
 
     private String passwordHash;
     private String displayName;
+    @Indexed(unique = true, sparse = true)
+    private String email;
+    private String preferredLanguage = "de";
+    private Instant emailVerifiedAt;
+    private String verificationTokenHash;
+    private Instant verificationExpiresAt;
+    private Instant verificationLastSentAt;
     private Instant createdAt = Instant.now();
 
     public User() {}
@@ -26,6 +33,12 @@ public class User {
         this.passwordHash = passwordHash;
         this.displayName = (displayName == null || displayName.isBlank()) ? username : displayName;
         this.createdAt = Instant.now();
+    }
+
+    public User(String username, String passwordHash, String displayName, String email, String preferredLanguage) {
+        this(username, passwordHash, displayName);
+        this.email = email;
+        this.preferredLanguage = preferredLanguage;
     }
 
     public String getId() { return id; }
@@ -39,6 +52,26 @@ public class User {
 
     public String getDisplayName() { return displayName; }
     public void setDisplayName(String displayName) { this.displayName = displayName; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getPreferredLanguage() { return preferredLanguage; }
+    public void setPreferredLanguage(String preferredLanguage) { this.preferredLanguage = preferredLanguage; }
+
+    public Instant getEmailVerifiedAt() { return emailVerifiedAt; }
+    public void setEmailVerifiedAt(Instant emailVerifiedAt) { this.emailVerifiedAt = emailVerifiedAt; }
+
+    public String getVerificationTokenHash() { return verificationTokenHash; }
+    public void setVerificationTokenHash(String verificationTokenHash) { this.verificationTokenHash = verificationTokenHash; }
+
+    public Instant getVerificationExpiresAt() { return verificationExpiresAt; }
+    public void setVerificationExpiresAt(Instant verificationExpiresAt) { this.verificationExpiresAt = verificationExpiresAt; }
+
+    public Instant getVerificationLastSentAt() { return verificationLastSentAt; }
+    public void setVerificationLastSentAt(Instant verificationLastSentAt) { this.verificationLastSentAt = verificationLastSentAt; }
+
+    public boolean isEmailVerified() { return emailVerifiedAt != null; }
 
     public Instant getCreatedAt() { return createdAt; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
