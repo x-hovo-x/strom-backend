@@ -239,40 +239,40 @@
         1
       ],
       "title": {
-        "de": "Polung einer Glühlampe",
-        "en": "Lamp polarity",
-        "ru": "Полярность лампы"
+        "de": "Repariere den Stromkreis",
+        "en": "Repair the circuit",
+        "ru": "Почини цепь"
       },
       "description": {
-        "de": "Eine ohmsche Lampe leuchtet bei beiden Stromrichtungen.",
-        "en": "A resistive lamp works with either current direction.",
-        "ru": "Резистивная лампа работает при любом направлении тока."
+        "de": "Ein Draht ist bereits verbunden. Finde den fehlenden Rückweg.",
+        "en": "One wire is already connected. Find the missing return path.",
+        "ru": "Один провод уже подключён. Найди недостающий обратный путь."
       },
       "instructions": {
-        "de": "Baue den Kreis, auch vertauschte Lampenanschlüsse sind erlaubt.",
-        "en": "Build the loop; reversed lamp terminals are allowed.",
-        "ru": "Собери контур; выводы лампы можно поменять местами."
+        "de": "Repariere den begonnenen Stromkreis. Lass die vorhandene Verbindung bestehen und ergänze den fehlenden Draht.",
+        "en": "Repair the started circuit. Keep the existing connection and add the missing wire.",
+        "ru": "Почини начатую цепь. Оставь готовое соединение и добавь недостающий провод."
       },
       "objectives": {
-        "de": "9 V an der Lampe und ungefähr 0,09 A.",
-        "en": "Obtain 9 V across the lamp and about 0.09 A.",
-        "ru": "Получи 9 В на лампе и около 0,09 А."
+        "de": "Die Lampe leuchtet, sobald Hin- und Rückweg geschlossen sind.",
+        "en": "The lamp lights when both the outgoing and return paths are complete.",
+        "ru": "Лампа загорится, когда прямой и обратный пути будут замкнуты."
       },
       "hints": [
         {
-          "de": "Bei einer Glühlampe zählt der vollständige Stromweg, nicht eine bestimmte Polung.",
-          "en": "For a bulb, the complete current path matters; its polarity does not.",
-          "ru": "Для лампы важен полный путь тока, а не полярность."
+          "de": "Strom fließt nur in einem geschlossenen Kreis.",
+          "en": "Current flows only in a closed loop.",
+          "ru": "Ток течёт только в замкнутой цепи."
         },
         {
-          "de": "Wenn die Lampe nicht leuchtet, suche nach einer offenen Stelle im Hin- oder Rückweg.",
-          "en": "If the bulb stays dark, look for a break in either the outgoing or return path.",
-          "ru": "Если лампа не горит, найди разрыв в прямом или обратном пути."
+          "de": "Verfolge den Weg vom einen Batteriepol durch die Lampe bis zum anderen Pol.",
+          "en": "Trace the path from one battery terminal, through the bulb, to the other terminal.",
+          "ru": "Проследи путь от одного полюса батареи через лампу к другому полюсу."
         },
         {
-          "de": "Eine Glühlampe ist keine Diode; entscheidend ist der geschlossene Weg.",
-          "en": "A bulb is not a diode; the closed path matters.",
-          "ru": "Лампа — не диод; важен замкнутый путь."
+          "de": "Verbinde den noch freien Lampenanschluss mit dem freien Batteriepol.",
+          "en": "Connect the bulb's unconnected terminal to the battery's free terminal.",
+          "ru": "Соедини свободный вывод лампы со свободным полюсом батареи."
         }
       ],
       "requiredComponents": {
@@ -306,7 +306,13 @@
             }
           }
         ],
-        "wires": []
+        "wires": [
+          {
+            "id": "existing-lead",
+            "from": "source:p",
+            "to": "load:p"
+          }
+        ]
       },
       "validationRules": [
         {
@@ -342,24 +348,24 @@
         2
       ],
       "title": {
-        "de": "Licht schalten",
-        "en": "Switch the light",
-        "ru": "Управление светом"
+        "de": "Schalte das Licht ein und aus",
+        "en": "Switch the light on and off",
+        "ru": "Включай и выключай свет"
       },
       "description": {
-        "de": "Ein geschlossener Schalter verbindet, ein offener unterbricht.",
-        "en": "A closed switch connects; an open one interrupts.",
-        "ru": "Замкнутый выключатель соединяет, разомкнутый разрывает цепь."
+        "de": "Ein Schalter soll die Lampe wirklich steuern, nicht umgehen.",
+        "en": "A switch must control the lamp, not be bypassed.",
+        "ru": "Выключатель должен управлять лампой, а не обходить её."
       },
       "instructions": {
-        "de": "Setze den Schalter in den Lampenstromkreis und schließe ihn.",
-        "en": "Wire the switch into the lamp loop and close it.",
-        "ru": "Включи выключатель в контур лампы и замкни его."
+        "de": "Baue den Schalter in Reihe ein. Schließe ihn und prüfe, dass die Lampe leuchtet; öffne ihn und prüfe, dass sie ausgeht.",
+        "en": "Put the switch in series. Close it and check that the lamp lights; open it and check that it goes out.",
+        "ru": "Включи выключатель последовательно. Замкни его и проверь, что лампа горит; разомкни и проверь, что она гаснет."
       },
       "objectives": {
-        "de": "Lampe und Schalter führen denselben Strom.",
-        "en": "Lamp and switch carry the same current.",
-        "ru": "Через лампу и выключатель течёт один ток."
+        "de": "Der geschlossene Schalter lässt Strom zur Lampe fließen; der offene unterbricht genau diesen Weg.",
+        "en": "The closed switch lets current reach the lamp; opening it interrupts that same path.",
+        "ru": "Замкнутый выключатель пропускает ток к лампе, а разомкнутый прерывает именно этот путь."
       },
       "hints": [
         {
@@ -446,6 +452,11 @@
           "kind": "sourceCurrent",
           "value": 0.09,
           "tolerance": 0.002
+        },
+        {
+          "kind": "switchControl",
+          "componentId": "control",
+          "targetComponentId": "load"
         }
       ],
       "curriculumBand": "core",
@@ -464,40 +475,40 @@
         3
       ],
       "title": {
-        "de": "Der Rückleiter zählt",
-        "en": "The return wire matters",
-        "ru": "Обратный провод важен"
+        "de": "Erst vorhersagen: Stromstärke",
+        "en": "Predict first: current",
+        "ru": "Сначала предскажи силу тока"
       },
       "description": {
-        "de": "Der Schalter kann auch im Rückleiter liegen.",
-        "en": "A switch can also be in the return path.",
-        "ru": "Выключатель может стоять и в обратном проводе."
+        "de": "Berechne den Strom, bevor du die Schaltung simulierst.",
+        "en": "Calculate the current before running the circuit.",
+        "ru": "Рассчитай ток до запуска симуляции цепи."
       },
       "instructions": {
-        "de": "Verbinde 6 V, die 200-Ω-Lampe und den geschlossenen Schalter.",
-        "en": "Connect 6 V, the 200 Ω lamp and the closed switch.",
-        "ru": "Соедини 6 В, лампу 200 Ом и замкнутый выключатель."
+        "de": "Die Quelle liefert 6 V und die Lampe hat 200 Ω. Gib zuerst deine Vorhersage in Ampere ein und bestätige sie; baue danach den Stromkreis und vergleiche.",
+        "en": "The source is 6 V and the lamp is 200 Ω. Enter and confirm your prediction in amperes first; then build the circuit and compare.",
+        "ru": "Источник даёт 6 В, сопротивление лампы — 200 Ом. Сначала введи и подтверди прогноз в амперах, затем собери цепь и сравни результат."
       },
       "objectives": {
-        "de": "Ein vollständiger Kreis mit ungefähr 0,03 A.",
-        "en": "Complete a loop carrying about 0.03 A.",
-        "ru": "Получи замкнутый контур с током около 0,03 А."
+        "de": "Verwende I = U / R. Die richtige Vorhersage und ein funktionierender Stromkreis sind beide erforderlich.",
+        "en": "Use I = U / R. Both the correct prediction and a working circuit are required.",
+        "ru": "Используй I = U / R. Для выполнения нужны и правильный прогноз, и работающая цепь."
       },
       "hints": [
         {
-          "de": "Ein offener Schalter unterbricht den Stromkreis; ein geschlossener Schalter verbindet seine Kontakte.",
-          "en": "An open switch breaks the circuit; a closed switch joins its contacts.",
-          "ru": "Разомкнутый выключатель прерывает цепь, а замкнутый соединяет контакты."
+          "de": "Du kennst die Spannung U und den Widerstand R. Gesucht ist die Stromstärke I.",
+          "en": "You know voltage U and resistance R. The unknown is current I.",
+          "ru": "Известны напряжение U и сопротивление R. Нужно найти силу тока I."
         },
         {
-          "de": "Prüfe zuerst den Schalterzustand und verfolge dann den gesamten Rückweg zur Quelle.",
-          "en": "Check the switch state first, then trace the full return path to the source.",
-          "ru": "Сначала проверь состояние выключателя, затем проследи весь обратный путь к источнику."
+          "de": "Das Ohmsche Gesetz lautet I = U / R. Setze Volt und Ohm ein.",
+          "en": "Ohm's law gives I = U / R. Substitute volts and ohms.",
+          "ru": "По закону Ома I = U / R. Подставь вольты и омы."
         },
         {
-          "de": "Die Reihenfolge der beiden Bauteile ändert den Strom nicht.",
-          "en": "Swapping the two series parts does not change current.",
-          "ru": "Перестановка двух последовательных элементов не меняет ток."
+          "de": "I = 6 V / 200 Ω = 0,03 A = 30 mA.",
+          "en": "I = 6 V / 200 Ω = 0.03 A = 30 mA.",
+          "ru": "I = 6 В / 200 Ом = 0,03 А = 30 мА."
         }
       ],
       "requiredComponents": {
@@ -569,7 +580,18 @@
       "curriculumReferences": [
         "bavaria-gymnasium-ph8-current",
         "bavaria-school-types"
-      ]
+      ],
+      "calculation": {
+        "quantity": "current",
+        "prompt": {
+          "de": "Welche Stromstärke erwartest du? (A)",
+          "en": "What current do you predict? (A)",
+          "ru": "Какую силу тока ты прогнозируешь? (А)"
+        },
+        "answer": 0.03,
+        "tolerance": 0.001,
+        "unit": "A"
+      }
     },
     {
       "id": 5,
@@ -581,24 +603,24 @@
         4
       ],
       "title": {
-        "de": "Widerstand statt Licht",
-        "en": "Resistance without light",
-        "ru": "Сопротивление без света"
+        "de": "Strom messen",
+        "en": "Measure the current",
+        "ru": "Измерь силу тока"
       },
       "description": {
-        "de": "Auch ein nicht leuchtender Widerstand nimmt elektrische Leistung auf.",
-        "en": "A resistor consumes electrical power without glowing.",
-        "ru": "Резистор потребляет электрическую мощность, не светясь."
+        "de": "Ein Amperemeter muss in Reihe liegen, damit es den Strom im Lampenzweig misst.",
+        "en": "An ammeter must be in series to measure current through the lamp branch.",
+        "ru": "Амперметр подключают последовательно, чтобы измерить ток в ветви лампы."
       },
       "instructions": {
-        "de": "Schließe den 300-Ω-Widerstand an 9 V an.",
-        "en": "Connect the 300 Ω resistor to 9 V.",
-        "ru": "Подключи резистор 300 Ом к 9 В."
+        "de": "Die Lampe ist bereits eingeschaltet. Füge das Amperemeter in Reihe ein: wähle den Draht zwischen Batterie und Lampe und verschiebe ein Drahtende zum Messgerät. Verbinde den freien Anschluss wieder mit der Lampe.",
+        "en": "The lamp circuit is already closed. Insert the ammeter in series: select the wire between battery and lamp and move one wire end to the meter. Connect the freed terminal to the meter’s other terminal.",
+        "ru": "Цепь лампы уже замкнута. Включи амперметр последовательно: выбери провод между батареей и лампой и перенеси его конец к прибору. Соедини освободившийся вывод со второй клеммой амперметра."
       },
       "objectives": {
-        "de": "Erzeuge einen Strom von 0,03 A.",
-        "en": "Produce a current of 0.03 A.",
-        "ru": "Получи ток 0,03 А."
+        "de": "Das Amperemeter liegt in Reihe mit der Lampe und zeigt etwa 0,09 A.",
+        "en": "The ammeter is in series with the lamp and reads about 0.09 A.",
+        "ru": "Амперметр подключён последовательно с лампой и показывает около 0,09 А."
       },
       "hints": [
         {
@@ -619,12 +641,135 @@
       ],
       "requiredComponents": {
         "battery": 1,
-        "resistor": 1
+        "bulb": 1,
+        "ammeter": 1
       },
       "availableComponents": [
         "battery",
         "bulb",
-        "switch",
+        "ammeter"
+      ],
+      "starter": {
+        "components": [
+          {
+            "id": "source",
+            "type": "battery",
+            "x": 120,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "voltage": 9
+            }
+          },
+          {
+            "id": "load",
+            "type": "bulb",
+            "x": 420,
+            "y": 220,
+            "rotation": 0,
+            "params": {
+              "resistance": 100
+            }
+          },
+          {
+            "id": "meter",
+            "type": "ammeter",
+            "x": 700,
+            "y": 220,
+            "rotation": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "source-lead",
+            "from": "source:p",
+            "to": "load:p"
+          },
+          {
+            "id": "return-lead",
+            "from": "load:n",
+            "to": "source:n"
+          }
+        ]
+      },
+      "validationRules": [
+        {
+          "kind": "powered",
+          "type": "bulb",
+          "count": 1
+        },
+        {
+          "kind": "meterPlacement",
+          "componentId": "meter",
+          "targetComponentId": "load",
+          "mode": "current"
+        },
+        {
+          "kind": "branchCurrent",
+          "componentId": "meter",
+          "value": 0.09,
+          "tolerance": 0.002
+        }
+      ],
+      "curriculumBand": "core",
+      "curriculumReferences": [
+        "bavaria-gymnasium-ph8-current",
+        "bavaria-school-types"
+      ]
+    },
+    {
+      "id": 6,
+      "chapterId": 1,
+      "kind": "circuit",
+      "difficulty": 1,
+      "xpReward": 40,
+      "prerequisites": [
+        5
+      ],
+      "title": {
+        "de": "Entwirf den gewünschten Strom",
+        "en": "Design for a target current",
+        "ru": "Настрой цепь на нужный ток"
+      },
+      "description": {
+        "de": "Berechne den benötigten Widerstand und stelle ihn ein.",
+        "en": "Calculate and set the resistance you need.",
+        "ru": "Рассчитай и установи нужное сопротивление."
+      },
+      "instructions": {
+        "de": "Bei 9 V soll ein Strom von 0,03 A fließen. Berechne zuerst den Widerstand, bestätige deine Vorhersage und stelle dann den Widerstand ein.",
+        "en": "At 9 V, the target current is 0.03 A. Calculate the resistance first, confirm your prediction, then set the resistor.",
+        "ru": "При напряжении 9 В нужен ток 0,03 А. Сначала рассчитай сопротивление, подтверди прогноз, затем настрой резистор."
+      },
+      "objectives": {
+        "de": "Die Vorhersage muss stimmen; die gebaute Schaltung muss 0,03 A und 300 Ω erreichen.",
+        "en": "The prediction must be correct; the built circuit must reach 0.03 A and 300 Ω.",
+        "ru": "Прогноз должен быть правильным; собранная цепь должна обеспечивать 0,03 А и 300 Ом."
+      },
+      "hints": [
+        {
+          "de": "Gesucht ist R; bekannt sind Spannung U und gewünschter Strom I.",
+          "en": "The unknown is R; you know voltage U and target current I.",
+          "ru": "Нужно найти R; известны напряжение U и требуемый ток I."
+        },
+        {
+          "de": "Forme U = R × I um: R = U / I.",
+          "en": "Rearrange U = R × I to get R = U / I.",
+          "ru": "Преобразуй U = R × I: получится R = U / I."
+        },
+        {
+          "de": "R = 9 V / 0,03 A = 300 Ω.",
+          "en": "R = 9 V / 0.03 A = 300 Ω.",
+          "ru": "R = 9 В / 0,03 А = 300 Ом."
+        }
+      ],
+      "requiredComponents": {
+        "battery": 1,
+        "resistor": 1
+      },
+      "availableComponents": [
+        "battery",
         "resistor"
       ],
       "starter": {
@@ -646,7 +791,7 @@
             "y": 220,
             "rotation": 0,
             "params": {
-              "resistance": 300
+              "resistance": 200
             }
           }
         ],
@@ -662,112 +807,29 @@
           "kind": "sourceCurrent",
           "value": 0.03,
           "tolerance": 0.001
+        },
+        {
+          "kind": "equivalentResistance",
+          "value": 300,
+          "tolerance": 10
         }
       ],
       "curriculumBand": "core",
       "curriculumReferences": [
         "bavaria-gymnasium-ph8-current",
         "bavaria-school-types"
-      ]
-    },
-    {
-      "id": 6,
-      "chapterId": 1,
-      "kind": "circuit",
-      "difficulty": 1,
-      "xpReward": 40,
-      "prerequisites": [
-        5
       ],
-      "title": {
-        "de": "Kleine Quelle, passende Last",
-        "en": "Small source, matching load",
-        "ru": "Малый источник и нагрузка"
-      },
-      "description": {
-        "de": "Spannung allein bestimmt den Strom nicht.",
-        "en": "Voltage alone does not determine current.",
-        "ru": "Одного напряжения недостаточно, чтобы определить ток."
-      },
-      "instructions": {
-        "de": "Versorge die 150-Ω-Lampe aus der 6-V-Quelle.",
-        "en": "Supply the 150 Ω lamp from 6 V.",
-        "ru": "Подай 6 В на лампу 150 Ом."
-      },
-      "objectives": {
-        "de": "Die Lampe führt 0,04 A.",
-        "en": "The lamp must carry 0.04 A.",
-        "ru": "Через лампу должно идти 0,04 А."
-      },
-      "hints": [
-        {
-          "de": "Strom fließt nur, wenn die Quelle und der Verbraucher einen geschlossenen Weg bilden.",
-          "en": "Current flows only when the source and load form a complete path.",
-          "ru": "Ток течёт только тогда, когда источник и нагрузка образуют замкнутый путь."
+      "calculation": {
+        "quantity": "resistance",
+        "prompt": {
+          "de": "Welcher Widerstand ist nötig? (Ω)",
+          "en": "What resistance is required? (Ω)",
+          "ru": "Какое сопротивление требуется? (Ом)"
         },
-        {
-          "de": "Kontrolliere jede Verbindung vom ersten Pol der Quelle durch alle Bauteile bis zum zweiten Pol.",
-          "en": "Check every connection from one source terminal, through all components, to the other terminal.",
-          "ru": "Проверь каждое соединение от одного вывода источника через все компоненты до другого вывода."
-        },
-        {
-          "de": "6 V geteilt durch 150 Ω ergibt 0,04 A.",
-          "en": "6 V divided by 150 Ω gives 0.04 A.",
-          "ru": "6 В, делённые на 150 Ом, дают 0,04 А."
-        }
-      ],
-      "requiredComponents": {
-        "battery": 1,
-        "bulb": 1
-      },
-      "availableComponents": [
-        "battery",
-        "bulb",
-        "switch",
-        "resistor"
-      ],
-      "starter": {
-        "components": [
-          {
-            "id": "source",
-            "type": "battery",
-            "x": 120,
-            "y": 220,
-            "rotation": 0,
-            "params": {
-              "voltage": 6
-            }
-          },
-          {
-            "id": "load",
-            "type": "bulb",
-            "x": 420,
-            "y": 220,
-            "rotation": 0,
-            "params": {
-              "resistance": 150
-            }
-          }
-        ],
-        "wires": []
-      },
-      "validationRules": [
-        {
-          "kind": "powered",
-          "type": "bulb",
-          "count": 1
-        },
-        {
-          "kind": "sourceCurrent",
-          "value": 0.04,
-          "tolerance": 0.001
-        }
-      ],
-      "curriculumBand": "core",
-      "curriculumReferences": [
-        "bavaria-gymnasium-ph8-current",
-        "bavaria-school-types"
-      ]
+        "answer": 300,
+        "tolerance": 1,
+        "unit": "Ω"
+      }
     },
     {
       "id": 7,
@@ -866,7 +928,8 @@
       "curriculumReferences": [
         "bavaria-gymnasium-ph8-current",
         "bavaria-school-types"
-      ]
+      ],
+      "optionalPractice": true
     },
     {
       "id": 8,
@@ -875,7 +938,7 @@
       "difficulty": 2,
       "xpReward": 45,
       "prerequisites": [
-        7
+        6
       ],
       "title": {
         "de": "Ein Vorwiderstand",
@@ -983,7 +1046,8 @@
       "curriculumReferences": [
         "bavaria-gymnasium-ph8-current",
         "bavaria-school-types"
-      ]
+      ],
+      "optionalPractice": true
     },
     {
       "id": 9,
@@ -992,7 +1056,7 @@
       "difficulty": 2,
       "xpReward": 45,
       "prerequisites": [
-        8
+        6
       ],
       "title": {
         "de": "Höhere Spannung ausgleichen",
@@ -1088,7 +1152,8 @@
       "curriculumReferences": [
         "bavaria-gymnasium-ph8-current",
         "bavaria-school-types"
-      ]
+      ],
+      "optionalPractice": true
     },
     {
       "id": 10,
@@ -1097,7 +1162,7 @@
       "difficulty": 2,
       "xpReward": 60,
       "prerequisites": [
-        9
+        6
       ],
       "title": {
         "de": "Werkstattprüfung: sicherer Kreis",
@@ -1210,7 +1275,8 @@
       "curriculumReferences": [
         "bavaria-gymnasium-ph8-current",
         "bavaria-school-types"
-      ]
+      ],
+      "optionalPractice": true
     },
     {
       "id": 11,
@@ -1219,7 +1285,7 @@
       "difficulty": 2,
       "xpReward": 50,
       "prerequisites": [
-        10
+        6
       ],
       "title": {
         "de": "Strom richtig messen",

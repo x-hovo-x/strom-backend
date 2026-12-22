@@ -51,6 +51,7 @@ public final class LevelValidator {
         }
         boolean calculationCorrect = level.calculation() == null || (calculationAnswer != null && level.calculation().answer() != null
             && level.calculation().tolerance() != null && close(calculationAnswer, level.calculation().answer(), level.calculation().tolerance()));
+        if (!calculationCorrect) failures.add(failure("calculationAnswer", Map.of()));
         boolean complete = failures.isEmpty();
         EngineScore score = complete
             ? score(level, circuit, home != null ? home : circuit.home(), hintsUsed == null ? 0 : hintsUsed, calculationCorrect) : null;
@@ -108,6 +109,7 @@ public final class LevelValidator {
                     && (rule.componentId() == null || rule.componentId().equals(warning.componentId())));
                 case "terminalConnection" -> passed = topology.nodeFor.containsKey(rule.from()) && topology.nodeFor.containsKey(rule.to())
                     && topology.nodeFor.get(rule.from()).equals(topology.nodeFor.get(rule.to()));
+                case "switchControl" -> passed = switchControlsTarget(rule, circuit, catalog);
                 case "homeMission" -> passed = false;
                 default -> {
                     failures.add(failure("unknownRule", Map.of("kind", rule.kind())));
@@ -170,6 +172,30 @@ public final class LevelValidator {
         String c = topology.nodeFor.get(targetPins.get(0));
         String d = topology.nodeFor.get(targetPins.get(1));
         return !a.equals(b) && ((a.equals(c) && b.equals(d)) || (a.equals(d) && b.equals(c)));
+    }
+
+    private boolean switchControlsTarget(ValidationRule rule, Circuit circuit, List<CatalogComponent> catalog) {
+        CircuitComponent control = findComponent(circuit, rule.componentId());
+        CircuitComponent target = findComponent(circuit, rule.targetComponentId());
+        if (control == null || target == null || !"switch".equals(control.type()) || control.id().equals(target.id())) return false;
+        SimulationResult closedResult = solver.solve(withSwitchState(circuit, control.id(), true), catalog);
+        SimulationResult openResult = solver.solve(withSwitchState(circuit, control.id(), false), catalog);
+        if (!Boolean.TRUE.equals(closedResult.ok()) || !Boolean.TRUE.equals(openResult.ok())) return false;
+        SimulationResult.ComponentMeasurement closedReading = closedResult.components() == null ? null : closedResult.components().get(target.id());
+        SimulationResult.ComponentMeasurement openReading = openResult.components() == null ? null : openResult.components().get(target.id());
+        double closedCurrent = closedReading == null || closedReading.current() == null ? 0 : Math.abs(closedReading.current());
+        double openCurrent = openReading == null || openReading.current() == null ? 0 : Math.abs(openReading.current());
+        return closedCurrent > 1e-6 && openCurrent <= 1e-6;
+    }
+
+    private static Circuit withSwitchState(Circuit circuit, String componentId, boolean closed) {
+        List<CircuitComponent> components = circuit.components().stream().map(component -> {
+            if (!componentId.equals(component.id())) return component;
+            Map<String, Object> parameters = new HashMap<>(component.params() == null ? Map.of() : component.params());
+            parameters.put("closed", closed);
+            return new CircuitComponent(component.id(), component.type(), component.x(), component.y(), component.rotation(), parameters);
+        }).toList();
+        return new Circuit(components, circuit.wires(), circuit.home());
     }
 
     private static Topology topology(Circuit circuit, List<CatalogComponent> catalog) {

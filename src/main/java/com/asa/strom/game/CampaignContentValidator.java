@@ -16,7 +16,7 @@ import java.util.Set;
 public class CampaignContentValidator {
     private static final Set<String> RULE_KINDS = Set.of("powered", "componentCount", "sourceCurrent", "equivalentResistance",
         "branchCurrent", "voltage", "series", "parallel", "parameter", "power", "meterPlacement", "meterInRange",
-        "protectionTrip", "protectionState", "warningPresent", "terminalConnection", "homeMission");
+        "protectionTrip", "protectionState", "warningPresent", "terminalConnection", "switchControl", "homeMission");
 
     private final CircuitValidator circuits = new CircuitValidator();
 
@@ -184,6 +184,11 @@ public class CampaignContentValidator {
                 validTerminal(rule.from(), starterComponents, componentsByType);
                 validTerminal(rule.to(), starterComponents, componentsByType);
             }
+            case "switchControl" -> {
+                CircuitComponent control = starterComponent(rule.componentId(), starterComponents);
+                CircuitComponent target = starterComponent(rule.targetComponentId(), starterComponents);
+                if (!"switch".equals(control.type()) || control.id().equals(target.id())) reject("Switch-control rule needs a switch and a different target component");
+            }
             case "homeMission" -> {
                 if (!"home".equals(level.kind()) || rule.mission() == null || rule.mission() < 1 || rule.mission() > 10) {
                     reject("Home mission rules must refer to a home mission from 1 to 10");
@@ -200,8 +205,9 @@ public class CampaignContentValidator {
         }
     }
 
-    private static void starterComponent(String id, Map<String, CircuitComponent> starterComponents) {
+    private static CircuitComponent starterComponent(String id, Map<String, CircuitComponent> starterComponents) {
         if (id == null || !starterComponents.containsKey(id)) reject("Completion rule refers to an unknown starter component");
+        return starterComponents.get(id);
     }
 
     private static void validTerminal(String reference, Map<String, CircuitComponent> starterComponents,

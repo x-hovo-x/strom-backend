@@ -39,6 +39,18 @@ class GameEngineTest {
     }
 
     @Test
+    void revisedCampaignPassesPublicationValidationAndRetainsOptionalPracticeMetadata() throws IOException {
+        List<CatalogComponent> catalog = JsonMapper.builder().build().readValue(
+            new ClassPathResource("game-engine/game/catalog.json").getInputStream(), new TypeReference<>() {});
+
+        new CampaignContentValidator().validate(campaignFixture, catalog);
+
+        assertTrue(level(7).optionalPractice());
+        assertFalse(Boolean.TRUE.equals(level(6).optionalPractice()));
+        assertTrue(level(11).prerequisites().contains(6));
+    }
+
+    @Test
     void openCircuitDoesNotEarnProgressEvenWhenTheLevelDefinitionIsValid() {
         EngineEvaluationResult result = evaluate(level(1), openCircuit(), null, 0);
 
@@ -81,15 +93,47 @@ class GameEngineTest {
     }
 
     @Test
-    void calculationAnswerAffectsScoringButNotElectricalCompletion() {
+    void calculationAnswerMustBeCorrectForCompletion() {
         CampaignLevel level = level(23);
         double correctAnswer = level.calculation().answer();
+        EngineEvaluationResult missing = evaluate(level, completedStarter(level), null, 0);
         EngineEvaluationResult wrong = evaluate(level, completedStarter(level), correctAnswer + 1, 0);
         EngineEvaluationResult correct = evaluate(level, completedStarter(level), correctAnswer, 0);
 
-        assertTrue(wrong.complete(), wrong.toString());
+        assertFalse(missing.complete(), missing.toString());
+        assertFalse(wrong.complete(), wrong.toString());
+        assertTrue(missing.failures().stream().anyMatch(failure -> "calculationAnswer".equals(failure.code())));
+        assertTrue(wrong.failures().stream().anyMatch(failure -> "calculationAnswer".equals(failure.code())));
         assertTrue(correct.complete(), correct.toString());
-        assertTrue(wrong.score().stars() < correct.score().stars());
+    }
+
+    @Test
+    void switchControlRuleRejectsBypassedSwitchAndAcceptsWorkingSeriesSwitch() {
+        CampaignLevel level = level(3);
+        List<CircuitComponent> components = level.starter().components().stream().map(component -> {
+            Map<String, Object> parameters = new java.util.HashMap<>(component.params());
+            if ("control".equals(component.id())) parameters.put("closed", true);
+            return new CircuitComponent(component.id(), component.type(), component.x(), component.y(), component.rotation(), parameters);
+        }).toList();
+        List<CircuitWire> seriesWires = List.of(
+            new CircuitWire("source-switch", "source:p", "control:p"),
+            new CircuitWire("switch-load", "control:n", "load:p"),
+            new CircuitWire("load-return", "load:n", "source:n")
+        );
+        EngineEvaluationResult working = evaluate(level, new Circuit(components, seriesWires, null), null, 0);
+        assertTrue(working.complete(), working.toString());
+
+        List<CircuitWire> bypassedWires = new java.util.ArrayList<>(seriesWires);
+        bypassedWires.add(new CircuitWire("switch-bypass", "source:p", "load:p"));
+        List<CircuitComponent> openSwitchComponents = components.stream().map(component -> {
+            if (!"control".equals(component.id())) return component;
+            Map<String, Object> parameters = new java.util.HashMap<>(component.params());
+            parameters.put("closed", false);
+            return new CircuitComponent(component.id(), component.type(), component.x(), component.y(), component.rotation(), parameters);
+        }).toList();
+        EngineEvaluationResult bypassed = evaluate(level, new Circuit(openSwitchComponents, bypassedWires, null), null, 0);
+        assertFalse(bypassed.complete(), bypassed.toString());
+        assertTrue(bypassed.failures().stream().anyMatch(failure -> "switchControl".equals(failure.code())));
     }
 
     @Test

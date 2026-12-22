@@ -24,11 +24,12 @@ public record CampaignLevel(
     String curriculumBand,
     List<String> curriculumTopics,
     List<String> curriculumReferences,
-    Calculation calculation
+    Calculation calculation,
+    Boolean optionalPractice
 ) {
     public CampaignLevel withHints(List<LocalizedText> replacement) {
         return new CampaignLevel(id, chapterId, kind, difficulty, xpReward, prerequisites, title, description,
             instructions, objectives, replacement, requiredComponents, availableComponents, starter,
-            validationRules, curriculumBand, curriculumTopics, curriculumReferences, calculation);
+            validationRules, curriculumBand, curriculumTopics, curriculumReferences, calculation, optionalPractice);
     }
 }
