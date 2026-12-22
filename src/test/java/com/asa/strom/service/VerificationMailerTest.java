@@ -3,6 +3,9 @@ package com.asa.strom.service;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.springframework.boot.autoconfigure.AutoConfigurations;
+import org.springframework.boot.restclient.autoconfigure.RestClientAutoConfiguration;
+import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -24,6 +27,26 @@ class VerificationMailerTest {
     private static final String RECIPIENT = "student@example.test";
     private static final String TOKEN = "random_confirmation_token";
     private static final String CONFIRMATION_URL = "https://edubasic.app/#verify=" + TOKEN;
+
+    @Test
+    void createsMailerFromSpringManagedRestClientBuilderWithOrWithoutEmailConfiguration() {
+        ApplicationContextRunner contextRunner = new ApplicationContextRunner()
+            .withConfiguration(AutoConfigurations.of(RestClientAutoConfiguration.class))
+            .withUserConfiguration(VerificationMailer.class);
+
+        contextRunner.run(context -> {
+            assertTrue(context.isRunning());
+            assertFalse(context.getBean(VerificationMailer.class).isConfigured());
+        });
+
+        contextRunner.withPropertyValues(
+            "app.email.resend-api-key=" + API_KEY,
+            "app.email.from=" + SENDER
+        ).run(context -> {
+            assertTrue(context.isRunning());
+            assertTrue(context.getBean(VerificationMailer.class).isConfigured());
+        });
+    }
 
     @ParameterizedTest
     @MethodSource("localizedMessages")
