@@ -93,6 +93,7 @@ public class CampaignContentValidator {
         localized(level.objectives(), 5000, "learning objectives");
         if (level.hints() == null || level.hints().isEmpty() || level.hints().size() > 10) reject("Each level needs between one and ten hints");
         for (LocalizedText hint : level.hints()) localized(hint, 2000, "hint");
+        validateActivities(level.activities());
         if (!circuits.isValid(level.starter(), catalog)) reject("A level starter contains invalid circuit data");
         if (!componentTypes.containsAll(level.availableComponents())) reject("A level refers to an unknown available component");
         if (level.requiredComponents() != null && level.requiredComponents().entrySet().stream()
@@ -117,6 +118,31 @@ public class CampaignContentValidator {
         if (hasHomeMission != "home".equals(level.kind())) reject("Home levels must use home-mission rules, and circuit levels may not");
         if (hasHomeMission && level.validationRules().stream().filter(rule -> "homeMission".equals(rule.kind()))
             .anyMatch(rule -> rule.mission() != level.id() - 90)) reject("Home mission rule must match its level ID");
+    }
+
+    private static void validateActivities(MissionActivities activities) {
+        if (activities == null || !activities.completeSet()) reject("Each mission needs connect, repair and calculate activities");
+        for (MissionActivities.MissionActivity activity : List.of(activities.connect(), activities.repair())) {
+            localized(activity.title(), 160, "activity title");
+            localized(activity.instructions(), 3000, "activity instructions");
+            if (activity.hints() == null || activity.hints().size() != 3) reject("Each activity needs three progressive hints");
+            for (LocalizedText hint : activity.hints()) localized(hint, 1000, "activity hint");
+            if (activity.fault() != null && !Set.of("auto", "openConnection", "disconnectSignal").contains(activity.fault())) {
+                reject("Unsupported repair fault");
+            }
+        }
+        MissionActivities.MissionCalculation calculation = activities.calculate();
+        localized(calculation.title(), 160, "calculation title");
+        localized(calculation.prompt(), 1500, "calculation prompt");
+        if (calculation.formula() == null || calculation.formula().isBlank() || calculation.formula().length() > 200
+            || calculation.unit() == null || calculation.unit().isBlank() || calculation.unit().length() > 20
+            || !finite(calculation.answer()) || !finite(calculation.tolerance()) || calculation.tolerance() < 0
+            || calculation.values() == null || calculation.values().size() > 20) {
+            reject("Calculation activity needs a finite answer, non-negative tolerance, formula and unit");
+        }
+        if (calculation.values().values().stream().anyMatch(value -> !finite(value))) reject("Calculation values must be finite");
+        if (calculation.hints() == null || calculation.hints().size() != 3) reject("Calculation activity needs three progressive hints");
+        for (LocalizedText hint : calculation.hints()) localized(hint, 1000, "calculation hint");
     }
 
     private static void validateCalculation(Calculation calculation) {

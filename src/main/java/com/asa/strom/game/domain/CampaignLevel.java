@@ -25,11 +25,18 @@ public record CampaignLevel(
     List<String> curriculumTopics,
     List<String> curriculumReferences,
     Calculation calculation,
-    Boolean optionalPractice
+    Boolean optionalPractice,
+    MissionActivities activities
 ) {
     public CampaignLevel withHints(List<LocalizedText> replacement) {
         return new CampaignLevel(id, chapterId, kind, difficulty, xpReward, prerequisites, title, description,
             instructions, objectives, replacement, requiredComponents, availableComponents, starter,
-            validationRules, curriculumBand, curriculumTopics, curriculumReferences, calculation, optionalPractice);
+            validationRules, curriculumBand, curriculumTopics, curriculumReferences, calculation, optionalPractice, activities);
+    }
+
+    public CampaignLevel withoutCalculation() {
+        return new CampaignLevel(id, chapterId, kind, difficulty, xpReward, prerequisites, title, description,
+            instructions, objectives, hints, requiredComponents, availableComponents, starter, validationRules,
+            curriculumBand, curriculumTopics, curriculumReferences, null, optionalPractice, activities);
     }
 }

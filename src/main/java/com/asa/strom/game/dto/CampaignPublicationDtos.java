@@ -12,7 +12,11 @@ public final class CampaignPublicationDtos {
     public record PublishCampaignRequest(long expectedRevision, CampaignContent content) {
     }
 
-    public record CampaignPreviewRequest(CampaignContent content, Integer levelId, Circuit circuit, HomeDesign home) {
+    public record CampaignPreviewRequest(CampaignContent content, Integer levelId, Circuit circuit, HomeDesign home,
+                                        String activityType, Double activityAnswer, Circuit challenge, Circuit baseline) {
+        public CampaignPreviewRequest(CampaignContent content, Integer levelId, Circuit circuit, HomeDesign home) {
+            this(content, levelId, circuit, home, null, null, null, null);
+        }
     }
 
     public record CampaignPreviewResponse(Boolean invalid, Boolean complete, List<EngineFailure> failures,

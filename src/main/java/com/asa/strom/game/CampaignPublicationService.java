@@ -92,7 +92,10 @@ public class CampaignPublicationService {
             .filter(candidate -> candidate.id().equals(request.levelId()))
             .findFirst()
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Preview level not found"));
-        EngineEvaluationResult result = engine.evaluate(new EngineEvaluationRequest(level, request.circuit(), request.home(), 0, null, false));
+        EngineEvaluationResult result = level.activities() == null
+            ? engine.evaluate(new EngineEvaluationRequest(level, request.circuit(), request.home(), 0, null, false))
+            : engine.evaluateActivity(level, request.activityType() == null ? "connect" : request.activityType(),
+                request.circuit(), request.challenge(), request.baseline(), 0, request.activityAnswer());
         return CampaignPreviewResponse.from(result);
     }
 

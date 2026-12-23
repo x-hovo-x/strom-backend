@@ -100,8 +100,34 @@ public class GameController {
         if (level.id() > 5 && user == null) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "REGISTRATION_REQUIRED");
         }
-        EngineEvaluationResult evaluation = engine.evaluate(new EngineEvaluationRequest(level, request.circuit(),
-            request.home(), request.hintsUsed(), request.calculationAnswer(), false));
+        EngineEvaluationResult evaluation;
+        if (level.activities() != null) {
+            if (request.activityType() == null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "ACTIVITY_REQUIRED");
+            if ("complete".equals(request.activityType())) {
+                if (request.activities() != null) {
+                    for (GameRequests.ActivityEvidence activity : request.activities()) {
+                        if (activity == null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid activity evidence");
+                        if (activity.solution() != null) checkCircuit(activity.solution(), activity.solution().home());
+                        if (activity.challenge() != null) checkCircuit(activity.challenge(), activity.challenge().home());
+                    }
+                }
+                evaluation = engine.evaluateActivities(level, request.activities(), request.hintsUsed());
+                if (Boolean.TRUE.equals(evaluation.invalid())) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid activity circuit");
+                return evaluation;
+            }
+            if ("repair".equals(request.activityType())) {
+                checkCircuit(request.challenge(), request.challenge() == null ? null : request.challenge().home());
+                checkCircuit(request.baseline(), request.baseline() == null ? null : request.baseline().home());
+            }
+            if (request.activityAnswer() != null && !Double.isFinite(request.activityAnswer())) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid activity answer");
+            }
+            evaluation = engine.evaluateActivity(level, request.activityType(), request.circuit(), request.challenge(),
+                request.baseline(), request.hintsUsed(), request.activityAnswer());
+        } else {
+            evaluation = engine.evaluate(new EngineEvaluationRequest(level, request.circuit(), request.home(),
+                request.hintsUsed(), request.calculationAnswer(), false));
+        }
         if (Boolean.TRUE.equals(evaluation.invalid())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid circuit");
         }
@@ -122,8 +148,23 @@ public class GameController {
                 throw new ResponseStatusException(HttpStatus.CONFLICT, "Complete prerequisite levels first");
             }
         }
-        EngineEvaluationResult evaluation = engine.evaluate(new EngineEvaluationRequest(level, request.circuit(),
-            request.home(), request.hintsUsed(), request.calculationAnswer(), false));
+        EngineEvaluationResult evaluation;
+        if (level.activities() != null) {
+            if (request.activities() == null) throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY, "ACTIVITIES_REQUIRED");
+            for (GameRequests.ActivityEvidence activity : request.activities()) {
+                if (activity == null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid activity evidence");
+                if (activity.solution() != null) checkCircuit(activity.solution(), activity.solution().home());
+                if (activity.challenge() != null) checkCircuit(activity.challenge(), activity.challenge().home());
+                if (activity.answer() != null && !Double.isFinite(activity.answer())) {
+                    throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid activity answer");
+                }
+            }
+            evaluation = engine.evaluateActivities(level, request.activities(), request.hintsUsed());
+        } else {
+            if (request.activities() != null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "ACTIVITIES_UNSUPPORTED");
+            evaluation = engine.evaluate(new EngineEvaluationRequest(level, request.circuit(), request.home(),
+                request.hintsUsed(), request.calculationAnswer(), false));
+        }
         if (Boolean.TRUE.equals(evaluation.invalid())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid circuit");
         }

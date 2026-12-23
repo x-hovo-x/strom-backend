@@ -43,7 +43,7 @@ class GameEngineTest {
         List<CatalogComponent> catalog = JsonMapper.builder().build().readValue(
             new ClassPathResource("game-engine/game/catalog.json").getInputStream(), new TypeReference<>() {});
 
-        new CampaignContentValidator().validate(campaignFixture, catalog);
+        new CampaignContentValidator().validate(campaignWithActivities(), catalog);
 
         assertTrue(level(7).optionalPractice());
         assertFalse(Boolean.TRUE.equals(level(6).optionalPractice()));
@@ -94,17 +94,71 @@ class GameEngineTest {
 
     @Test
     void calculationAnswerMustBeCorrectForCompletion() {
-        CampaignLevel level = level(23);
-        double correctAnswer = level.calculation().answer();
-        EngineEvaluationResult missing = evaluate(level, completedStarter(level), null, 0);
-        EngineEvaluationResult wrong = evaluate(level, completedStarter(level), correctAnswer + 1, 0);
-        EngineEvaluationResult correct = evaluate(level, completedStarter(level), correctAnswer, 0);
+        CampaignLevel level = withActivities(level(1), activitySet(4.5));
+        EngineEvaluationResult missing = engine.evaluateActivity(level, "calculate", null, null, null, 0, null);
+        EngineEvaluationResult wrong = engine.evaluateActivity(level, "calculate", null, null, null, 0, 5.5);
+        EngineEvaluationResult correct = engine.evaluateActivity(level, "calculate", null, null, null, 0, 4.5);
 
         assertFalse(missing.complete(), missing.toString());
         assertFalse(wrong.complete(), wrong.toString());
         assertTrue(missing.failures().stream().anyMatch(failure -> "calculationAnswer".equals(failure.code())));
         assertTrue(wrong.failures().stream().anyMatch(failure -> "calculationAnswer".equals(failure.code())));
         assertTrue(correct.complete(), correct.toString());
+    }
+
+    @Test
+    void missionCompletionRequiresValidatedBuildRepairAndPublishedCalculation() {
+        CampaignLevel level = withActivities(level(1), activitySet(4.5));
+        Circuit solution = closedCircuit();
+        Circuit challenge = new Circuit(solution.components(), solution.wires().subList(1, solution.wires().size()), null);
+
+        EngineEvaluationResult connect = engine.evaluateActivity(level, "connect", solution, null, null, 0, null);
+        EngineEvaluationResult repaired = engine.evaluateActivity(level, "repair", solution, challenge, solution, 0, null);
+        EngineEvaluationResult wrongAnswer = engine.evaluateActivity(level, "calculate", null, null, null, 0, 5.5);
+        EngineEvaluationResult complete = engine.evaluateActivities(level, List.of(
+            new GameRequests.ActivityEvidence("connect", null, solution, null),
+            new GameRequests.ActivityEvidence("repair", challenge, solution, null),
+            new GameRequests.ActivityEvidence("calculate", null, null, 4.5)
+        ), 0);
+        EngineEvaluationResult completeWithHint = engine.evaluateActivities(level, List.of(
+            new GameRequests.ActivityEvidence("connect", null, solution, null),
+            new GameRequests.ActivityEvidence("repair", challenge, solution, null),
+            new GameRequests.ActivityEvidence("calculate", null, null, 4.5)
+        ), 1);
+        EngineEvaluationResult missingActivity = engine.evaluateActivities(level, List.of(
+            new GameRequests.ActivityEvidence("connect", null, solution, null),
+            new GameRequests.ActivityEvidence("repair", challenge, solution, null)
+        ), 0);
+        EngineEvaluationResult fabricatedChallenge = engine.evaluateActivity(level, "repair", solution, solution, solution, 0, null);
+
+        assertTrue(connect.complete(), connect.toString());
+        assertTrue(repaired.complete(), repaired.toString());
+        assertFalse(wrongAnswer.complete(), wrongAnswer.toString());
+        assertTrue(complete.complete(), complete.toString());
+        assertEquals(3, complete.score().stars());
+        assertEquals(2, completeWithHint.score().stars());
+        assertFalse(missingActivity.complete());
+        assertFalse(fabricatedChallenge.complete());
+        assertTrue(fabricatedChallenge.failures().stream().anyMatch(failure -> "repairChallengeChanged".equals(failure.code())));
+    }
+
+    @Test
+    void repairMayRestoreOneChangedElectricalParameterWithoutChangingTheWiring() {
+        Circuit solution = closedCircuit();
+        CampaignLevel base = level(1);
+        ValidationRule targetResistance = new ValidationRule("parameter", null, "load", null, null, null,
+            100.0, 0.0, null, null, "resistance", null, null, null, null, null, null);
+        CampaignLevel level = withActivities(withRules(base, List.of(targetResistance)), activitySet(4.5));
+        List<CircuitComponent> changedComponents = solution.components().stream().map(component -> {
+            if (!"load".equals(component.id())) return component;
+            Map<String, Object> params = new java.util.HashMap<>(component.params());
+            params.put("resistance", 200.0);
+            return new CircuitComponent(component.id(), component.type(), component.x(), component.y(), component.rotation(), params);
+        }).toList();
+        Circuit challenge = new Circuit(changedComponents, solution.wires(), null);
+
+        assertTrue(engine.evaluateActivity(level, "connect", solution, null, null, 0, null).complete());
+        assertTrue(engine.evaluateActivity(level, "repair", solution, challenge, solution, 0, null).complete());
     }
 
     @Test
@@ -185,7 +239,7 @@ class GameEngineTest {
     @Test
     void importedCampaignPassesJavaValidationBeforePublication() {
         CampaignContentValidator validator = new CampaignContentValidator();
-        assertDoesNotThrow(() -> validator.validate(campaignFixture, engine.catalog()));
+        assertDoesNotThrow(() -> validator.validate(campaignWithActivities(), engine.catalog()));
     }
 
     @Test
@@ -242,6 +296,37 @@ class GameEngineTest {
 
     private static CampaignLevel level(int id) {
         return campaignFixture.levels().stream().filter(item -> item.id() == id).findFirst().orElseThrow();
+    }
+
+    private static CampaignContent campaignWithActivities() {
+        return new CampaignContent(campaignFixture.schemaVersion(), campaignFixture.chapters(),
+            campaignFixture.levels().stream().map(level -> withActivities(level, activitySet(1.0))).toList(),
+            campaignFixture.curriculumReferences());
+    }
+
+    private static CampaignLevel withActivities(CampaignLevel level, MissionActivities activities) {
+        return new CampaignLevel(level.id(), level.chapterId(), level.kind(), level.difficulty(), level.xpReward(),
+            level.prerequisites(), level.title(), level.description(), level.instructions(), level.objectives(), level.hints(),
+            level.requiredComponents(), level.availableComponents(), level.starter(), level.validationRules(), level.curriculumBand(),
+            level.curriculumTopics(), level.curriculumReferences(), level.calculation(), level.optionalPractice(), activities);
+    }
+
+    private static CampaignLevel withRules(CampaignLevel level, List<ValidationRule> rules) {
+        return new CampaignLevel(level.id(), level.chapterId(), level.kind(), level.difficulty(), level.xpReward(),
+            level.prerequisites(), level.title(), level.description(), level.instructions(), level.objectives(), level.hints(),
+            level.requiredComponents(), level.availableComponents(), level.starter(), rules, level.curriculumBand(),
+            level.curriculumTopics(), level.curriculumReferences(), level.calculation(), level.optionalPractice(), level.activities());
+    }
+
+    private static MissionActivities activitySet(double answer) {
+        LocalizedText title = new LocalizedText("Aktivität", "Activity", "Задание");
+        LocalizedText prompt = new LocalizedText("Berechne den Wert", "Calculate the value", "Рассчитай значение");
+        List<LocalizedText> hints = List.of(title, prompt, title);
+        return new MissionActivities(
+            new MissionActivities.MissionActivity(title, prompt, hints, null),
+            new MissionActivities.MissionActivity(title, prompt, hints, "openConnection"),
+            new MissionActivities.MissionCalculation(title, prompt, "I = U / R", "A", answer, 0.0001, Map.of("voltage", 9.0), hints)
+        );
     }
 
     private static Circuit closedCircuit() {

@@ -134,7 +134,8 @@ public final class LevelValidator {
             efficient = extras == 0;
             assessment = new EngineScore.EfficiencyAssessment(efficient, extras, List.of(), List.of(), List.of(), false);
         }
-        boolean independent = hintsUsed == 0 && (level.calculation() == null || calculationCorrect);
+        boolean hasCalculation = level.calculation() != null || level.activities() != null && level.activities().calculate() != null;
+        boolean independent = hintsUsed == 0 && (!hasCalculation || calculationCorrect);
         int stars = 1 + (efficient ? 1 : 0) + (efficient && independent ? 1 : 0);
         int xpReward = level.xpReward() == null ? 0 : level.xpReward();
         return new EngineScore(stars, (int) Math.round((double) xpReward * stars / 3), efficient, assessment);

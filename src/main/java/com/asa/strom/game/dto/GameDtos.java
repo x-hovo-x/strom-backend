@@ -39,13 +39,13 @@ public final class GameDtos {
                                 Map<String, Integer> requiredComponents, List<String> availableComponents,
                                 Circuit starter, List<ValidationRule> validationRules, String curriculumBand,
                                 List<String> curriculumTopics, List<String> curriculumReferences,
-                                Calculation calculation) {
+                                Calculation calculation, MissionActivities activities) {
         public static LevelResponse from(CampaignLevel level) {
             return new LevelResponse(level.id(), level.chapterId(), level.kind(), level.difficulty(), level.xpReward(),
                 level.prerequisites(), level.title(), level.description(), level.instructions(), level.objectives(),
                 level.hints(), level.requiredComponents(), level.availableComponents(), level.starter(),
                 level.validationRules(), level.curriculumBand(), level.curriculumTopics(), level.curriculumReferences(),
-                level.calculation());
+                level.calculation(), level.activities());
         }
     }
 
